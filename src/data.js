@@ -1,0 +1,218 @@
+// =============================================================
+// BakeDay - mock data for CA1
+// These three arrays become the three backend collections in CA2:
+//   ingredients  ->  /api/ingredients
+//   products     ->  /api/products   (each cake has its own recipe + add-ons)
+//   orders       ->  /api/orders
+// =============================================================
+
+export const ORDER_STATUSES = ["Pending", "Baking", "Ready", "Collected", "Cancelled"];
+
+export const UNITS = ["g", "ml", "pcs"];
+
+// ---------- Ingredients (Inventory) ----------
+// stock          = how much the baker has now
+// lowStockLevel  = show a "Low stock" warning at or below this amount
+export const initialIngredients = [
+  { id: "ing-1", name: "Flour", unit: "g", stock: 2500, lowStockLevel: 1000 },
+  { id: "ing-2", name: "Sugar", unit: "g", stock: 1200, lowStockLevel: 500 },
+  { id: "ing-3", name: "Eggs", unit: "pcs", stock: 12, lowStockLevel: 10 },
+  { id: "ing-4", name: "Butter", unit: "g", stock: 900, lowStockLevel: 300 },
+  { id: "ing-5", name: "Cocoa powder", unit: "g", stock: 300, lowStockLevel: 100 },
+  { id: "ing-6", name: "Dark chocolate", unit: "g", stock: 150, lowStockLevel: 200 },
+  { id: "ing-7", name: "Whipping cream", unit: "ml", stock: 500, lowStockLevel: 300 },
+  { id: "ing-8", name: "Coconut milk", unit: "ml", stock: 400, lowStockLevel: 200 },
+  { id: "ing-9", name: "Vegetable oil", unit: "ml", stock: 500, lowStockLevel: 200 },
+  { id: "ing-10", name: "Cream cheese", unit: "g", stock: 1000, lowStockLevel: 500 },
+  { id: "ing-11", name: "Strawberries", unit: "g", stock: 300, lowStockLevel: 200 },
+  { id: "ing-12", name: "Biscoff spread", unit: "g", stock: 400, lowStockLevel: 100 },
+  { id: "ing-13", name: "Gula melaka", unit: "g", stock: 200, lowStockLevel: 100 },
+];
+
+// ---------- Products (cakes the baker sells) ----------
+// recipe   = ingredients needed for ONE cake
+// addOns   = extras offered for THIS cake only (customer sees only these)
+//            extraIngredients = extra stock used per cake when the add-on is chosen
+export const initialProducts = [
+  {
+    id: "p-1",
+    name: "Chocolate Fudge Cake",
+    description: "Rich chocolate sponge with fudge frosting. 8 inch, serves 10-12.",
+    basePrice: 45,
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+    active: true,
+    recipe: [
+      { ingredientId: "ing-1", qtyPerCake: 250 },
+      { ingredientId: "ing-2", qtyPerCake: 200 },
+      { ingredientId: "ing-3", qtyPerCake: 4 },
+      { ingredientId: "ing-4", qtyPerCake: 150 },
+      { ingredientId: "ing-5", qtyPerCake: 60 },
+    ],
+    addOns: [
+      {
+        id: "a-1",
+        name: "Extra chocolate ganache",
+        price: 5,
+        extraIngredients: [
+          { ingredientId: "ing-6", qty: 100 },
+          { ingredientId: "ing-7", qty: 50 },
+        ],
+      },
+      { id: "a-2", name: "Birthday candles (pack of 10)", price: 2, extraIngredients: [] },
+      { id: "a-3", name: "Message plaque", price: 3, extraIngredients: [] },
+    ],
+  },
+  {
+    id: "p-2",
+    name: "Pandan Chiffon",
+    description: "Light, fluffy chiffon with fresh pandan and coconut milk.",
+    basePrice: 32,
+    image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600",
+    active: true,
+    recipe: [
+      { ingredientId: "ing-1", qtyPerCake: 150 },
+      { ingredientId: "ing-2", qtyPerCake: 120 },
+      { ingredientId: "ing-3", qtyPerCake: 6 },
+      { ingredientId: "ing-8", qtyPerCake: 100 },
+      { ingredientId: "ing-9", qtyPerCake: 60 },
+    ],
+    addOns: [
+      {
+        id: "a-4",
+        name: "Gula melaka drizzle",
+        price: 4,
+        extraIngredients: [{ ingredientId: "ing-13", qty: 50 }],
+      },
+    ],
+  },
+  {
+    id: "p-3",
+    name: "Burnt Basque Cheesecake",
+    description: "Caramelised top, creamy centre. 6 inch, serves 6-8.",
+    basePrice: 48,
+    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600",
+    active: true,
+    recipe: [
+      { ingredientId: "ing-10", qtyPerCake: 500 },
+      { ingredientId: "ing-2", qtyPerCake: 150 },
+      { ingredientId: "ing-3", qtyPerCake: 4 },
+      { ingredientId: "ing-7", qtyPerCake: 200 },
+    ],
+    addOns: [
+      {
+        id: "a-5",
+        name: "Biscoff topping",
+        price: 6,
+        extraIngredients: [{ ingredientId: "ing-12", qty: 80 }],
+      },
+    ],
+  },
+  {
+    id: "p-4",
+    name: "Strawberry Shortcake",
+    description: "Vanilla sponge, fresh cream and strawberries.",
+    basePrice: 52,
+    image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600",
+    active: true,
+    recipe: [
+      { ingredientId: "ing-1", qtyPerCake: 200 },
+      { ingredientId: "ing-2", qtyPerCake: 180 },
+      { ingredientId: "ing-3", qtyPerCake: 5 },
+      { ingredientId: "ing-4", qtyPerCake: 80 },
+      { ingredientId: "ing-7", qtyPerCake: 300 },
+      { ingredientId: "ing-11", qtyPerCake: 250 },
+    ],
+    addOns: [
+      {
+        id: "a-6",
+        name: "Extra strawberries",
+        price: 5,
+        extraIngredients: [{ ingredientId: "ing-11", qty: 150 }],
+      },
+      { id: "a-7", name: "Message plaque", price: 3, extraIngredients: [] },
+    ],
+  },
+];
+
+// ---------- Orders (placed by customers) ----------
+// total = (basePrice + chosen add-on prices) x quantity
+export const initialOrders = [
+  {
+    id: "ORD-1001",
+    customerName: "Mei Ling",
+    phone: "91234567",
+    productId: "p-1",
+    quantity: 2,
+    addOnIds: ["a-1"],
+    collectionDate: "2026-12-05",
+    total: 100,
+    status: "Pending",
+    notes: "Happy Birthday Ah Ma on the plaque",
+    createdAt: "2026-11-27T10:15:00",
+  },
+  {
+    id: "ORD-1002",
+    customerName: "Ahmad Faiz",
+    phone: "98765432",
+    productId: "p-2",
+    quantity: 1,
+    addOnIds: [],
+    collectionDate: "2026-12-05",
+    total: 32,
+    status: "Pending",
+    notes: "",
+    createdAt: "2026-11-27T14:40:00",
+  },
+  {
+    id: "ORD-1003",
+    customerName: "Priya Nair",
+    phone: "87654321",
+    productId: "p-3",
+    quantity: 1,
+    addOnIds: ["a-5"],
+    collectionDate: "2026-12-04",
+    total: 54,
+    status: "Baking",
+    notes: "Less sweet if possible",
+    createdAt: "2026-11-26T09:05:00",
+  },
+  {
+    id: "ORD-1004",
+    customerName: "Jason Tan",
+    phone: "90011223",
+    productId: "p-4",
+    quantity: 1,
+    addOnIds: [],
+    collectionDate: "2026-12-03",
+    total: 52,
+    status: "Ready",
+    notes: "",
+    createdAt: "2026-11-25T18:20:00",
+  },
+  {
+    id: "ORD-1005",
+    customerName: "Siti Rahmah",
+    phone: "81122334",
+    productId: "p-1",
+    quantity: 1,
+    addOnIds: ["a-2", "a-3"],
+    collectionDate: "2026-12-01",
+    total: 50,
+    status: "Collected",
+    notes: "Congrats Aisyah!",
+    createdAt: "2026-11-24T12:00:00",
+  },
+  {
+    id: "ORD-1006",
+    customerName: "Lim Wei Jie",
+    phone: "92233445",
+    productId: "p-2",
+    quantity: 2,
+    addOnIds: ["a-4"],
+    collectionDate: "2026-12-06",
+    total: 72,
+    status: "Pending",
+    notes: "",
+    createdAt: "2026-11-28T08:30:00",
+  },
+];
