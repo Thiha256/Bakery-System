@@ -1,0 +1,224 @@
+// Page 8 - Inventory
+// Shows every ingredient with its stock. The baker can add a new ingredient,
+// update stock (add, use or set a new value), or delete one. Low-stock ingredients are shown in red.
+// An ingredient that a cake uses cannot be deleted; the baker sets its stock to 0 instead,
+// so the recipes keep it and the Bake Planner shows it as needed.
+import { useState } from "react";
+
+function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDeleteIngredient }) {
+  // Controlled inputs for the "add ingredient" form
+  const [name, setName] = useState("");
+  const [unit, setUnit] = useState("g");
+  const [stock, setStock] = useState("");
+  const [lowStockLevel, setLowStockLevel] = useState("");
+  const [error, setError] = useState("");
+
+  // Derived values (computed from props, so no state needed)
+  const lowStockItems = ingredients.filter((ing) => ing.stock <= ing.lowStockLevel);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    // Validation
+    if (name.trim() === "") {
+      setError("Please enter an ingredient name.");
+      return;
+    }
+    const sameName = ingredients.filter(
+      (ing) => ing.name.toLowerCase() === name.trim().toLowerCase()
+    );
+    if (sameName.length > 0) {
+      setError(name + " is already in the inventory.");
+      return;
+    }
+    if (stock === "" || Number(stock) < 0) {
+      setError("Stock must be 0 or more.");
+      return;
+    }
+    if (lowStockLevel === "" || Number(lowStockLevel) < 0) {
+      setError("Low-stock level must be 0 or more.");
+      return;
+    }
+
+    const newIngredient = {
+      id: "ing-" + Date.now(),
+      name: name.trim(),
+      unit: unit,
+      stock: Number(stock),
+      lowStockLevel: Number(lowStockLevel),
+    };
+    onAddIngredient(newIngredient);
+
+    // Clear the form
+    setName("");
+    setUnit("g");
+    setStock("");
+    setLowStockLevel("");
+    setError("");
+  }
+
+  return (
+    <div className="inventory">
+      <h2>Inventory</h2>
+
+      {lowStockItems.length > 0 && (
+        <p style={{ color: "red" }}>
+          ⚠ {lowStockItems.length} ingredient(s) running low:{" "}
+          {lowStockItems.map((ing) => ing.name).join(", ")}
+        </p>
+      )}
+
+      <form onSubmit={handleSubmit}>
+        <h3>Add a new ingredient</h3>
+        <input
+          type="text"
+          placeholder="Name (e.g. Flour)"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <select value={unit} onChange={(e) => setUnit(e.target.value)}>
+          <option value="g">g</option>
+          <option value="ml">ml</option>
+          <option value="pcs">pcs</option>
+        </select>
+        <input
+          type="number"
+          placeholder="Stock"
+          value={stock}
+          onChange={(e) => setStock(e.target.value)}
+        />
+        <input
+          type="number"
+          placeholder="Low-stock level"
+          value={lowStockLevel}
+          onChange={(e) => setLowStockLevel(e.target.value)}
+        />
+        <button>Add</button>
+        {error !== "" && <p style={{ color: "red" }}>{error}</p>}
+      </form>
+
+      {ingredients.length === 0 ? (
+        <p>No ingredients yet. Add one above.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>In stock</th>
+              <th>Low-stock level</th>
+              <th>Status</th>
+              <th>Update stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {ingredients.map((ing) => (
+              <IngredientRow
+                key={ing.id}
+                ingredient={ing}
+                products={products}
+                onUpdateStock={onUpdateStock}
+                onDeleteIngredient={onDeleteIngredient}
+              />
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
+// One row of the inventory table
+function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient }) {
+  const [amount, setAmount] = useState("");
+
+  const isLow = ingredient.stock <= ingredient.lowStockLevel;
+
+  // Shared check: amount must be filled in and not negative
+  function isValid() {
+    if (amount === "" || Number(amount) < 0) {
+      alert("Enter an amount of 0 or more.");
+      return false;
+    }
+    return true;
+  }
+
+  // + Add: stock goes up (e.g. bought more)
+  function handleAdd() {
+    if (!isValid()) return;
+    onUpdateStock(ingredient.id, ingredient.stock + Number(amount));
+    setAmount("");
+  }
+
+  // - Use: stock goes down (e.g. used for baking), never below 0
+  function handleUse() {
+    if (!isValid()) return;
+    if (Number(amount) > ingredient.stock) {
+      alert("You only have " + ingredient.stock + " " + ingredient.unit + " of " + ingredient.name + ".");
+      return;
+    }
+    onUpdateStock(ingredient.id, ingredient.stock - Number(amount));
+    setAmount("");
+  }
+
+  // Set: replace the stock with a new value (e.g. after counting the pantry)
+  function handleSet() {
+    if (!isValid()) return;
+    onUpdateStock(ingredient.id, Number(amount));
+    setAmount("");
+  }
+
+  function handleDelete() {
+    // Cakes that use this ingredient in their recipe or in an add-on
+    const usedIn = products.filter(
+      (p) =>
+        p.recipe.filter((row) => row.ingredientId === ingredient.id).length > 0 ||
+        p.addOns.filter(
+          (addOn) => addOn.extraIngredients.filter((x) => x.ingredientId === ingredient.id).length > 0
+        ).length > 0
+    );
+
+    // Block the delete if any cake uses it
+    if (usedIn.length > 0) {
+      alert(
+        ingredient.name + " is used by " + usedIn.length + " cake(s): " +
+          usedIn.map((p) => p.name).join(", ") + ".\n\n" +
+          "You can't delete it. If you have run out, use Set to make the stock 0."
+      );
+      return;
+    }
+
+    if (window.confirm("Delete " + ingredient.name + "?")) {
+      onDeleteIngredient(ingredient.id);
+    }
+  }
+
+  return (
+    <tr style={isLow ? { color: "red" } : {}}>
+      <td>{ingredient.name}</td>
+      <td>
+        {ingredient.stock} {ingredient.unit}
+      </td>
+      <td>
+        {ingredient.lowStockLevel} {ingredient.unit}
+      </td>
+      <td>{isLow ? "Low stock" : "OK"}</td>
+      <td>
+        <input
+          type="number"
+          placeholder={ingredient.unit}
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+        />
+        <button onClick={handleAdd}>+ Add</button>
+        <button onClick={handleUse}>- Use</button>
+        <button onClick={handleSet}>Set</button>
+      </td>
+      <td>
+        <button onClick={handleDelete}>Delete</button>
+      </td>
+    </tr>
+  );
+}
+
+export default Inventory;
