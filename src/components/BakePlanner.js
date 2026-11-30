@@ -1,20 +1,19 @@
 // Page 11 - Bake Planner
-// 1. The baker picks ONE collection date, or "All orders" to combine every
-//    order that still needs baking.
-// 2. For every order chosen (not cancelled or collected), we add up:
-//      quantity x (recipe amount + extra amount from chosen add-ons)
-//    to get how much of each ingredient is needed.
-// 3. We compare it with the stock to show what is short.
-// 4. We also show how many MORE of each cake the leftover stock can make.
+// 1. The baker picks one collection date, or "All orders".
+// 2. For each ingredient, we add up: quantity x recipe amount, for every chosen order.
+// 3. We compare that with the stock to show what is short.
+// 4. We show how many MORE of each cake the leftover stock can make.
 import { useState } from "react";
 
 function BakePlanner({ orders, products, ingredients }) {
+  // ---------- 1. Which orders to plan for ----------
+
   // Only orders that still need baking (not cancelled, not collected yet)
   const activeOrders = orders.filter(
     (order) => order.status !== "Cancelled" && order.status !== "Collected"
   );
 
-  // All collection dates that have orders, earliest first, no duplicates
+  // Collection dates for the buttons: no repeats, earliest first
   const dates = [];
   for (const order of activeOrders) {
     if (!dates.includes(order.collectionDate)) {
@@ -23,164 +22,142 @@ function BakePlanner({ orders, products, ingredients }) {
   }
   dates.sort();
 
-  const [selectedDate, setSelectedDate] = useState(dates.length > 0 ? dates[0] : "");
-  // true = combine every active order, false = only the selected date
-  const [showAll, setShowAll] = useState(false);
+  // What the baker picked: "all", or one date like "2026-12-05"
+  const [selected, setSelected] = useState(dates.length > 0 ? dates[0] : "all");
 
-  function handlePickDate(date) {
-    setSelectedDate(date);
-    setShowAll(false);
+  // The orders we plan for
+  let chosenOrders = activeOrders;
+  if (selected !== "all") {
+    chosenOrders = activeOrders.filter((order) => order.collectionDate === selected);
   }
 
-  // ---------- Helpers ----------
+  // ---------- 2. Helpers ----------
+
+  // Find a cake by its id
   function getProduct(productId) {
-    const matches = products.filter((p) => p.id === productId);
-    return matches.length > 0 ? matches[0] : null;
+    return products.filter((p) => p.id === productId)[0];
   }
 
-  // Name of the cake in an order
+  // Cake name for an order line
   function getCakeName(order) {
-    const product = getProduct(order.productId);
-    if (product === null) return "Unknown cake";
-    return product.name;
+    return getProduct(order.productId).name;
   }
 
-  // Text for the add-ons a customer chose, e.g. " + Extra chocolate ganache"
+  // Add-on names for an order line, e.g. " + Extra chocolate ganache"
   function getAddOnText(order) {
     const product = getProduct(order.productId);
-    if (product === null) return "";
     const chosen = product.addOns.filter((addOn) => order.addOnIds.includes(addOn.id));
     if (chosen.length === 0) return "";
     return " + " + chosen.map((addOn) => addOn.name).join(", ");
   }
 
-  // How much of ONE ingredient a single order needs
-  function amountForOrder(order, ingredientId) {
-    const product = getProduct(order.productId);
-    if (product === null) return 0;
-
-    // From the recipe
-    const fromRecipe = product.recipe
-      .filter((row) => row.ingredientId === ingredientId)
-      .reduce((sum, row) => sum + row.qtyPerCake, 0);
-
-    // From the add-ons the customer chose
-    const chosenAddOns = product.addOns.filter((addOn) => order.addOnIds.includes(addOn.id));
-    const fromAddOns = chosenAddOns.reduce(
-      (sum, addOn) =>
-        sum +
-        addOn.extraIngredients
-          .filter((x) => x.ingredientId === ingredientId)
-          .reduce((s, x) => s + x.qty, 0),
-      0
-    );
-
-    return order.quantity * (fromRecipe + fromAddOns);
+  // How much of one ingredient ONE cake needs (0 if it is not in the recipe)
+  function amountPerCake(product, ingredientId) {
+    const row = product.recipe.filter((r) => r.ingredientId === ingredientId)[0];
+    return row ? row.qtyPerCake : 0;
   }
 
-  // ---------- Calculations (derived from props + state) ----------
-  const ordersOnDate = showAll
-    ? activeOrders
-    : activeOrders.filter((order) => order.collectionDate === selectedDate);
+  // ---------- 3. Ingredients needed ----------
 
-  // Text used in headings and messages
-  const periodLabel = showAll ? "all dates (" + dates.length + " dates)" : selectedDate;
+  const needs = [];
+  for (const ing of ingredients) {
+    // Add up this ingredient for every chosen order
+    let needed = 0;
+    for (const order of chosenOrders) {
+      const product = getProduct(order.productId);
+      needed = needed + order.quantity * amountPerCake(product, ing.id);
+    }
 
-  const needs = ingredients
-    .map((ing) => {
-      const needed = ordersOnDate.reduce((sum, order) => sum + amountForOrder(order, ing.id), 0);
-      return {
+    // Only list ingredients that are actually needed
+    if (needed > 0) {
+      const short = needed > ing.stock ? needed - ing.stock : 0;
+      needs.push({
         id: ing.id,
         name: ing.name,
         unit: ing.unit,
         needed: needed,
         stock: ing.stock,
-        short: needed > ing.stock ? needed - ing.stock : 0,
-      };
-    })
-    .filter((row) => row.needed > 0);
+        short: short,
+      });
+    }
+  }
 
   const shortages = needs.filter((row) => row.short > 0);
 
-  // How many more of a cake can be made with stock left after this date's orders
-  function maxExtraCakes(product) {
-    const perIngredient = product.recipe.map((row) => {
-      const ingMatches = ingredients.filter((ing) => ing.id === row.ingredientId);
-      const stock = ingMatches.length > 0 ? ingMatches[0].stock : 0;
-      const needMatches = needs.filter((n) => n.id === row.ingredientId);
-      const alreadyNeeded = needMatches.length > 0 ? needMatches[0].needed : 0;
-      const left = stock - alreadyNeeded > 0 ? stock - alreadyNeeded : 0;
-      return {
-        name: ingMatches.length > 0 ? ingMatches[0].name : "Unknown ingredient",
-        cakes: Math.floor(left / row.qtyPerCake),
-      };
-    });
+  // ---------- 4. Extra cakes the stock still allows ----------
 
-    if (perIngredient.length === 0) return { name: "-", cakes: 0 };
-
-    // The ingredient that allows the fewest cakes is the limiting one
-    return perIngredient.reduce((lowest, current) =>
-      current.cakes < lowest.cakes ? current : lowest
-    );
+  // Stock left of one ingredient after the chosen orders (never below 0)
+  function stockLeft(ingredientId) {
+    const ing = ingredients.filter((i) => i.id === ingredientId)[0];
+    const neededRow = needs.filter((n) => n.id === ingredientId)[0];
+    const needed = neededRow ? neededRow.needed : 0; // 0 if the chosen orders don't use it
+    return ing.stock > needed ? ing.stock - needed : 0;
   }
+
+  // Name of an ingredient from its id
+  function ingredientName(ingredientId) {
+    return ingredients.filter((i) => i.id === ingredientId)[0].name;
+  }
+
+  // How many MORE of this cake can be made, and which ingredient runs out first
+  function extraCakes(product) {
+    // 1. How many cakes each recipe ingredient would allow on its own
+    const perIngredient = product.recipe.map((row) => ({
+      name: ingredientName(row.ingredientId),
+      cakes: Math.floor(stockLeft(row.ingredientId) / row.qtyPerCake),
+    }));
+
+    // 2. The smallest number is the answer
+    const fewest = Math.min(...perIngredient.map((x) => x.cakes));
+
+    // 3. The ingredient that gave that number is the one holding it back
+    const limiting = perIngredient.filter((x) => x.cakes === fewest)[0];
+
+    return { cakes: fewest, limitedBy: limiting.name };
+  } 
+
+  // ---------- What is shown ----------
 
   return (
     <div className="bake-planner">
       <h2>Bake Planner</h2>
 
-      <label>
-        Collection date:{" "}
-        <input
-          type="date"
-          value={showAll ? "" : selectedDate}
-          onChange={(e) => handlePickDate(e.target.value)}
-        />
-      </label>
+      {/* Choose which orders to plan for */}
       <div>
-        <button onClick={() => setShowAll(true)} style={showAll ? { fontWeight: "bold" } : {}}>
-          All orders
-        </button>
+        <button onClick={() => setSelected("all")}>All orders</button>
         {dates.map((date) => (
-          <button
-            key={date}
-            onClick={() => handlePickDate(date)}
-            style={!showAll && date === selectedDate ? { fontWeight: "bold" } : {}}
-          >
+          <button key={date} onClick={() => setSelected(date)}>
             {date}
           </button>
         ))}
       </div>
+      <p>Showing: {selected === "all" ? "all orders" : selected}</p>
 
-      {ordersOnDate.length === 0 ? (
-        <p>{showAll ? "No orders to bake." : "No orders to collect on " + (selectedDate || "this date") + "."}</p>
-      ) : (
+      {chosenOrders.length === 0 && <p>No orders to bake.</p>}
+
+      {chosenOrders.length > 0 && (
         <>
-          <h3>
-            {ordersOnDate.length} order(s) for {periodLabel}
-          </h3>
+          <h3>Orders ({chosenOrders.length})</h3>
           <ul>
-            {ordersOnDate.map((order) => (
+            {chosenOrders.map((order) => (
               <li key={order.id}>
-                {showAll && order.collectionDate + " - "}
-                {order.id}: {order.quantity} x {getCakeName(order)}
+                {order.collectionDate} - {order.id}: {order.quantity} x {getCakeName(order)}
                 {getAddOnText(order)} ({order.customerName})
               </li>
             ))}
           </ul>
 
-          {shortages.length > 0 ? (
+          {shortages.length > 0 && (
             <p style={{ color: "red" }}>
-              Not enough stock:{" "}
-              {shortages.map((row) => row.name + " (short " + row.short + " " + row.unit + ")").join(", ")}
-              . Please restock in Inventory.
-            </p>
-          ) : (
-            <p style={{ color: "green" }}>
-              You have enough stock for every order {showAll ? "combined" : "on this date"}.
+              Not enough stock: {shortages.map((row) => row.name).join(", ")}. Please restock in
+              Inventory.
             </p>
           )}
+          {shortages.length === 0 && (
+            <p style={{ color: "green" }}>You have enough stock for these orders.</p>
+          )}
 
-          <h3>Ingredients needed {showAll ? "(all orders combined)" : ""}</h3>
+          <h3>Ingredients needed</h3>
           <table>
             <thead>
               <tr>
@@ -210,14 +187,12 @@ function BakePlanner({ orders, products, ingredients }) {
 
       <h3>Extra cakes you can still accept</h3>
       <ul>
-        {products.map((product) => {
-          const result = maxExtraCakes(product);
-          return (
-            <li key={product.id}>
-              {product.name}: {result.cakes} more (limited by {result.name})
-            </li>
-          );
-        })}
+        {products.map((product) => (
+          <li key={product.id}>
+            {product.name}: {extraCakes(product).cakes} more (limited by{" "}
+            {extraCakes(product).limitedBy})
+          </li>
+        ))}
       </ul>
     </div>
   );

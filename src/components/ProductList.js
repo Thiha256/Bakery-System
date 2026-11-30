@@ -29,11 +29,7 @@ function ProductList({ products, ingredients, orders, onDeleteProduct }) {
 function ProductItem({ product, ingredients, orders, onDeleteProduct }) {
   // Look up an ingredient's name and unit from its id
   function getIngredient(ingredientId) {
-    const matches = ingredients.filter((ing) => ing.id === ingredientId);
-    if (matches.length === 0) {
-      return { name: "Unknown ingredient", unit: "" };
-    }
-    return matches[0];
+    return ingredients.filter((ing) => ing.id === ingredientId)[0];
   }
 
   function handleDelete() {
@@ -81,15 +77,6 @@ function ProductItem({ product, ingredients, orders, onDeleteProduct }) {
           {product.addOns.map((addOn) => (
             <li key={addOn.id}>
               {addOn.name} (+${addOn.price})
-              {addOn.extraIngredients.length > 0 &&
-                " uses " +
-                  addOn.extraIngredients
-                    .map(
-                      (x) =>
-                        x.qty + " " + getIngredient(x.ingredientId).unit + " " +
-                        getIngredient(x.ingredientId).name
-                    )
-                    .join(", ")}
             </li>
           ))}
         </ul>

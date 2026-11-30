@@ -169,13 +169,9 @@ function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient
   }
 
   function handleDelete() {
-    // Cakes that use this ingredient in their recipe or in an add-on
+    // Cakes that use this ingredient in their recipe
     const usedIn = products.filter(
-      (p) =>
-        p.recipe.filter((row) => row.ingredientId === ingredient.id).length > 0 ||
-        p.addOns.filter(
-          (addOn) => addOn.extraIngredients.filter((x) => x.ingredientId === ingredient.id).length > 0
-        ).length > 0
+      (p) => p.recipe.filter((row) => row.ingredientId === ingredient.id).length > 0
     );
 
     // Block the delete if any cake uses it

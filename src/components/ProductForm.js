@@ -2,7 +2,7 @@
 // The baker adds a cake with:
 //   - name, price, description, image URL
 //   - any number of recipe rows (ingredient + amount for ONE cake)
-//   - any number of add-ons (name + price, and optionally an extra ingredient it uses)
+//   - any number of add-ons (name + price)
 // Customers will only see these add-ons on this cake's order form.
 import { useState } from "react";
 
@@ -39,7 +39,7 @@ function ProductForm({ ingredients, onAddProduct }) {
 
   // ---------- Add-on rows ----------
   function handleAddAddOnRow() {
-    setAddOns((prev) => [...prev, { name: "", price: "", extraIngredientId: "", extraQty: "" }]);
+    setAddOns((prev) => [...prev, { name: "", price: "" }]);
   }
 
   function handleRemoveAddOnRow(targetIndex) {
@@ -55,18 +55,6 @@ function ProductForm({ ingredients, onAddProduct }) {
   function handleAddOnPrice(targetIndex, value) {
     setAddOns((prev) =>
       prev.map((row, i) => (i === targetIndex ? { ...row, price: value } : row))
-    );
-  }
-
-  function handleAddOnIngredient(targetIndex, value) {
-    setAddOns((prev) =>
-      prev.map((row, i) => (i === targetIndex ? { ...row, extraIngredientId: value } : row))
-    );
-  }
-
-  function handleAddOnQty(targetIndex, value) {
-    setAddOns((prev) =>
-      prev.map((row, i) => (i === targetIndex ? { ...row, extraQty: value } : row))
     );
   }
 
@@ -89,11 +77,6 @@ function ProductForm({ ingredients, onAddProduct }) {
       (row) => row.name.trim() === "" || row.price === "" || Number(row.price) < 0
     );
     if (badAddOns.length > 0) return "Every add-on needs a name and a price ($0 or more).";
-
-    const missingExtraQty = addOns.filter(
-      (row) => row.extraIngredientId !== "" && (row.extraQty === "" || Number(row.extraQty) <= 0)
-    );
-    if (missingExtraQty.length > 0) return "Enter how much extra ingredient each add-on uses.";
 
     return "";
   }
@@ -124,10 +107,6 @@ function ProductForm({ ingredients, onAddProduct }) {
         id: "a-" + Date.now() + "-" + i,
         name: row.name.trim(),
         price: Number(row.price),
-        extraIngredients:
-          row.extraIngredientId === ""
-            ? []
-            : [{ ingredientId: row.extraIngredientId, qty: Number(row.extraQty) }],
       })),
     };
 
@@ -224,28 +203,6 @@ function ProductForm({ ingredients, onAddProduct }) {
               value={row.price}
               onChange={(e) => handleAddOnPrice(i, e.target.value)}
             />
-            <select
-              value={row.extraIngredientId}
-              onChange={(e) => handleAddOnIngredient(i, e.target.value)}
-            >
-              <option value="">No extra ingredient</option>
-              {ingredients.map((ing) => (
-                <option key={ing.id} value={ing.id}>
-                  {ing.name}
-                </option>
-              ))}
-            </select>
-            {row.extraIngredientId !== "" && (
-              <>
-                <input
-                  type="number"
-                  placeholder="Extra amount"
-                  value={row.extraQty}
-                  onChange={(e) => handleAddOnQty(i, e.target.value)}
-                />
-                <span> {getUnit(row.extraIngredientId)} </span>
-              </>
-            )}
             <button type="button" onClick={() => handleRemoveAddOnRow(i)}>
               Remove
             </button>
