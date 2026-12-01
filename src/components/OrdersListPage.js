@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 const filterOptions = ["Pending", "Baking", "Ready"];
 
-function OrdersList({ orders, setOrders }) {
+function OrdersList({ orders, setOrders, onSelectOrder }) {
   const [selectedFilters, setSelectedFilters] = useState([])
   const displayedOrders = orders.filter((order) => 
         selectedFilters.length === 0 || selectedFilters.includes(order.status));
@@ -22,22 +22,34 @@ function OrdersList({ orders, setOrders }) {
           <th>Collection Date</th>
           <th>Status</th>
           <th>Order Placed</th>
+          <th>Details</th>
         </tr>
-        {displayedOrders.map((order) => <Order key={order.id} order={order}/>)}
+        {displayedOrders.map((order) => (
+          <OrderRow key={order.id} order={order} onSelectOrder={onSelectOrder} />
+        ))}
       </table>  
-      </>
+    </>
   );
 }
-function Order({ order }) {
+function OrderRow({ order, onSelectOrder }) {
   return(
     <tr>
       <td>{order.id.slice(4)}</td>
       <td>{order.customerName}</td>
       <td>{initialProducts.find((product) => product.id === order.productId)?.name}</td> 
       <td>{order.quantity}</td> 
-      <td>{order.collectionDate}</td>
+      <td><time dateTime={order.collectionDate}>{order.collectionDate}</time></td>
       <td>{order.status}</td>
-      <td>{order.createdAt.slice(0, 10)}</td>
+      <td><time dateTime={order.createdAt}>{order.createdAt.slice(0, 10)}</time></td>
+      <td>
+        <button
+          type="button"
+          aria-label={`View details for order ${order.id}`}
+          onClick={() => onSelectOrder(order.id)}
+        >
+          View details
+        </button>
+      </td>
     </tr>
   )
 }
@@ -68,18 +80,21 @@ function SortBy({ orders, setOrders }) {
 }
 
   return(
-    <select value={sortOption} onChange={
+    <label>
+        Sort by:
+        <select value={sortOption} onChange={
             (event) => {
-              const config = event.target.value;
-              setSortOption(config);
-              sortOrders(config);
+                const config = event.target.value;
+                setSortOption(config);
+                sortOrders(config);
             }}>
-      <option value="orderId-ascending">Order Id, Ascending</option>
-      <option value="quantity-ascending">Quantity, Low to High</option>
-      <option value="quantity-descending">Quantity, High to Low</option>
-      <option value="collection-ascending">Collection Date, Earliest first</option>
-      <option value="collection-descending">Collection Date, Latest first</option>
-  </select>
+        <option value="orderId-ascending">Order Id, Ascending</option>
+        <option value="quantity-ascending">Quantity, Low to High</option>
+        <option value="quantity-descending">Quantity, High to Low</option>
+        <option value="collection-ascending">Collection Date, Earliest first</option>
+        <option value="collection-descending">Collection Date, Latest first</option>
+    </select>
+    </label>
   )
 }
 function FilterList({ selectedFilters, setSelectedFilters }) {
