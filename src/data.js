@@ -157,7 +157,7 @@ export const initialOrders = [
     productId: "p-2",
     quantity: 1,
     addOnIds: [],
-    collectionDate: "2026-12-05",
+    collectionDate: new Date().toLocaleDateString('en-CA'),
     total: 32,
     status: "Pending",
     notes: "",

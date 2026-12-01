@@ -1,19 +1,18 @@
-import { initialOrders, initialProducts } from "../data";
+import {initialProducts } from "../data";
 import './OrdersList.css';
 import { useState } from 'react';
 
 const filterOptions = ["Pending", "Baking", "Ready"];
 
-function OrdersList() {
-  const [orders, setOrders] = useState(initialOrders);
-  const [filters, setFilters] = useState([])
+function OrdersList({ orders, setOrders }) {
+  const [selectedFilters, setSelectedFilters] = useState([])
   const displayedOrders = orders.filter((order) => 
-    filters.length === 0 || filters.includes(order.status));
+        selectedFilters.length === 0 || selectedFilters.includes(order.status));
   return(
     <>
       <h1>Orders List</h1>
       <SortBy orders={orders} setOrders={setOrders}/>
-      <FilterList filters={filters} setFilters={setFilters}/>
+      <FilterList selectedFilters={selectedFilters} setSelectedFilters={setSelectedFilters}/>
       <table>
         <tr>
           <th>Order ID</th>
@@ -24,7 +23,7 @@ function OrdersList() {
           <th>Status</th>
           <th>Order Placed</th>
         </tr>
-        {displayedOrders.map((order) => <Order order={order}/>)}
+        {displayedOrders.map((order) => <Order key={order.id} order={order}/>)}
       </table>  
       </>
   );
@@ -83,18 +82,18 @@ function SortBy({ orders, setOrders }) {
   </select>
   )
 }
-function FilterList({ filters, setFilters }) {
+function FilterList({ selectedFilters, setSelectedFilters }) {
   return(
-    <ul>
+    <ul className="filter-list">
       {filterOptions.map((option) => 
-        <FilterOption filters={filters} setFilters={setFilters} status={option}/>)}
+        <FilterOption key={option} selectedFilters={selectedFilters} setSelectedFilters={setSelectedFilters} status={option}/>)}
     </ul>
   )
 }
 
-function FilterOption({ status, filters, setFilters }) {
+function FilterOption({ status, selectedFilters, setSelectedFilters }) {
   function updateFilters(status) {
-    setFilters((prev) => {
+    setSelectedFilters((prev) => {
       if (prev.includes(status)) {
         return prev.filter((option) => option !== status );
       } else {
@@ -109,7 +108,7 @@ function FilterOption({ status, filters, setFilters }) {
         {status}
         <input type="checkbox" 
               value={status}
-              checked={filters.includes(status)}
+              checked={selectedFilters.includes(status)}
               onChange={() => updateFilters(status)} />
         </label>
     </li>

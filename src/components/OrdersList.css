@@ -18,6 +18,9 @@ th {
     gap: 5px;
 }
 
-ul {
+.filter-list {
+    display: flex;
     list-style-type: none;
+    gap: 20px;
+    padding: 0;
 }
