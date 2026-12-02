@@ -2,9 +2,9 @@ import React from "react";
 
 function FormInput({ label, type, value, onChange, error, min, max, placeholder }) {
   return (
-    <div>
+    <div className="form-field grow">
       <label>
-        {label}:
+        <span>{label}</span>
         <input
           type={type}
           value={value}

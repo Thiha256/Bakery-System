@@ -8,7 +8,8 @@ export default function OrderConfirmation({ order, product, onBackToMenu }) {
 
   return (
     <div>
-      <PageHeader title="Order Confirmed 🎉" subtitle={"Order no. " + order.id} />
+      <PageHeader title="Order Received!!" subtitle={"Order no. " + order.id} />
+      <p>The baker will confirm your order. Please pay by cash or PayNow on collection.</p>
       <AlertMessage type="success" message={"Thank you, " + order.customerName + "!"} />
 
       <Card title="Your order">

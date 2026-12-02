@@ -5,14 +5,18 @@ export default function AddOnSelector({ addOns, selectedIds, onToggle }) {
     <div>
       <h3>Add-ons</h3>
       {addOns.map((addOn) => (
-        <div key={addOn.id}>
+        <label
+          key={addOn.id}
+          className={selectedIds.includes(addOn.id) ? "addon-row selected" : "addon-row"}
+        >
           <input
             type="checkbox"
             checked={selectedIds.includes(addOn.id)}
             onChange={() => onToggle(addOn.id)}
           />
-          {addOn.name} (+${addOn.price})
-        </div>
+          <span className="addon-name">{addOn.name}</span>
+          <span className="addon-price">+${addOn.price}</span>
+        </label>
       ))}
     </div>
   );

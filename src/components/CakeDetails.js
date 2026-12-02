@@ -5,14 +5,14 @@ import FormInput from "./FormInput";
 import OrderSummary from "./OrderSummary";
 import AlertMessage from "./AlertMessage";
 
-const MIN_DAYS = 2; // must order 2 days before
-const MAX_DAYS = 7; // can only order up to 1 week ahead
-const DEFAULT_MAX_QTY = 10; // used until the baker adds maxQuantity
+const MIN_DAYS = 2; 
+const MAX_DAYS = 7; 
+const DEFAULT_MAX_QTY = 10; 
 
-// only numbers, up to 8 digits (same as L08 Activity 3)
+
 const validPhoneNumber = /^\d{0,8}$/;
 
-// turn a Date into "YYYY-MM-DD" (same format as collectionDate in data.js)
+
 function formatDate(date) {
     const year = date.getFullYear();
     let month = date.getMonth() + 1;
@@ -31,9 +31,7 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
     const [selectedIds, setSelectedIds] = useState([]);
     const [error, setError] = useState("");
 
-    // ---- normal variables (calculated from state/props, not stored) ----
 
-    // dates the customer can choose: today + 2 ... today + 7
     const dateOptions = [];
     for (let days = MIN_DAYS; days <= MAX_DAYS; days++) {
         const date = new Date();
@@ -41,19 +39,14 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
         dateOptions.push(formatDate(date));
     }
 
-    // quantity options: 1 ... max
     const maxQty = product.maxQuantity ? product.maxQuantity : DEFAULT_MAX_QTY;
-    const quantityOptions = [];
-    for (let i = 1; i <= maxQty; i++) {
-        quantityOptions.push(i);
-    }
 
-    // live total = (base price + chosen add-ons) x quantity
+
     const chosenAddOns = product.addOns.filter((addOn) => selectedIds.includes(addOn.id));
     const addOnTotal = chosenAddOns.reduce((acc, addOn) => acc + addOn.price, 0);
     const total = (product.basePrice + addOnTotal) * quantity;
 
-    // ---- event handlers ----
+
 
     function handleToggleAddOn(id) {
         if (selectedIds.includes(id)) {
@@ -61,6 +54,15 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
         } else {
             setSelectedIds((prev) => [...prev, id]); // tick
         }
+    }
+
+    // quantity − and + buttons (stay between 1 and maxQty)
+    function handleDecrease() {
+        if (quantity > 1) setQuantity(quantity - 1);
+    }
+
+    function handleIncrease() {
+        if (quantity < maxQty) setQuantity(quantity + 1);
     }
 
     function handlePhone(e) {
@@ -88,7 +90,7 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
 
         setError("");
 
-        // send the order up to App (child-to-parent, L12)
+
         onPlaceOrder({
             customerName: customerName.trim(),
             phone: phone,
@@ -104,81 +106,98 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
 
     return (
         <div>
-            <button onClick={onBack}>← Back to menu</button>
+            <button type="button" className="back-link" onClick={onBack}>‹ Back to cakes</button>
 
-            <PageHeader title={product.name} subtitle={product.description} />
-            <img src={product.image} alt={product.name} width="300" />
-            <p>Price: ${product.basePrice}</p>
+            <PageHeader title="Order your cake" subtitle={product.description} />
 
-            <form onSubmit={handleSubmit}>
-                {error !== "" && <AlertMessage type="error" message={error} />}
+            <form className="order-layout" onSubmit={handleSubmit}>
+                {/* ---- left side: the form ---- */}
+                <div className="order-form">
+                    <section className="form-section">
+                        {product.addOns.length > 0 ? (
+                            <AddOnSelector
+                                addOns={product.addOns}
+                                selectedIds={selectedIds}
+                                onToggle={handleToggleAddOn}
+                            />
+                        ) : (
+                            <div>
+                                <h3>Add-ons</h3>
+                                <p>This cake has no add-ons.</p>
+                            </div>
+                        )}
+                    </section>
 
-                {product.addOns.length > 0 ? (
-                    <AddOnSelector
-                        addOns={product.addOns}
-                        selectedIds={selectedIds}
-                        onToggle={handleToggleAddOn}
+                    <section className="form-section">
+                        <h3>Collection details</h3>
+                        <div className="form-row">
+                            <div className="form-field">
+                                <span>Quantity</span>
+                                <div className="stepper">
+                                    <button type="button" onClick={handleDecrease}>−</button>
+                                    <span className="stepper-value">{quantity}</span>
+                                    <button type="button" onClick={handleIncrease}>+</button>
+                                </div>
+                            </div>
+
+                            <label className="form-field grow">
+                                <span>Collection date</span>
+                                <select value={collectionDate} onChange={(e) => setCollectionDate(e.target.value)}>
+                                    <option value="">Choose a date</option>
+                                    {dateOptions.map((date) => (
+                                        <option key={date} value={date}>
+                                            {date}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                        </div>
+                        <p className="info-note">📅 Order 2–7 days before collection.</p>
+                    </section>
+
+                    <section className="form-section">
+                        <h3>Contact details</h3>
+                        <div className="form-row">
+                            <FormInput
+                                label="Name"
+                                value={customerName}
+                                onChange={(e) => setCustomerName(e.target.value)}
+                                placeholder="e.g. Mei Ling"
+                            />
+
+                            <FormInput
+                                label="Phone number (+65)"
+                                value={phone}
+                                onChange={handlePhone}
+                                placeholder="9123 4567"
+                            />
+                        </div>
+
+                        <label className="form-field">
+                            <span>Notes (optional)</span>
+                            <textarea
+                                value={notes}
+                                onChange={(e) => setNotes(e.target.value)}
+                                placeholder="e.g. Happy Birthday on the plaque"
+                            />
+                        </label>
+                    </section>
+                </div>
+
+                {/* ---- right side: summary + button ---- */}
+                <aside className="summary-box">
+                    <OrderSummary
+                        product={product}
+                        chosenAddOns={chosenAddOns}
+                        quantity={quantity}
+                        collectionDate={collectionDate}
+                        total={total}
                     />
-                ) : (
-                    <p>This cake has no add-ons.</p>
-                )}
 
-                <label>
-                    Quantity:
-                    <select value={quantity} onChange={(e) => setQuantity(Number(e.target.value))}>
-                        {quantityOptions.map((num) => (
-                            <option key={num} value={num}>
-                                {num}
-                            </option>
-                        ))}
-                    </select>
-                </label>
+                    {error !== "" && <AlertMessage type="error" message={error} />}
 
-                <br />
-
-                <label>
-                    Collection date:
-                    <select value={collectionDate} onChange={(e) => setCollectionDate(e.target.value)}>
-                        <option value="">-- choose a date --</option>
-                        {dateOptions.map((date) => (
-                            <option key={date} value={date}>
-                                {date}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-                <p>Please order at least 2 days before. You can order up to 1 week ahead.</p>
-
-                <FormInput
-                    label="Name"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Mei Ling"
-                />
-
-                <FormInput
-                    label="Phone +65"
-                    value={phone}
-                    onChange={handlePhone}
-                    placeholder="91234567"
-                />
-
-                <FormInput
-                    label="Notes (optional)"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="e.g. Happy Birthday on the plaque"
-                />
-
-                <OrderSummary
-                    product={product}
-                    chosenAddOns={chosenAddOns}
-                    quantity={quantity}
-                    collectionDate={collectionDate}
-                    total={total}
-                />
-
-                <button type="submit"  >Place order</button>
+                    <button type="submit" className="place-order-button">Place pre-order</button>
+                </aside>
             </form>
         </div>
     );

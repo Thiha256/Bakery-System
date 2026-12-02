@@ -1,0 +1,499 @@
+/* ===== Colours ===== */
+:root {
+  --background: #FAF9F5;
+  --blueberry: #46549A;
+  --butter: #FFF4D6;
+  --text: #282B40;
+}
+
+/* ===== Whole page ===== */
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== Headings ===== */
+h1 {
+  color: var(--blueberry);
+  margin-bottom: 4px;
+}
+
+h3 {
+  color: var(--blueberry);
+}
+
+/* ===== Buttons ===== */
+button {
+  background-color: var(--blueberry);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 4px 4px 4px 0;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* ===== Inputs and dropdowns ===== */
+input[type="text"],
+select {
+  border: 1px solid var(--blueberry);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin: 4px 8px;
+  font-size: 15px;
+  background-color: white;
+  color: var(--text);
+}
+
+label {
+  display: inline-block;
+  margin: 6px 0;
+}
+
+/* ===== Images ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* ===== Card (Welcome page + Confirmation page) ===== */
+.card {
+  background-color: var(--butter);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+/* ===== Cake Menu: cakes in a grid ===== */
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background-color: white;
+  border: 1px solid #E7E2D6;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image {
+  position: relative;
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-body h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.price {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.addon-info {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  color: #6B6E80;
+}
+
+.choose-button {
+  margin: auto 0 0;
+  width: 100%;
+  background-color: white;
+  color: var(--blueberry);
+  border: 2px solid var(--blueberry);
+  font-weight: bold;
+}
+
+.choose-button:hover {
+  background-color: var(--blueberry);
+  color: white;
+  opacity: 1;
+}
+
+/* ===== Alert messages ===== */
+.alert {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.alert.success {
+  background-color: var(--butter);
+  color: var(--blueberry);
+}
+
+.alert.error {
+  background-color: #FDECEC;
+  color: #B3261E;
+}
+
+.shop-status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+.shop-status.open {
+  background-color: #E6F4EA;
+  color: #1E6B34;
+}
+.shop-status.closed {
+  background-color: #FDECEC;
+  color: #B3261E;
+}
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--blueberry);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.fav-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  background-color: white;
+  color: var(--blueberry);
+}
+
+/* ===== Top bar + header ===== */
+.top-bar {
+  background-color: var(--butter);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #E7E2D6;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--blueberry);
+}
+
+.home-button {
+  background-color: white;
+  color: var(--blueberry);
+  border: 1px solid var(--blueberry);
+}
+
+/* ===== Cake Menu top: title + search + filter pills ===== */
+.menu-top {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 380px);
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.search-filter {
+  display: contents;
+}
+
+.search-filter .search-box {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+}
+
+.filter-pills {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--blueberry);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--blueberry);
+  cursor: pointer;
+}
+
+.pill.active {
+  background-color: var(--blueberry);
+  color: white;
+}
+
+.pill input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 600px) {
+  .menu-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Cake Details (Order your cake) ===== */
+.back-link {
+  background: none;
+  color: var(--blueberry);
+  padding: 0;
+  font-size: 16px;
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section {
+  background-color: white;
+  border: 1px solid #E7E2D6;
+  border-radius: 12px;
+  padding: 16px 20px 20px;
+}
+
+.form-section h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+/* add-on rows */
+.addon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border: 1px solid #DAD6CC;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.addon-row.selected {
+  background-color: #E9ECF8;
+  border-color: var(--blueberry);
+}
+
+.addon-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blueberry);
+}
+
+.addon-name {
+  flex-grow: 1;
+}
+
+.addon-price {
+  font-weight: bold;
+}
+
+/* label + input pairs */
+.form-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.form-field,
+.form-field label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.form-field.grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-field span {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: white;
+  color: var(--text);
+}
+
+.form-field textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+/* quantity − 1 + */
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.stepper button {
+  margin: 0;
+  border-radius: 0;
+  background-color: #F1EFEA;
+  color: var(--text);
+  font-size: 18px;
+  width: 44px;
+}
+
+.stepper .stepper-value {
+  width: 56px;
+  text-align: center;
+  font-weight: normal;
+}
+
+.info-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: var(--butter);
+}
+
+/* right side: order summary */
+.summary-box {
+  background-color: var(--butter);
+  border: 1px solid #F0E2B8;
+  border-radius: 12px;
+  padding: 16px 20px 20px;
+  position: sticky;
+  top: 16px;
+}
+
+.summary-box h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.summary-cake {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.summary-cake img {
+  width: 110px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.summary-row em {
+  color: #6B6E80;
+}
+
+.summary-total {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #E0D3AE;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.place-order-button {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-box {
+    position: static;
+  }
+}
