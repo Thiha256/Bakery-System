@@ -1,47 +1,38 @@
 // Page 9 - Products List
 // Shows every cake the baker sells, with its recipe (for ONE cake)
 // and the add-ons offered for that cake only.
-// The baker can search by cake name and filter with the same bar as the customer menu.
+// The baker can search the cakes by name.
 import { useState } from "react";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
 import EmptyState from "./EmptyState";
-import SearchFilterBar from "./SearchFilterBar";
 
 function ProductList({ products, ingredients, orders, onDeleteProduct }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all");
 
-  // 1. Search: cake name contains what the baker typed (small/capital letters don't matter)
-  const searchedProducts = products.filter((product) =>
+  // Search: cake name contains what the baker typed (small/capital letters don't matter)
+  const shownProducts = products.filter((product) =>
     product.name.toLowerCase().includes(query.trim().toLowerCase())
   );
 
-  // 2. Filter: the pill the baker picked
-  const shownProducts = searchedProducts.filter((product) => {
-    if (filter === "under50") return product.basePrice < 50;
-    if (filter === "addons") return product.addOns.length > 1;
-    return true; // "all"
-  });
-
   function handleClear() {
     setQuery("");
-    setFilter("all");
   }
 
   return (
     <div className="baker-page">
-      <div className="menu-top">
+      <div className="baker-top">
         <PageHeader
           title={"Products (" + products.length + ")"}
           subtitle="Every cake you sell, with its recipe and add-ons."
         />
 
-        <SearchFilterBar
-          query={query}
-          onSearch={setQuery}
-          filter={filter}
-          onFilter={setFilter}
+        <input
+          className="baker-search"
+          type="text"
+          placeholder="🔍 Search cakes by name"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
         />
       </div>
 

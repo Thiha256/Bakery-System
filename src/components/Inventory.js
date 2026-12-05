@@ -255,9 +255,29 @@ function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient
         </div>
       </td>
       <td>
-        <button className="small-button danger" onClick={handleDelete}>Delete</button>
+        <button
+          className="icon-button danger"
+          onClick={handleDelete}
+          title={"Delete " + ingredient.name}
+          aria-label={"Delete " + ingredient.name}
+        >
+          <TrashIcon />
+        </button>
       </td>
     </tr>
+  );
+}
+
+// Small bin icon for the delete button
+function TrashIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6h18" />
+      <path d="M8 6V4h8v2" />
+      <path d="M6 6l1 14h10l1-14" />
+      <path d="M10 11v6M14 11v6" />
+    </svg>
   );
 }
 
