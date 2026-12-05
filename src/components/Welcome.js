@@ -1,29 +1,36 @@
+// Page 1 - Welcome
+// Big button: continue as guest (customer) -> Cake Menu
+// Small link at the bottom: baker -> Baker Dashboard
 import React from "react";
-import PageHeader from "./PageHeader";
-import Card from "./Card";
+
 const OPEN_HOUR = 10;
 const CLOSE_HOUR = 20;
 
 function Welcome({ onChooseRole }) {
-    const currentHour = new Date().getHours();
+  const currentHour = new Date().getHours();
   const isOpen = currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR;
+
   return (
-    <div>
-      <PageHeader title="Welcome to BakeDay " subtitle="Fresh home-baked cakes, made to order." />
-            <p className={isOpen ? "shop-status open" : "shop-status closed"}>
-        {isOpen ? "We're open now" : "We're closed now"} · Open daily 10am – 8pm
-      </p>
-      {!isOpen && <p>You can still place a pre-order. The baker will see it when we open.</p>}
+    <div className="login-page">
+      <div className="login-card">
+        <span className="logo login-logo">BakeDay</span>
+        <p className="login-tagline">Fresh home-baked cakes, made to order.</p>
 
-      <Card title=" Order a cake">
-        <p>Browse our cakes, choose add-ons and pick a collection date.</p>
-        <button onClick={() => onChooseRole("customer")}>I'm a customer</button>
-      </Card>
+        <p className={isOpen ? "shop-status open" : "shop-status closed"}>
+          {isOpen ? "We're open now" : "We're closed now"} · Open daily 10am – 8pm
+        </p>
 
-      <Card title=" I'm the baker">
-        <p>Manage orders, cakes and ingredients.</p>
-        <button onClick={() => onChooseRole("baker")}>I'm the baker</button>
-      </Card>
+        <button className="login-customer-button" onClick={() => onChooseRole("customer")}>
+          Continue as guest
+        </button>
+
+        <div className="login-baker">
+          Are you the baker?{" "}
+          <button type="button" className="login-baker-link" onClick={() => onChooseRole("baker")}>
+            Baker log in
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

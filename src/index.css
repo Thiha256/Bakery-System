@@ -192,18 +192,6 @@ img {
   padding: 3px 10px;
   border-radius: 12px;
 }
-.fav-button {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  margin: 0;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 14px;
-  background-color: white;
-  color: var(--blueberry);
-}
-
 /* ===== Top bar + header ===== */
 .top-bar {
   background-color: var(--butter);
@@ -730,4 +718,220 @@ img {
 
 @media (max-width: 600px) {
   .baker-bg .app { margin: 8px; padding: 16px; }
+}
+
+/* =========================================================
+   Log in page (demo)
+   ========================================================= */
+.login-page {
+  /* fill the whole screen behind the card */
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  background-image: url("./images/baking-pattern.webp");
+  background-repeat: repeat;
+  background-size: 640px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: white;
+  border: 1px solid #E7E2D6;
+  border-radius: 16px;
+  padding: 36px 32px 24px;
+  box-shadow: 0 8px 24px rgba(40, 43, 64, 0.08);
+  text-align: center;
+}
+
+.login-logo {
+  display: block;
+  font-size: 40px;
+}
+
+.login-tagline {
+  margin: 4px 0 8px;
+}
+
+.login-customer-button {
+  width: 100%;
+  margin: 20px 0 24px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.login-baker {
+  border-top: 1px solid #E7E2D6;
+  padding-top: 14px;
+  font-size: 14px;
+  color: #6B6E80;
+}
+
+.login-baker-link {
+  background: none;
+  color: var(--blueberry);
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+/* ===== Header buttons (Cart + Log out) ===== */
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* =========================================================
+   Calendar (Cake details)
+   ========================================================= */
+.calendar {
+  max-width: 380px;
+}
+
+.calendar-head {
+  text-align: center;
+  margin: 6px 0 8px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #6B6E80;
+}
+
+.calendar-day {
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.calendar-day.available {
+  background-color: white;
+  color: var(--text);
+  border: 1px solid var(--blueberry);
+}
+
+.calendar-day.unavailable {
+  background-color: #E4E4E8;
+  color: #A0A2AE;
+  border: 1px solid #E4E4E8;
+}
+
+.calendar-day.selected {
+  background-color: var(--blueberry);
+  color: white;
+  border: 1px solid var(--blueberry);
+}
+
+.calendar-day:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.legend-box.available {
+  background-color: white;
+  border: 1px solid var(--blueberry);
+}
+
+.legend-box.unavailable {
+  background-color: #E4E4E8;
+}
+
+.legend-box.selected {
+  background-color: var(--blueberry);
+}
+
+/* =========================================================
+   Cart
+   ========================================================= */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E7E2D6;
+}
+
+.cart-item img {
+  width: 90px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.muted-text {
+  font-size: 14px;
+  color: #6B6E80;
+}
+
+.remove-button {
+  background-color: white;
+  color: #B3261E;
+  border: 1px solid #B3261E;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+/* ===== Cake card: Order + Add to cart buttons ===== */
+.card-buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.card-buttons .choose-button {
+  margin: 0;
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 14px;
+  white-space: nowrap;
 }

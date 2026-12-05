@@ -4,10 +4,7 @@
 // 3. We compare that with the stock to show what is short.
 // 4. We show how many MORE of each cake the leftover stock can make.
 import { useState } from "react";
-import Card from "./Card";
-import PageHeader from "./PageHeader";
-import AlertMessage from "./AlertMessage";
-import EmptyState from "./EmptyState";
+import { Card, PageHeader } from "./component";
 
 function BakePlanner({ orders, products, ingredients }) {
   // ---------- 1. Which orders to plan for ----------
@@ -144,23 +141,26 @@ function BakePlanner({ orders, products, ingredients }) {
 
       {chosenOrders.length === 0 && (
         <Card title="Orders">
-          <EmptyState message="No orders to bake." />
+          <div>
+            <p>No orders to bake.</p>
+          </div>
         </Card>
       )}
 
       {chosenOrders.length > 0 && (
         <>
           {shortages.length > 0 && (
-            <AlertMessage
-              type="error"
-              message={
+            <p className="alert error">
+              ✕ {
                 "Not enough stock: " + shortages.map((row) => row.name).join(", ") +
                 ". Please restock in Inventory."
               }
-            />
+            </p>
           )}
           {shortages.length === 0 && (
-            <AlertMessage type="success" message="You have enough stock for these orders." />
+            <p className="alert success">
+              ✓ You have enough stock for these orders.
+            </p>
           )}
 
           <Card title={"Orders (" + chosenOrders.length + ")"}>

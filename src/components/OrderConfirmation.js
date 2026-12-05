@@ -1,40 +1,48 @@
+// Customer page - Order confirmation
+// One checkout can create several orders (one per cake in the cart),
+// all with the same collection date and contact details.
 import React from "react";
-import PageHeader from "./PageHeader";
-import AlertMessage from "./AlertMessage";
-import Card from "./Card";
+import { PageHeader, Card } from "./component";
 
-export default function OrderConfirmation({ order, product, onBackToMenu }) {
-  const chosenAddOns = product.addOns.filter((addOn) => order.addOnIds.includes(addOn.id));
+export default function OrderConfirmation({ orders, products, onBackToMenu }) {
+  const firstOrder = orders[0];
+  const grandTotal = orders.reduce((acc, order) => acc + order.total, 0);
 
   return (
     <div>
-      <PageHeader title="Order Received!!" subtitle={"Order no. " + order.id} />
+      <PageHeader
+        title="Order Received!!"
+        subtitle={"Order no. " + orders.map((order) => order.id).join(", ")}
+      />
       <p>The baker will confirm your order. Please pay by cash or PayNow on collection.</p>
-      <AlertMessage type="success" message={"Thank you, " + order.customerName + "!"} />
+      <p className="alert success">
+        ✓ {"Thank you, " + firstOrder.customerName + "!"}
+      </p>
 
-      <Card title="Your order">
-        <p>Cake: {product.name}</p>
+      {orders.map((order) => {
+        const product = products.find((p) => p.id === order.productId);
+        const chosenAddOns = product.addOns.filter((addOn) => order.addOnIds.includes(addOn.id));
+        return (
+          <Card key={order.id} title={order.id + " · " + product.name}>
+            <p>
+              Add-ons:{" "}
+              {chosenAddOns.length > 0
+                ? chosenAddOns.map((addOn) => addOn.name + " (+$" + addOn.price + ")").join(", ")
+                : "None"}
+            </p>
+            <p>Quantity: {order.quantity}</p>
+            {order.notes !== "" && <p>Notes: {order.notes}</p>}
+            <p>Status: {order.status}</p>
+            <p><strong>Subtotal: ${order.total}</strong></p>
+          </Card>
+        );
+      })}
 
-        <p>Add-ons:</p>
-        {chosenAddOns.length > 0 ? (
-          <ul>
-            {chosenAddOns.map((addOn) => (
-              <li key={addOn.id}>
-                {addOn.name} (+${addOn.price})
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>None</p>
-        )}
-
-        <p>Quantity: {order.quantity}</p>
-        <p>Collection date: {order.collectionDate}</p>
-        <p>Name: {order.customerName}</p>
-        <p>Phone: +65 {order.phone}</p>
-        {order.notes !== "" && <p>Notes: {order.notes}</p>}
-        <p>Status: {order.status}</p>
-        <h3>Total: ${order.total}</h3>
+      <Card title="Collection">
+        <p>Collection date: {firstOrder.collectionDate}</p>
+        <p>Name: {firstOrder.customerName}</p>
+        <p>Phone: +65 {firstOrder.phone}</p>
+        <h3>Total: ${grandTotal}</h3>
       </Card>
 
       <button onClick={onBackToMenu}>Back to menu</button>

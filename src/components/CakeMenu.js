@@ -1,12 +1,9 @@
 import React, { useState } from "react";
-import PageHeader from "./PageHeader";
-import SearchFilterBar from "./SearchFilterBar";
-import ProductCard from "./ProductCard";
-import EmptyState from "./EmptyState";
+import { PageHeader, SearchFilterBar, ProductCard } from "./component";
 
 const POPULAR_MIN_ORDERS = 2;
 
-export default function CakeMenu({ products, orders, favourites, onFavourite, onSelectCake }) {
+export default function CakeMenu({ products, orders, onSelectCake }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
 
@@ -52,23 +49,23 @@ export default function CakeMenu({ products, orders, favourites, onFavourite, on
       </div>
 
       {activeProducts.length === 0 ? (
-        <EmptyState message="No cakes yet. Please come back later." />
+        <div>
+          <p>No cakes yet. Please come back later.</p>
+        </div>
       ) : shownProducts.length === 0 ? (
-        <EmptyState
-          message="No cakes match your search."
-          actionLabel="Clear search"
-          onAction={handleClear}
-        />
+        <div>
+          <p>No cakes match your search.</p>
+          <button onClick={handleClear}>Clear search</button>
+        </div>
       ) : (
         <ul className="product-list">
           {shownProducts.map((product) => (
                         <ProductCard
               key={product.id}
               product={product}
-              onOrder={onSelectCake}
+              onOrder={(product) => onSelectCake(product, "order")}
+              onAddToCart={(product) => onSelectCake(product, "cart")}
               isPopular={countOrders(product.id) >= POPULAR_MIN_ORDERS}
-              favouriteCount={favourites[product.id] || 0}
-              onFavourite={() => onFavourite(product.id)}
             />
           ))}
         </ul>
