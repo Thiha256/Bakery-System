@@ -31,8 +31,7 @@ export const initialIngredients = [
 
 // ---------- Products (cakes the baker sells) ----------
 // recipe   = ingredients needed for ONE cake
-// addOns   = extras offered for THIS cake only (customer sees only these)
-//            extraIngredients = extra stock used per cake when the add-on is chosen
+// addOns   = extras offered for THIS cake only (customer sees only these): name + price
 export const initialProducts = [
   {
     id: "p-1",
@@ -49,17 +48,9 @@ export const initialProducts = [
       { ingredientId: "ing-5", qtyPerCake: 60 },
     ],
     addOns: [
-      {
-        id: "a-1",
-        name: "Extra chocolate ganache",
-        price: 5,
-        extraIngredients: [
-          { ingredientId: "ing-6", qty: 100 },
-          { ingredientId: "ing-7", qty: 50 },
-        ],
-      },
-      { id: "a-2", name: "Birthday candles (pack of 10)", price: 2, extraIngredients: [] },
-      { id: "a-3", name: "Message plaque", price: 3, extraIngredients: [] },
+      { id: "a-1", name: "Extra chocolate ganache", price: 5 },
+      { id: "a-2", name: "Birthday candles (pack of 10)", price: 2 },
+      { id: "a-3", name: "Message plaque", price: 3 },
     ],
   },
   {
@@ -77,12 +68,7 @@ export const initialProducts = [
       { ingredientId: "ing-9", qtyPerCake: 60 },
     ],
     addOns: [
-      {
-        id: "a-4",
-        name: "Gula melaka drizzle",
-        price: 4,
-        extraIngredients: [{ ingredientId: "ing-13", qty: 50 }],
-      },
+      { id: "a-4", name: "Gula melaka drizzle", price: 4 },
     ],
   },
   {
@@ -99,12 +85,7 @@ export const initialProducts = [
       { ingredientId: "ing-7", qtyPerCake: 200 },
     ],
     addOns: [
-      {
-        id: "a-5",
-        name: "Biscoff topping",
-        price: 6,
-        extraIngredients: [{ ingredientId: "ing-12", qty: 80 }],
-      },
+      { id: "a-5", name: "Biscoff topping", price: 6 },
     ],
   },
   {
@@ -123,13 +104,8 @@ export const initialProducts = [
       { ingredientId: "ing-11", qtyPerCake: 250 },
     ],
     addOns: [
-      {
-        id: "a-6",
-        name: "Extra strawberries",
-        price: 5,
-        extraIngredients: [{ ingredientId: "ing-11", qty: 150 }],
-      },
-      { id: "a-7", name: "Message plaque", price: 3, extraIngredients: [] },
+      { id: "a-6", name: "Extra strawberries", price: 5 },
+      { id: "a-7", name: "Message plaque", price: 3 },
     ],
   },
 ];
