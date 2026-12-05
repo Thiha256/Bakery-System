@@ -22,6 +22,7 @@ import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
 import AvailabilityPage from "./AvailabilityPage";
+import Nav from "./Nav";
 
 // Shared layout pieces
 import Card from "./Card";
@@ -29,16 +30,6 @@ import PageHeader from "./PageHeader";
 
 const OPEN_HOUR = 10; // shop opens 10am
 const CLOSE_HOUR = 20; // shop closes 8pm
-
-// Buttons in the baker's navigation bar
-const bakerPages = [
-  { id: "dashboard", label: "Dashboard" },
-  { id: "inventory", label: "Inventory" },
-  { id: "products", label: "Products" },
-  { id: "addCake", label: "Add a cake" },
-  { id: "planner", label: "Bake Planner" },
-  { id: "dates", label: "Collection dates" },
-];
 
 function App() {
   const [ingredients, setIngredients] = useState(initialIngredients);
@@ -171,8 +162,9 @@ function App() {
   }
 
   return (
-    <div>
-      {currentPage !== "welcome" && (
+    <div className={role === "baker" ? "baker-bg" : ""}>
+      {/* Opening-hours bar: customer pages only (hidden on Welcome and for the baker) */}
+      {currentPage !== "welcome" && role !== "baker" && (
         <div className="top-bar">
           {isOpen ? "Open now" : "Closed now"} · Open daily 10am–8pm · Pre-orders welcome
         </div>
@@ -193,20 +185,8 @@ function App() {
           </header>
         )}
 
-        {/* Baker navigation: each button changes the "currentPage" state */}
-        {role === "baker" && (
-          <nav className="baker-nav">
-            {bakerPages.map((p) => (
-              <button
-                key={p.id}
-                className={currentPage === p.id ? "active" : ""}
-                onClick={() => setCurrentPage(p.id)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </nav>
-        )}
+        {/* Baker navigation (Nav.js): shown on every baker page */}
+        {role === "baker" && <Nav currentPage={currentPage} onNavigate={setCurrentPage} />}
 
         {/* ----- Customer pages ----- */}
         {currentPage === "welcome" && <Welcome onChooseRole={handleChooseRole} />}
