@@ -32,6 +32,8 @@ export const initialIngredients = [
 // ---------- Products (cakes the baker sells) ----------
 // recipe   = ingredients needed for ONE cake
 // addOns   = extras offered for THIS cake only (customer sees only these): name + price
+// minAdvanceDays = how many days after today are blocked for collection
+//                  e.g. 2 -> tomorrow and the day after are blocked, earliest is 3 days from today
 export const initialProducts = [
   {
     id: "p-1",
@@ -40,6 +42,7 @@ export const initialProducts = [
     basePrice: 45,
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
     active: true,
+    minAdvanceDays: 2,
     recipe: [
       { ingredientId: "ing-1", qtyPerCake: 250 },
       { ingredientId: "ing-2", qtyPerCake: 200 },
@@ -60,6 +63,7 @@ export const initialProducts = [
     basePrice: 32,
     image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600",
     active: true,
+    minAdvanceDays: 1,
     recipe: [
       { ingredientId: "ing-1", qtyPerCake: 150 },
       { ingredientId: "ing-2", qtyPerCake: 120 },
@@ -78,6 +82,7 @@ export const initialProducts = [
     basePrice: 48,
     image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600",
     active: true,
+    minAdvanceDays: 3,
     recipe: [
       { ingredientId: "ing-10", qtyPerCake: 500 },
       { ingredientId: "ing-2", qtyPerCake: 150 },
@@ -95,6 +100,7 @@ export const initialProducts = [
     basePrice: 52,
     image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600",
     active: true,
+    minAdvanceDays: 2,
     recipe: [
       { ingredientId: "ing-1", qtyPerCake: 200 },
       { ingredientId: "ing-2", qtyPerCake: 180 },

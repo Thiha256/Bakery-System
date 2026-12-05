@@ -5,9 +5,9 @@ import FormInput from "./FormInput";
 import OrderSummary from "./OrderSummary";
 import AlertMessage from "./AlertMessage";
 
-const MIN_DAYS = 2; 
-const MAX_DAYS = 7; 
-const DEFAULT_MAX_QTY = 10; 
+const DEFAULT_MIN_ADVANCE_DAYS = 1; // used if a cake has no minAdvanceDays
+const DATE_CHOICES = 6;             // how many collection dates the customer can pick from
+const DEFAULT_MAX_QTY = 10;
 
 
 const validPhoneNumber = /^\d{0,8}$/;
@@ -32,8 +32,15 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
     const [error, setError] = useState("");
 
 
+    // minAdvanceDays = days after today that are blocked.
+    // e.g. 2 -> tomorrow and the day after are blocked, so the first date is 3 days from today.
+    const minAdvanceDays =
+        product.minAdvanceDays !== undefined ? product.minAdvanceDays : DEFAULT_MIN_ADVANCE_DAYS;
+    const firstDay = minAdvanceDays + 1;
+    const lastDay = firstDay + DATE_CHOICES - 1;
+
     const dateOptions = [];
-    for (let days = MIN_DAYS; days <= MAX_DAYS; days++) {
+    for (let days = firstDay; days <= lastDay; days++) {
         const date = new Date();
         date.setDate(date.getDate() + days);
         dateOptions.push(formatDate(date));
@@ -77,6 +84,11 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
 
         if (collectionDate === "") {
             setError("Please choose a collection date");
+            return;
+        }
+        // Double check: the date must be one of the allowed dates for this cake
+        if (!dateOptions.includes(collectionDate)) {
+            setError("This cake needs at least " + firstDay + " days to prepare. Please choose a later date");
             return;
         }
         if (customerName.trim() === "") {
@@ -152,7 +164,10 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
                                 </select>
                             </label>
                         </div>
-                        <p className="info-note">📅 Order 2–7 days before collection.</p>
+                        <p className="info-note">
+                            📅 This cake needs {minAdvanceDays} day{minAdvanceDays === 1 ? "" : "s"} notice.
+                            Earliest collection: {dateOptions[0]}.
+                        </p>
                     </section>
 
                     <section className="form-section">
