@@ -118,7 +118,7 @@ function BakePlanner({ orders, products, ingredients }) {
     const limiting = perIngredient.filter((x) => x.cakes === fewest)[0];
 
     return { cakes: fewest, limitedBy: limiting.name };
-  } 
+  }
 
   // ---------- What is shown ----------
 
@@ -130,23 +130,17 @@ function BakePlanner({ orders, products, ingredients }) {
       />
 
       {/* Choose which orders to plan for */}
-      <div className="filter-pills planner-pills">
-        <button
-          className={selected === "all" ? "pill active" : "pill"}
-          onClick={() => setSelected("all")}
-        >
-          All orders
-        </button>
-        {dates.map((date) => (
-          <button
-            key={date}
-            className={selected === date ? "pill active" : "pill"}
-            onClick={() => setSelected(date)}
-          >
-            {date}
-          </button>
-        ))}
-      </div>
+      <label className="planner-select">
+        <span>Collection date</span>
+        <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+          <option value="all">All orders</option>
+          {dates.map((date) => (
+            <option key={date} value={date}>
+              {date}
+            </option>
+          ))}
+        </select>
+      </label>
 
       {chosenOrders.length === 0 && (
         <Card title="Orders">
@@ -247,13 +241,16 @@ function BakePlanner({ orders, products, ingredients }) {
               </tr>
             </thead>
             <tbody>
-              {products.map((product) => (
-                <tr key={product.id}>
-                  <td className="strong">{product.name}</td>
-                  <td>{extraCakes(product).cakes}</td>
-                  <td>{extraCakes(product).limitedBy}</td>
-                </tr>
-              ))}
+              {products.map((product) => {
+                const extra = extraCakes(product); // work it out once per cake
+                return (
+                  <tr key={product.id}>
+                    <td className="strong">{product.name}</td>
+                    <td>{extra.cakes}</td>
+                    <td>{extra.limitedBy}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

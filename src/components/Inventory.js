@@ -4,6 +4,7 @@
 // An ingredient that a cake uses cannot be deleted; the baker sets its stock to 0 instead,
 // so the recipes keep it and the Bake Planner shows it as needed.
 import { useState } from "react";
+import { UNITS } from "../data";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
 import AlertMessage from "./AlertMessage";
@@ -17,6 +18,11 @@ function blockNegativeKeys(e) {
   }
 }
 
+// Low stock = at or below the ingredient's low-stock level (used by the banner and each row)
+function isLowStock(ing) {
+  return ing.stock <= ing.lowStockLevel;
+}
+
 function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDeleteIngredient }) {
   // Controlled inputs for the "add ingredient" form
   const [name, setName] = useState("");
@@ -24,9 +30,15 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
   const [stock, setStock] = useState("");
   const [lowStockLevel, setLowStockLevel] = useState("");
   const [error, setError] = useState("");
+  const [query, setQuery] = useState(""); // search box for the stock list
 
   // Derived values (computed from props, so no state needed)
-  const lowStockItems = ingredients.filter((ing) => ing.stock <= ing.lowStockLevel);
+  const lowStockItems = ingredients.filter(isLowStock);
+
+  // Ingredients whose name contains what the baker typed (small/capital letters don't matter)
+  const shownIngredients = ingredients.filter((ing) =>
+    ing.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -97,9 +109,11 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
           <label className="field">
             <span>Unit</span>
             <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-              <option value="g">g</option>
-              <option value="ml">ml</option>
-              <option value="pcs">pcs</option>
+              {UNITS.map((u) => (
+                <option key={u} value={u}>
+                  {u}
+                </option>
+              ))}
             </select>
           </label>
           <label className="field">
@@ -130,8 +144,24 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
       </Card>
 
       <Card title={"Stock list (" + ingredients.length + ")"}>
+        {ingredients.length > 0 && (
+          <input
+            className="baker-search stock-search"
+            type="text"
+            placeholder="🔍 Search ingredients"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        )}
+
         {ingredients.length === 0 ? (
           <EmptyState message="No ingredients yet. Add one above." />
+        ) : shownIngredients.length === 0 ? (
+          <EmptyState
+            message={'No ingredients match "' + query.trim() + '".'}
+            actionLabel="Clear search"
+            onAction={() => setQuery("")}
+          />
         ) : (
           <div className="table-wrap">
             <table className="data-table">
@@ -146,7 +176,7 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
                 </tr>
               </thead>
               <tbody>
-                {ingredients.map((ing) => (
+                {shownIngredients.map((ing) => (
                   <IngredientRow
                     key={ing.id}
                     ingredient={ing}
@@ -168,7 +198,7 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
 function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient }) {
   const [amount, setAmount] = useState("");
 
-  const isLow = ingredient.stock <= ingredient.lowStockLevel;
+  const isLow = isLowStock(ingredient);
 
   // Shared check: amount must be filled in and not negative
   function isValid() {

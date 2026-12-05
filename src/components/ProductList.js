@@ -101,14 +101,17 @@ function ProductItem({ product, ingredients, orders, onDeleteProduct }) {
       <h4>Recipe (per cake)</h4>
       <table className="data-table compact">
         <tbody>
-          {product.recipe.map((row) => (
-            <tr key={row.ingredientId}>
-              <td>{getIngredient(row.ingredientId).name}</td>
-              <td className="right">
-                {row.qtyPerCake} {getIngredient(row.ingredientId).unit}
-              </td>
-            </tr>
-          ))}
+          {product.recipe.map((row) => {
+            const ing = getIngredient(row.ingredientId); // look it up once per row
+            return (
+              <tr key={row.ingredientId}>
+                <td>{ing.name}</td>
+                <td className="right">
+                  {row.qtyPerCake} {ing.unit}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
 
