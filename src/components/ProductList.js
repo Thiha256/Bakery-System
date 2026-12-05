@@ -1,23 +1,61 @@
 // Page 9 - Products List
 // Shows every cake the baker sells, with its recipe (for ONE cake)
 // and the add-ons offered for that cake only.
+// The baker can search by cake name and filter with the same bar as the customer menu.
+import { useState } from "react";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
 import EmptyState from "./EmptyState";
+import SearchFilterBar from "./SearchFilterBar";
 
 function ProductList({ products, ingredients, orders, onDeleteProduct }) {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+
+  // 1. Search: cake name contains what the baker typed (small/capital letters don't matter)
+  const searchedProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+
+  // 2. Filter: the pill the baker picked
+  const shownProducts = searchedProducts.filter((product) => {
+    if (filter === "under50") return product.basePrice < 50;
+    if (filter === "addons") return product.addOns.length > 1;
+    return true; // "all"
+  });
+
+  function handleClear() {
+    setQuery("");
+    setFilter("all");
+  }
+
   return (
     <div className="baker-page">
-      <PageHeader
-        title={"Products (" + products.length + ")"}
-        subtitle="Every cake you sell, with its recipe and add-ons."
-      />
+      <div className="menu-top">
+        <PageHeader
+          title={"Products (" + products.length + ")"}
+          subtitle="Every cake you sell, with its recipe and add-ons."
+        />
+
+        <SearchFilterBar
+          query={query}
+          onSearch={setQuery}
+          filter={filter}
+          onFilter={setFilter}
+        />
+      </div>
 
       {products.length === 0 ? (
         <EmptyState message="No cakes yet. Add one with the Product Form." />
+      ) : shownProducts.length === 0 ? (
+        <EmptyState
+          message="No cakes match your search."
+          actionLabel="Clear search"
+          onAction={handleClear}
+        />
       ) : (
         <div className="baker-grid">
-          {products.map((product) => (
+          {shownProducts.map((product) => (
             <ProductItem
               key={product.id}
               product={product}
@@ -63,6 +101,11 @@ function ProductItem({ product, ingredients, orders, onDeleteProduct }) {
       {product.image && <img className="baker-cake-img" src={product.image} alt={product.name} />}
       <p className="price">${product.basePrice}</p>
       {product.description && <p className="muted">{product.description}</p>}
+      <p>
+        <span className="tag">
+          📅 {product.minAdvanceDays !== undefined ? product.minAdvanceDays : 1} day(s) notice
+        </span>
+      </p>
 
       <h4>Recipe (per cake)</h4>
       <table className="data-table compact">

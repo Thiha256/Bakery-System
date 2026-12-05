@@ -794,3 +794,9 @@ img {
 .planner-pills {
   margin-bottom: 16px;
 }
+
+/* small help text under a form row */
+.baker-page .hint {
+  margin: -4px 0 0;
+  font-size: 13px;
+}

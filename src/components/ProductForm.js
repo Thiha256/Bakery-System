@@ -15,6 +15,7 @@ function ProductForm({ ingredients, onAddProduct }) {
   const [basePrice, setBasePrice] = useState("");
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
+  const [minAdvanceDays, setMinAdvanceDays] = useState("");
   const [recipe, setRecipe] = useState([{ ingredientId: "", qtyPerCake: "" }]);
   const [addOns, setAddOns] = useState([]);
   const [error, setError] = useState("");
@@ -72,6 +73,14 @@ function ProductForm({ ingredients, onAddProduct }) {
   function validate() {
     if (name.trim() === "") return "Please enter the cake name.";
     if (basePrice === "" || Number(basePrice) <= 0) return "Price must be more than $0.";
+    if (
+      minAdvanceDays === "" ||
+      Number(minAdvanceDays) < 0 ||
+      !Number.isInteger(Number(minAdvanceDays))
+    ) {
+      return "Min advance days must be a whole number, 0 or more.";
+    }
+    if (Number(minAdvanceDays) > 30) return "Min advance days can't be more than 30.";
     if (recipe.length === 0) return "Add at least one recipe ingredient.";
 
     const badRecipeRows = recipe.filter(
@@ -120,6 +129,7 @@ function ProductForm({ ingredients, onAddProduct }) {
       basePrice: Number(basePrice),
       image: image.trim(),
       active: true,
+      minAdvanceDays: Number(minAdvanceDays),
       recipe: recipe.map((row) => ({
         ingredientId: row.ingredientId,
         qtyPerCake: Number(row.qtyPerCake),
@@ -138,6 +148,7 @@ function ProductForm({ ingredients, onAddProduct }) {
     setBasePrice("");
     setDescription("");
     setImage("");
+    setMinAdvanceDays("");
     setRecipe([{ ingredientId: "", qtyPerCake: "" }]);
     setAddOns([]);
     setError("");
@@ -171,7 +182,20 @@ function ProductForm({ ingredients, onAddProduct }) {
               value={basePrice}
               onChange={(e) => setBasePrice(e.target.value)}
             />
+            <FormInput
+              label="Min advance days"
+              type="number"
+              min="0"
+              max="30"
+              placeholder="e.g. 2"
+              value={minAdvanceDays}
+              onChange={(e) => setMinAdvanceDays(e.target.value)}
+            />
           </div>
+          <p className="muted hint">
+            Days after today that customers can't pick. e.g. 2 = tomorrow and the day after are
+            blocked, so the earliest collection is 3 days from today.
+          </p>
           <div className="form-row">
             <FormInput
               label="Description (optional)"
