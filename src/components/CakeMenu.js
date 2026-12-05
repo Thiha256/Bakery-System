@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import PageHeader from "./PageHeader";
-import SearchFilterBar from "./SearchFilterBar";
-import ProductCard from "./ProductCard";
+import { PageHeader, SearchFilterBar, ProductCard } from "./component";
 
 const POPULAR_MIN_ORDERS = 2;
 

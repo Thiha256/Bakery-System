@@ -4,8 +4,7 @@
 // 3. We compare that with the stock to show what is short.
 // 4. We show how many MORE of each cake the leftover stock can make.
 import { useState } from "react";
-import Card from "./Card";
-import PageHeader from "./PageHeader";
+import { Card, PageHeader } from "./component";
 
 function BakePlanner({ orders, products, ingredients }) {
   // ---------- 1. Which orders to plan for ----------

@@ -2,8 +2,7 @@
 // One checkout can create several orders (one per cake in the cart),
 // all with the same collection date and contact details.
 import React from "react";
-import PageHeader from "./PageHeader";
-import Card from "./Card";
+import { PageHeader, Card } from "./component";
 
 export default function OrderConfirmation({ orders, products, onBackToMenu }) {
   const firstOrder = orders[0];

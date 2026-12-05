@@ -3,8 +3,7 @@
 // and the add-ons offered for that cake only.
 // The baker can search the cakes by name.
 import { useState } from "react";
-import Card from "./Card";
-import PageHeader from "./PageHeader";
+import { Card, PageHeader } from "./component";
 
 function ProductList({ products, ingredients, orders, onDeleteProduct }) {
   const [query, setQuery] = useState("");

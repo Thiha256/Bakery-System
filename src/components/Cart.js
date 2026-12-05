@@ -3,7 +3,7 @@
 // contact details (chosen on the cake page). Here the customer checks the list,
 // removes anything they don't want, and places all the orders at once.
 import React from "react";
-import PageHeader from "./PageHeader";
+import { PageHeader } from "./component";
 
 export default function Cart({ cart, products, onRemove, onPlaceAll, onBackToMenu }) {
   if (cart.length === 0) {

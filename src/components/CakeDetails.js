@@ -3,10 +3,7 @@
 // mode = "order" -> "Place pre-order" button (order is placed now)
 // mode = "cart"  -> "Add to cart" button (order is placed later from the Cart)
 import React, { useState } from "react";
-import PageHeader from "./PageHeader";
-import AddOnSelector from "./AddOnSelector";
-import OrderSummary from "./OrderSummary";
-import CollectionCalendar from "./CollectionCalendar";
+import { PageHeader, AddOnSelector, OrderSummary, CollectionCalendar } from "./component";
 import { formatDate, getMinAdvanceDays, getEarliestDate, getEndOfMonth } from "../dateUtils";
 
 const DEFAULT_MAX_QTY = 10;

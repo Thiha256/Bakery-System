@@ -5,8 +5,7 @@
 //   - any number of add-ons (name + price)
 // Customers will only see these add-ons on this cake's order form.
 import { useState } from "react";
-import Card from "./Card";
-import PageHeader from "./PageHeader";
+import { Card, PageHeader } from "./component";
 
 function ProductForm({ ingredients, onAddProduct }) {
   const [name, setName] = useState("");

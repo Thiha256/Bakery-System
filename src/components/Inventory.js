@@ -5,8 +5,7 @@
 // so the recipes keep it and the Bake Planner shows it as needed.
 import { useState } from "react";
 import { UNITS } from "../data";
-import Card from "./Card";
-import PageHeader from "./PageHeader";
+import { Card, PageHeader } from "./component";
 
 // Stops the "-", "+" and "e" keys in number boxes, so the baker can't type a negative number.
 // (min="0" also stops the arrow buttons going below 0.)

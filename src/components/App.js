@@ -22,11 +22,9 @@ import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
 import AvailabilityPage from "./AvailabilityPage";
-import Nav from "./Nav";
 
-// Shared layout pieces
-import Card from "./Card";
-import PageHeader from "./PageHeader";
+// Shared layout pieces (all in component.js)
+import { Nav, Card, PageHeader } from "./component";
 
 const OPEN_HOUR = 10; // shop opens 10am
 const CLOSE_HOUR = 20; // shop closes 8pm
