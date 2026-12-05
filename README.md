@@ -252,10 +252,21 @@ In CA2 the server will also re-check each order's total and earliest collection 
 
 **Ei Htet Htet Tun (25036527)**
 
-- **Contribution summary:** built the whole customer side (Welcome, Cake Menu, Cake Details with the collection calendar, Cart, Order Confirmation), the shared components in `component.js` and the date helpers in `dateUtils.js`. _(Ei Htet Htet Tun: check and edit.)_
-- **Code explanation video (about 3 min):** _(add the link to your video explaining one component or feature you built)_
-- **Improvement after feedback or testing:** _(one change you made after feedback or testing, and why it was needed)_
-- **Commit references:** _(run `git log --oneline --author="<your GitHub name>"` and list your main commits)_
+- **Contribution summary:** built the whole customer side: Welcome (`Welcome.js`), Cake Menu with search and filters (`CakeMenu.js`), Cake Details with the order form and collection calendar (`CakeDetails.js`), Cart (`Cart.js`) and Order Confirmation (`OrderConfirmation.js`); the Baker Dashboard placeholder; the shared components in `component.js` (`Card`, `PageHeader`, `SearchFilterBar`, `ProductCard`, `AddOnSelector`, `OrderSummary`, `CollectionCalendar`); the date helpers in `dateUtils.js`; and the cart, order and collection-date state and handlers in `App.js`.
+- **Code explanation video (about 3 min):** TODO: link
+- **Improvements after feedback or testing:**
+  - Removed the baker's "Collection dates" page (`e935040`). The shop is open daily, so a page for opening and closing dates added a step the baker did not need. Customers can now pick any day in the next 31 days, limited by each cake's notice period.
+  - Merged many small component files (`Card.js`, `PageHeader.js`, `Nav.js`, `ProductCard.js`, `SearchFilterBar.js`, `AddOnSelector.js`, `OrderSummary.js`, `CollectionCalendar.js`) into one `component.js` (`1a412ca`), so the shared UI is in one place and is easier to find and explain.
+- **Commit references (branch `EIHTET`, merged into `main` through pull requests #1 and #8):**
+
+  | Commit | What it did |
+  | --- | --- |
+  | `a513dfd` | Added the first bakery components |
+  | `1bf9c84` | Improved the UI and features with new components and styling |
+  | `53711de` | Added the cart, the collection calendar and the guest Welcome page |
+  | `1a412ca` | Moved shared components into one `component.js` file |
+  | `e935040` | Removed the Collection dates page from the baker side |
+  | `1248603`, `d369905` | Pull requests #1 and #8 merged into `main` |
 
 **Steffi (student ID: )**
 
@@ -313,5 +324,5 @@ Every student must be able to explain and change the code they submit.
 | Student | AI support used |
 | --- | --- |
 | Thiha Aung | Used Claude (Anthropic) to help think through the logic of the Bake Planner (adding up ingredients needed per collection date and finding the limiting ingredient), to help write this README, and to help resolve a Git merge conflict. |
-| Ei Htet Htet Tun | _(describe any AI support you used, or write "None")_ |
+| Ei Htet Htet Tun | Used Claude (Anthropic) to help create this README and to explain parts of the code. |
 | Steffi | _(describe any AI support you used, or write "None")_ |
