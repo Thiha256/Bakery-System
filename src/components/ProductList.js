@@ -1,15 +1,22 @@
 // Page 9 - Products List
 // Shows every cake the baker sells, with its recipe (for ONE cake)
 // and the add-ons offered for that cake only.
+import Card from "./Card";
+import PageHeader from "./PageHeader";
+import EmptyState from "./EmptyState";
+
 function ProductList({ products, ingredients, orders, onDeleteProduct }) {
   return (
-    <div className="product-list">
-      <h2>Products ({products.length})</h2>
+    <div className="baker-page">
+      <PageHeader
+        title={"Products (" + products.length + ")"}
+        subtitle="Every cake you sell, with its recipe and add-ons."
+      />
 
       {products.length === 0 ? (
-        <p>No cakes yet. Add one with the Product Form.</p>
+        <EmptyState message="No cakes yet. Add one with the Product Form." />
       ) : (
-        <div>
+        <div className="baker-grid">
           {products.map((product) => (
             <ProductItem
               key={product.id}
@@ -52,38 +59,40 @@ function ProductItem({ product, ingredients, orders, onDeleteProduct }) {
   }
 
   return (
-    <div className="product-item">
-      {product.image && <img src={product.image} alt={product.name} width="200" />}
-      <h3>
-        {product.name} - ${product.basePrice}
-      </h3>
-      {product.description && <p>{product.description}</p>}
+    <Card title={product.name}>
+      {product.image && <img className="baker-cake-img" src={product.image} alt={product.name} />}
+      <p className="price">${product.basePrice}</p>
+      {product.description && <p className="muted">{product.description}</p>}
 
       <h4>Recipe (per cake)</h4>
-      <ul>
-        {product.recipe.map((row) => (
-          <li key={row.ingredientId}>
-            {getIngredient(row.ingredientId).name}: {row.qtyPerCake}{" "}
-            {getIngredient(row.ingredientId).unit}
-          </li>
-        ))}
-      </ul>
+      <table className="data-table compact">
+        <tbody>
+          {product.recipe.map((row) => (
+            <tr key={row.ingredientId}>
+              <td>{getIngredient(row.ingredientId).name}</td>
+              <td className="right">
+                {row.qtyPerCake} {getIngredient(row.ingredientId).unit}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       <h4>Add-ons</h4>
       {product.addOns.length === 0 ? (
-        <p>No add-ons for this cake.</p>
+        <p className="muted">No add-ons for this cake.</p>
       ) : (
-        <ul>
+        <div className="tag-list">
           {product.addOns.map((addOn) => (
-            <li key={addOn.id}>
-              {addOn.name} (+${addOn.price})
-            </li>
+            <span className="tag" key={addOn.id}>
+              {addOn.name} +${addOn.price}
+            </span>
           ))}
-        </ul>
+        </div>
       )}
 
-      <button onClick={handleDelete}>Delete cake</button>
-    </div>
+      <button className="danger full-width" onClick={handleDelete}>Delete cake</button>
+    </Card>
   );
 }
 

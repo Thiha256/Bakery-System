@@ -5,6 +5,10 @@
 //   - any number of add-ons (name + price)
 // Customers will only see these add-ons on this cake's order form.
 import { useState } from "react";
+import Card from "./Card";
+import PageHeader from "./PageHeader";
+import FormInput from "./FormInput";
+import AlertMessage from "./AlertMessage";
 
 function ProductForm({ ingredients, onAddProduct }) {
   const [name, setName] = useState("");
@@ -147,93 +151,102 @@ function ProductForm({ ingredients, onAddProduct }) {
   }
 
   return (
-    <div className="product-form">
-      <h2>Add a cake</h2>
+    <div className="baker-page">
+      <PageHeader title="Add a cake" subtitle="Set the price, the recipe for one cake and its add-ons." />
 
       <form onSubmit={handleSubmit}>
-        <h3>Cake details</h3>
-        <input
-          type="text"
-          placeholder="Cake name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Base price ($)"
-          value={basePrice}
-          onChange={(e) => setBasePrice(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="Description (optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="Image URL (optional)"
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
-        />
-
-        <h3>Recipe (for ONE cake)</h3>
-        {recipe.map((row, i) => (
-          <div key={i}>
-            <select value={row.ingredientId} onChange={(e) => handleRecipeIngredient(i, e.target.value)}>
-              <option value="">-- Choose ingredient --</option>
-              {ingredients.map((ing) => (
-                <option key={ing.id} value={ing.id}>
-                  {ing.name}
-                </option>
-              ))}
-            </select>
-            <input
-              type="number"
-              placeholder="Amount"
-              value={row.qtyPerCake}
-              onChange={(e) => handleRecipeQty(i, e.target.value)}
-            />
-            <span> {getUnit(row.ingredientId)} </span>
-            <button type="button" onClick={() => handleRemoveRecipeRow(i)}>
-              Remove
-            </button>
-          </div>
-        ))}
-        <button type="button" onClick={handleAddRecipeRow}>
-          + Add ingredient
-        </button>
-
-        <h3>Add-ons for this cake</h3>
-        {addOns.length === 0 && <p>No add-ons yet.</p>}
-        {addOns.map((row, i) => (
-          <div key={i}>
-            <input
+        <Card title="Cake details">
+          <div className="form-row">
+            <FormInput
+              label="Cake name"
               type="text"
-              placeholder="Add-on name (e.g. Extra ganache)"
-              value={row.name}
-              onChange={(e) => handleAddOnName(i, e.target.value)}
+              placeholder="e.g. Chocolate Fudge"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
             />
-            <input
+            <FormInput
+              label="Base price ($)"
               type="number"
-              placeholder="Price ($)"
-              value={row.price}
-              onChange={(e) => handleAddOnPrice(i, e.target.value)}
+              placeholder="0.00"
+              value={basePrice}
+              onChange={(e) => setBasePrice(e.target.value)}
             />
-            <button type="button" onClick={() => handleRemoveAddOnRow(i)}>
-              Remove
-            </button>
           </div>
-        ))}
-        <button type="button" onClick={handleAddAddOnRow}>
-          + Add add-on
-        </button>
+          <div className="form-row">
+            <FormInput
+              label="Description (optional)"
+              type="text"
+              placeholder="A short line customers will see"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+            <FormInput
+              label="Image URL (optional)"
+              type="text"
+              placeholder="https://..."
+              value={image}
+              onChange={(e) => setImage(e.target.value)}
+            />
+          </div>
+        </Card>
 
-        <div>
-          <button>Save cake</button>
-        </div>
-        {error !== "" && <p style={{ color: "red" }}>{error}</p>}
-        {message !== "" && <p style={{ color: "green" }}>{message}</p>}
+        <Card title="Recipe (for ONE cake)">
+          {recipe.map((row, i) => (
+            <div className="row-inputs" key={i}>
+              <select value={row.ingredientId} onChange={(e) => handleRecipeIngredient(i, e.target.value)}>
+                <option value="">-- Choose ingredient --</option>
+                {ingredients.map((ing) => (
+                  <option key={ing.id} value={ing.id}>
+                    {ing.name}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="number"
+                placeholder="Amount"
+                value={row.qtyPerCake}
+                onChange={(e) => handleRecipeQty(i, e.target.value)}
+              />
+              <span className="unit">{getUnit(row.ingredientId)}</span>
+              <button type="button" className="small-button danger" onClick={() => handleRemoveRecipeRow(i)}>
+                Remove
+              </button>
+            </div>
+          ))}
+          <button type="button" className="outline" onClick={handleAddRecipeRow}>
+            + Add ingredient
+          </button>
+        </Card>
+
+        <Card title="Add-ons for this cake">
+          {addOns.length === 0 && <p className="muted">No add-ons yet.</p>}
+          {addOns.map((row, i) => (
+            <div className="row-inputs" key={i}>
+              <input
+                type="text"
+                placeholder="Add-on name (e.g. Extra ganache)"
+                value={row.name}
+                onChange={(e) => handleAddOnName(i, e.target.value)}
+              />
+              <input
+                type="number"
+                placeholder="Price ($)"
+                value={row.price}
+                onChange={(e) => handleAddOnPrice(i, e.target.value)}
+              />
+              <button type="button" className="small-button danger" onClick={() => handleRemoveAddOnRow(i)}>
+                Remove
+              </button>
+            </div>
+          ))}
+          <button type="button" className="outline" onClick={handleAddAddOnRow}>
+            + Add add-on
+          </button>
+        </Card>
+
+        {error !== "" && <AlertMessage type="error" message={error} />}
+        {message !== "" && <AlertMessage type="success" message={message} />}
+        <button className="save-button">Save cake</button>
       </form>
     </div>
   );

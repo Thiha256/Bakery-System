@@ -20,8 +20,21 @@ import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
 
+// Shared layout pieces
+import Card from "./Card";
+import PageHeader from "./PageHeader";
+
 const OPEN_HOUR = 10; // shop opens 10am
 const CLOSE_HOUR = 20; // shop closes 8pm
+
+// Buttons in the baker's navigation bar
+const bakerPages = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "inventory", label: "Inventory" },
+  { id: "products", label: "Products" },
+  { id: "addCake", label: "Add a cake" },
+  { id: "planner", label: "Bake Planner" },
+];
 
 function App() {
   const [ingredients, setIngredients] = useState(initialIngredients);
@@ -132,16 +145,17 @@ function App() {
 
         {/* Baker navigation: each button changes the "currentPage" state */}
         {role === "baker" && (
-          <>
-            <nav>
-              <button onClick={() => setCurrentPage("dashboard")}>Dashboard</button>
-              <button onClick={() => setCurrentPage("inventory")}>Inventory</button>
-              <button onClick={() => setCurrentPage("products")}>Products</button>
-              <button onClick={() => setCurrentPage("addCake")}>Add a cake</button>
-              <button onClick={() => setCurrentPage("planner")}>Bake Planner</button>
-            </nav>
-            <hr />
-          </>
+          <nav className="baker-nav">
+            {bakerPages.map((p) => (
+              <button
+                key={p.id}
+                className={currentPage === p.id ? "active" : ""}
+                onClick={() => setCurrentPage(p.id)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </nav>
         )}
 
         {/* ----- Customer pages ----- */}
@@ -175,10 +189,11 @@ function App() {
 
         {/* ----- Baker pages ----- */}
         {currentPage === "dashboard" && (
-          <div>
-            <h1>Baker Dashboard</h1>
-            <p>Coming soon (Student B). Orders so far: {orders.length}</p>
-            <p>Logged in as: {role}</p>
+          <div className="baker-page">
+            <PageHeader title="Baker Dashboard" subtitle={"Logged in as: " + role} />
+            <Card title="Coming soon (Student B)">
+              <p>Orders so far: {orders.length}</p>
+            </Card>
           </div>
         )}
 

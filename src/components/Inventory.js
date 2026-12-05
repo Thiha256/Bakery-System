@@ -4,6 +4,10 @@
 // An ingredient that a cake uses cannot be deleted; the baker sets its stock to 0 instead,
 // so the recipes keep it and the Bake Planner shows it as needed.
 import { useState } from "react";
+import Card from "./Card";
+import PageHeader from "./PageHeader";
+import AlertMessage from "./AlertMessage";
+import EmptyState from "./EmptyState";
 
 // Stops the "-", "+" and "e" keys in number boxes, so the baker can't type a negative number.
 // (min="0" also stops the arrow buttons going below 0.)
@@ -66,76 +70,96 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
   }
 
   return (
-    <div className="inventory">
-      <h2>Inventory</h2>
+    <div className="baker-page">
+      <PageHeader title="Inventory" subtitle="Check stock, add ingredients and update amounts." />
 
       {lowStockItems.length > 0 && (
-        <p style={{ color: "red" }}>
-          ⚠ {lowStockItems.length} ingredient(s) running low:{" "}
-          {lowStockItems.map((ing) => ing.name).join(", ")}
-        </p>
+        <AlertMessage
+          type="error"
+          message={
+            lowStockItems.length + " ingredient(s) running low: " +
+            lowStockItems.map((ing) => ing.name).join(", ")
+          }
+        />
       )}
 
-      <form onSubmit={handleSubmit}>
-        <h3>Add a new ingredient</h3>
-        <input
-          type="text"
-          placeholder="Name (e.g. Flour)"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-          <option value="g">g</option>
-          <option value="ml">ml</option>
-          <option value="pcs">pcs</option>
-        </select>
-        <input
-          type="number"
-          placeholder="Stock"
-          min="0"
-          onKeyDown={blockNegativeKeys}
-          value={stock}
-          onChange={(e) => setStock(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Low-stock level"
-          min="0"
-          onKeyDown={blockNegativeKeys}
-          value={lowStockLevel}
-          onChange={(e) => setLowStockLevel(e.target.value)}
-        />
-        <button>Add</button>
-        {error !== "" && <p style={{ color: "red" }}>{error}</p>}
-      </form>
+      <Card title="Add a new ingredient">
+        <form className="inline-form" onSubmit={handleSubmit}>
+          <label className="field">
+            <span>Name</span>
+            <input
+              type="text"
+              placeholder="e.g. Flour"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+          <label className="field">
+            <span>Unit</span>
+            <select value={unit} onChange={(e) => setUnit(e.target.value)}>
+              <option value="g">g</option>
+              <option value="ml">ml</option>
+              <option value="pcs">pcs</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Stock</span>
+            <input
+              type="number"
+              placeholder="0"
+              min="0"
+              onKeyDown={blockNegativeKeys}
+              value={stock}
+              onChange={(e) => setStock(e.target.value)}
+            />
+          </label>
+          <label className="field">
+            <span>Low-stock level</span>
+            <input
+              type="number"
+              placeholder="0"
+              min="0"
+              onKeyDown={blockNegativeKeys}
+              value={lowStockLevel}
+              onChange={(e) => setLowStockLevel(e.target.value)}
+            />
+          </label>
+          <button>Add</button>
+        </form>
+        {error !== "" && <AlertMessage type="error" message={error} />}
+      </Card>
 
-      {ingredients.length === 0 ? (
-        <p>No ingredients yet. Add one above.</p>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Ingredient</th>
-              <th>In stock</th>
-              <th>Low-stock level</th>
-              <th>Status</th>
-              <th>Update stock</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {ingredients.map((ing) => (
-              <IngredientRow
-                key={ing.id}
-                ingredient={ing}
-                products={products}
-                onUpdateStock={onUpdateStock}
-                onDeleteIngredient={onDeleteIngredient}
-              />
-            ))}
-          </tbody>
-        </table>
-      )}
+      <Card title={"Stock list (" + ingredients.length + ")"}>
+        {ingredients.length === 0 ? (
+          <EmptyState message="No ingredients yet. Add one above." />
+        ) : (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Ingredient</th>
+                  <th>In stock</th>
+                  <th>Low-stock level</th>
+                  <th>Status</th>
+                  <th>Update stock</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {ingredients.map((ing) => (
+                  <IngredientRow
+                    key={ing.id}
+                    ingredient={ing}
+                    products={products}
+                    onUpdateStock={onUpdateStock}
+                    onDeleteIngredient={onDeleteIngredient}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
     </div>
   );
 }
@@ -202,30 +226,36 @@ function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient
   }
 
   return (
-    <tr style={isLow ? { color: "red" } : {}}>
-      <td>{ingredient.name}</td>
+    <tr className={isLow ? "row-low" : ""}>
+      <td className="strong">{ingredient.name}</td>
       <td>
         {ingredient.stock} {ingredient.unit}
       </td>
       <td>
         {ingredient.lowStockLevel} {ingredient.unit}
       </td>
-      <td>{isLow ? "Low stock" : "OK"}</td>
       <td>
-        <input
-          type="number"
-          placeholder={ingredient.unit}
-          min="0"
-          onKeyDown={blockNegativeKeys}
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-        />
-        <button onClick={handleAdd}>+ Add</button>
-        <button onClick={handleUse}>- Use</button>
-        <button onClick={handleSet}>Set</button>
+        <span className={isLow ? "status-badge low" : "status-badge ok"}>
+          {isLow ? "Low stock" : "OK"}
+        </span>
       </td>
       <td>
-        <button onClick={handleDelete}>Delete</button>
+        <div className="stock-actions">
+          <input
+            type="number"
+            placeholder={ingredient.unit}
+            min="0"
+            onKeyDown={blockNegativeKeys}
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <button className="small-button" onClick={handleAdd}>+ Add</button>
+          <button className="small-button outline" onClick={handleUse}>- Use</button>
+          <button className="small-button outline" onClick={handleSet}>Set</button>
+        </div>
+      </td>
+      <td>
+        <button className="small-button danger" onClick={handleDelete}>Delete</button>
       </td>
     </tr>
   );
