@@ -30,9 +30,15 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
   const [stock, setStock] = useState("");
   const [lowStockLevel, setLowStockLevel] = useState("");
   const [error, setError] = useState("");
+  const [query, setQuery] = useState(""); // search box for the stock list
 
   // Derived values (computed from props, so no state needed)
   const lowStockItems = ingredients.filter(isLowStock);
+
+  // Ingredients whose name contains what the baker typed (small/capital letters don't matter)
+  const shownIngredients = ingredients.filter((ing) =>
+    ing.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -138,8 +144,24 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
       </Card>
 
       <Card title={"Stock list (" + ingredients.length + ")"}>
+        {ingredients.length > 0 && (
+          <input
+            className="baker-search stock-search"
+            type="text"
+            placeholder="🔍 Search ingredients"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        )}
+
         {ingredients.length === 0 ? (
           <EmptyState message="No ingredients yet. Add one above." />
+        ) : shownIngredients.length === 0 ? (
+          <EmptyState
+            message={'No ingredients match "' + query.trim() + '".'}
+            actionLabel="Clear search"
+            onAction={() => setQuery("")}
+          />
         ) : (
           <div className="table-wrap">
             <table className="data-table">
@@ -154,7 +176,7 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
                 </tr>
               </thead>
               <tbody>
-                {ingredients.map((ing) => (
+                {shownIngredients.map((ing) => (
                   <IngredientRow
                     key={ing.id}
                     ingredient={ing}

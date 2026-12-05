@@ -121,7 +121,8 @@ function App() {
 
   return (
     <div className={role === "baker" ? "baker-bg" : ""}>
-      {currentPage !== "welcome" && (
+      {/* Opening-hours bar: customer pages only (hidden on Welcome and for the baker) */}
+      {currentPage !== "welcome" && role !== "baker" && (
         <div className="top-bar">
           {isOpen ? "Open now" : "Closed now"} · Open daily 10am–8pm · Pre-orders welcome
         </div>

@@ -130,23 +130,17 @@ function BakePlanner({ orders, products, ingredients }) {
       />
 
       {/* Choose which orders to plan for */}
-      <div className="filter-pills planner-pills">
-        <button
-          className={selected === "all" ? "pill active" : "pill"}
-          onClick={() => setSelected("all")}
-        >
-          All orders
-        </button>
-        {dates.map((date) => (
-          <button
-            key={date}
-            className={selected === date ? "pill active" : "pill"}
-            onClick={() => setSelected(date)}
-          >
-            {date}
-          </button>
-        ))}
-      </div>
+      <label className="planner-select">
+        <span>Collection date</span>
+        <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+          <option value="all">All orders</option>
+          {dates.map((date) => (
+            <option key={date} value={date}>
+              {date}
+            </option>
+          ))}
+        </select>
+      </label>
 
       {chosenOrders.length === 0 && (
         <Card title="Orders">

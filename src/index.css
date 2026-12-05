@@ -520,21 +520,14 @@ img {
   background-color: var(--background);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E %3Cdefs%3E %3Cpath id='s' d='M0-9L2.35-3.24L8.56-2.78L3.8 1.24L5.29 7.28L0 4L-5.29 7.28L-3.8 1.24L-8.56-2.78L-2.35-3.24Z'/%3E %3Cpath id='h' d='M0 4C-7-1-7-7-3.5-7C-1.5-7 0-5.5 0-4C0-5.5 1.5-7 3.5-7C7-7 7-1 0 4Z'/%3E %3Cg id='w'%3E%3Cline x1='0' y1='0' x2='0' y2='22'/%3E%3Cpath d='M0 0C-8-9-7-25 0-30C7-25 8-9 0 0Z'/%3E%3Cpath d='M0 0C-3-9-3-23 0-30C3-23 3-9 0 0'/%3E%3C/g%3E %3C/defs%3E %3Cg fill='none' stroke='%2346549A' stroke-opacity='0.16' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E %3Cuse href='%23s' x='30' y='34'/%3E%3Cuse href='%23s' x='210' y='120'/%3E%3Cuse href='%23s' x='80' y='200'/%3E%3Cuse href='%23s' x='250' y='250'/%3E %3Cuse href='%23h' x='130' y='140'/%3E%3Cuse href='%23h' x='240' y='34'/%3E%3Cuse href='%23h' x='24' y='130'/%3E %3Cuse href='%23w' transform='translate(196 210) rotate(-40)'/%3E%3Cuse href='%23w' transform='translate(70 100) rotate(35)'/%3E %3C/g%3E %3Cg fill='%2346549A' fill-opacity='0.16' font-family='Comic Sans MS, cursive' font-size='16'%3E %3Ctext x='120' y='60' transform='rotate(-10 120 60)'%3Esweet%3C/text%3E %3Ctext x='10' y='262' transform='rotate(-8 10 262)'%3Ecream%3C/text%3E %3C/g%3E %3C/svg%3E");
   background-size: 280px 280px;
-  padding-bottom: 32px;
-}
-
-.baker-bg .top-bar {
-  width: fit-content;
-  margin: 0 auto;
-  padding: 8px 28px;
-  border-radius: 0 0 16px 16px;
+  padding: 24px 0 32px;
 }
 
 .baker-bg .app {
   background-color: var(--cream-card);
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(70, 84, 154, 0.12);
-  margin: 16px auto 0;
+  margin: 0 auto;
   padding: 20px 28px 28px;
 }
 
@@ -642,27 +635,6 @@ img {
 .baker-page .save-button {
   padding: 10px 32px;
   font-size: 16px;
-}
-
-/* date pills in Bake Planner use the same slanted look */
-.baker-page .pill {
-  padding: 6px 16px;
-  font-size: 14px;
-  color: var(--blueberry);
-}
-
-.baker-page .pill::before {
-  background: white;
-  border-color: var(--blueberry);
-}
-
-.baker-page .pill.active {
-  color: var(--text);
-}
-
-.baker-page .pill.active::before {
-  background: var(--peach);
-  border-color: transparent;
 }
 
 /* ----- Nav.js: blue bar, peach active tab ----- */
@@ -956,6 +928,15 @@ img {
   border-radius: 20px;
 }
 
+/* Inventory: search box above the stock table */
+.baker-page input.stock-search {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
 .baker-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -996,9 +977,23 @@ img {
   font-size: 12px;
 }
 
-/* ----- Bake Planner date pills ----- */
-.planner-pills {
-  margin-bottom: 14px;
+/* ----- Bake Planner date dropdown ----- */
+.planner-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.planner-select span {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.baker-page .planner-select select {
+  min-width: 200px;
+  padding: 8px 12px;
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {
