@@ -118,7 +118,7 @@ function BakePlanner({ orders, products, ingredients }) {
     const limiting = perIngredient.filter((x) => x.cakes === fewest)[0];
 
     return { cakes: fewest, limitedBy: limiting.name };
-  } 
+  }
 
   // ---------- What is shown ----------
 
@@ -247,13 +247,16 @@ function BakePlanner({ orders, products, ingredients }) {
               </tr>
             </thead>
             <tbody>
-              {products.map((product) => (
-                <tr key={product.id}>
-                  <td className="strong">{product.name}</td>
-                  <td>{extraCakes(product).cakes}</td>
-                  <td>{extraCakes(product).limitedBy}</td>
-                </tr>
-              ))}
+              {products.map((product) => {
+                const extra = extraCakes(product); // work it out once per cake
+                return (
+                  <tr key={product.id}>
+                    <td className="strong">{product.name}</td>
+                    <td>{extra.cakes}</td>
+                    <td>{extra.limitedBy}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

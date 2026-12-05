@@ -4,6 +4,7 @@
 // An ingredient that a cake uses cannot be deleted; the baker sets its stock to 0 instead,
 // so the recipes keep it and the Bake Planner shows it as needed.
 import { useState } from "react";
+import { UNITS } from "../data";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
 import AlertMessage from "./AlertMessage";
@@ -17,6 +18,11 @@ function blockNegativeKeys(e) {
   }
 }
 
+// Low stock = at or below the ingredient's low-stock level (used by the banner and each row)
+function isLowStock(ing) {
+  return ing.stock <= ing.lowStockLevel;
+}
+
 function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDeleteIngredient }) {
   // Controlled inputs for the "add ingredient" form
   const [name, setName] = useState("");
@@ -26,7 +32,7 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
   const [error, setError] = useState("");
 
   // Derived values (computed from props, so no state needed)
-  const lowStockItems = ingredients.filter((ing) => ing.stock <= ing.lowStockLevel);
+  const lowStockItems = ingredients.filter(isLowStock);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -97,9 +103,11 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
           <label className="field">
             <span>Unit</span>
             <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-              <option value="g">g</option>
-              <option value="ml">ml</option>
-              <option value="pcs">pcs</option>
+              {UNITS.map((u) => (
+                <option key={u} value={u}>
+                  {u}
+                </option>
+              ))}
             </select>
           </label>
           <label className="field">
@@ -168,7 +176,7 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
 function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient }) {
   const [amount, setAmount] = useState("");
 
-  const isLow = ingredient.stock <= ingredient.lowStockLevel;
+  const isLow = isLowStock(ingredient);
 
   // Shared check: amount must be filled in and not negative
   function isValid() {
