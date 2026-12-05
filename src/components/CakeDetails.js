@@ -1,28 +1,19 @@
+// Customer page - Cake details
+// Choose add-ons, quantity, collection date, contact details and notes.
+// mode = "order" -> "Place pre-order" button (order is placed now)
+// mode = "cart"  -> "Add to cart" button (order is placed later from the Cart)
 import React, { useState } from "react";
 import PageHeader from "./PageHeader";
 import AddOnSelector from "./AddOnSelector";
-import FormInput from "./FormInput";
 import OrderSummary from "./OrderSummary";
-import AlertMessage from "./AlertMessage";
+import CollectionCalendar from "./CollectionCalendar";
+import { formatDate, getMinAdvanceDays, getEarliestDate, getEndOfMonth } from "../dateUtils";
 
-const DEFAULT_MIN_ADVANCE_DAYS = 1; // used if a cake has no minAdvanceDays
-const DATE_CHOICES = 6;             // how many collection dates the customer can pick from
 const DEFAULT_MAX_QTY = 10;
-
 
 const validPhoneNumber = /^\d{0,8}$/;
 
-
-function formatDate(date) {
-    const year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-    if (month < 10) month = "0" + month;
-    if (day < 10) day = "0" + day;
-    return year + "-" + month + "-" + day;
-}
-
-export default function CakeDetails({ product, onPlaceOrder, onBack }) {
+export default function CakeDetails({ product, mode, availableDates, onPlaceOrder, onAddToCart, onBack }) {
     const [quantity, setQuantity] = useState(1);
     const [collectionDate, setCollectionDate] = useState("");
     const [customerName, setCustomerName] = useState("");
@@ -31,29 +22,23 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
     const [selectedIds, setSelectedIds] = useState([]);
     const [error, setError] = useState("");
 
+    // A date can be picked only if:
+    //   1. it is far enough ahead for this cake (minAdvanceDays),
+    //   2. it is in this month, and
+    //   3. the baker opened it.
+    const minAdvanceDays = getMinAdvanceDays(product);
+    const earliestDate = getEarliestDate([product]);
+    const lastDate = getEndOfMonth();
 
-    // minAdvanceDays = days after today that are blocked.
-    // e.g. 2 -> tomorrow and the day after are blocked, so the first date is 3 days from today.
-    const minAdvanceDays =
-        product.minAdvanceDays !== undefined ? product.minAdvanceDays : DEFAULT_MIN_ADVANCE_DAYS;
-    const firstDay = minAdvanceDays + 1;
-    const lastDay = firstDay + DATE_CHOICES - 1;
-
-    const dateOptions = [];
-    for (let days = firstDay; days <= lastDay; days++) {
-        const date = new Date();
-        date.setDate(date.getDate() + days);
-        dateOptions.push(formatDate(date));
+    function canPick(date) {
+        return date >= earliestDate && date <= lastDate && availableDates.includes(date);
     }
 
     const maxQty = product.maxQuantity ? product.maxQuantity : DEFAULT_MAX_QTY;
 
-
     const chosenAddOns = product.addOns.filter((addOn) => selectedIds.includes(addOn.id));
     const addOnTotal = chosenAddOns.reduce((acc, addOn) => acc + addOn.price, 0);
     const total = (product.basePrice + addOnTotal) * quantity;
-
-
 
     function handleToggleAddOn(id) {
         if (selectedIds.includes(id)) {
@@ -86,9 +71,9 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
             setError("Please choose a collection date");
             return;
         }
-        // Double check: the date must be one of the allowed dates for this cake
-        if (!dateOptions.includes(collectionDate)) {
-            setError("This cake needs at least " + firstDay + " days to prepare. Please choose a later date");
+        // Double check: the date must be one the customer is allowed to pick
+        if (!canPick(collectionDate)) {
+            setError("That date is not available. Please choose another date");
             return;
         }
         if (customerName.trim() === "") {
@@ -102,8 +87,7 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
 
         setError("");
 
-
-        onPlaceOrder({
+        const orderData = {
             customerName: customerName.trim(),
             phone: phone,
             productId: product.id,
@@ -113,14 +97,23 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
             total: total,
             notes: notes.trim(),
             createdAt: formatDate(new Date()),
-        });
+        };
+
+        if (mode === "cart") {
+            onAddToCart(orderData);
+        } else {
+            onPlaceOrder(orderData);
+        }
     }
 
     return (
         <div>
             <button type="button" className="back-link" onClick={onBack}>‹ Back to cakes</button>
 
-            <PageHeader title="Order your cake" subtitle={product.description} />
+            <PageHeader
+                title={mode === "cart" ? "Add to cart" : "Order your cake"}
+                subtitle={product.description}
+            />
 
             <form className="order-layout" onSubmit={handleSubmit}>
                 {/* ---- left side: the form ---- */}
@@ -142,50 +135,52 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
 
                     <section className="form-section">
                         <h3>Collection details</h3>
-                        <div className="form-row">
-                            <div className="form-field">
-                                <span>Quantity</span>
-                                <div className="stepper">
-                                    <button type="button" onClick={handleDecrease}>−</button>
-                                    <span className="stepper-value">{quantity}</span>
-                                    <button type="button" onClick={handleIncrease}>+</button>
-                                </div>
+                        <div className="form-field">
+                            <span>Quantity</span>
+                            <div className="stepper">
+                                <button type="button" onClick={handleDecrease}>−</button>
+                                <span className="stepper-value">{quantity}</span>
+                                <button type="button" onClick={handleIncrease}>+</button>
                             </div>
-
-                            <label className="form-field grow">
-                                <span>Collection date</span>
-                                <select value={collectionDate} onChange={(e) => setCollectionDate(e.target.value)}>
-                                    <option value="">Choose a date</option>
-                                    {dateOptions.map((date) => (
-                                        <option key={date} value={date}>
-                                            {date}
-                                        </option>
-                                    ))}
-                                </select>
-                            </label>
                         </div>
+
+                        <div className="form-field">
+                            <span>Collection date</span>
+                            <CollectionCalendar
+                                isClickable={canPick}
+                                isAvailable={canPick}
+                                isSelected={(date) => date === collectionDate}
+                                onPick={setCollectionDate}
+                            />
+                            <div className="calendar-legend">
+                                <span><i className="legend-box available" /> Available</span>
+                                <span><i className="legend-box selected" /> Your choice</span>
+                                <span><i className="legend-box unavailable" /> Not available</span>
+                            </div>
+                        </div>
+
                         <p className="info-note">
                             📅 This cake needs {minAdvanceDays} day{minAdvanceDays === 1 ? "" : "s"} notice.
-                            Earliest collection: {dateOptions[0]}.
+                            You can choose from {earliestDate} to {lastDate}.
                         </p>
                     </section>
 
                     <section className="form-section">
                         <h3>Contact details</h3>
                         <div className="form-row">
-                            <FormInput
-                                label="Name"
-                                value={customerName}
-                                onChange={(e) => setCustomerName(e.target.value)}
-                                placeholder="e.g. Mei Ling"
-                            />
+                            <div className="form-field grow">
+                              <label>
+                                <span>Name</span>
+                                <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="e.g. Mei Ling" />
+                              </label>
+                            </div>
 
-                            <FormInput
-                                label="Phone number (+65)"
-                                value={phone}
-                                onChange={handlePhone}
-                                placeholder="9123 4567"
-                            />
+                            <div className="form-field grow">
+                              <label>
+                                <span>Phone number (+65)</span>
+                                <input value={phone} onChange={handlePhone} placeholder="9123 4567" />
+                              </label>
+                            </div>
                         </div>
 
                         <label className="form-field">
@@ -209,9 +204,11 @@ export default function CakeDetails({ product, onPlaceOrder, onBack }) {
                         total={total}
                     />
 
-                    {error !== "" && <AlertMessage type="error" message={error} />}
+                    {error !== "" && <p className="alert error">✕ {error}</p>}
 
-                    <button type="submit" className="place-order-button">Place pre-order</button>
+                    <button type="submit" className="place-order-button">
+                        {mode === "cart" ? "🛒 Add to cart" : "Place pre-order"}
+                    </button>
                 </aside>
             </form>
         </div>

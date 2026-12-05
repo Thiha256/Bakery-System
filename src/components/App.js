@@ -7,18 +7,21 @@
 // Navigation: a "currentPage" state decides which page is shown (no React Router needed).
 import { useState } from "react";
 import { initialProducts, initialOrders, initialIngredients } from "../data";
+import { makeStartingAvailableDates } from "../dateUtils";
 
 // Customer side
 import Welcome from "./Welcome";
 import CakeMenu from "./CakeMenu";
 import CakeDetails from "./CakeDetails";
 import OrderConfirmation from "./OrderConfirmation";
+import Cart from "./Cart";
 
 // Baker side
 import Inventory from "./Inventory";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
+import AvailabilityPage from "./AvailabilityPage";
 
 // Shared layout pieces
 import Card from "./Card";
@@ -34,6 +37,7 @@ const bakerPages = [
   { id: "products", label: "Products" },
   { id: "addCake", label: "Add a cake" },
   { id: "planner", label: "Bake Planner" },
+  { id: "dates", label: "Collection dates" },
 ];
 
 function App() {
@@ -42,8 +46,13 @@ function App() {
   const [orders, setOrders] = useState(initialOrders);
 
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [lastOrder, setLastOrder] = useState(null);
-  const [favourites, setFavourites] = useState({});
+  // "order" = Place pre-order now, "cart" = Add to cart
+  const [detailsMode, setDetailsMode] = useState("order");
+  const [lastOrders, setLastOrders] = useState([]);
+  // Cakes the customer added but has not ordered yet
+  const [cart, setCart] = useState([]);
+  // Dates the baker is open for collection ("YYYY-MM-DD")
+  const [availableDates, setAvailableDates] = useState(makeStartingAvailableDates);
   const [role, setRole] = useState("");
 
   // Which page is showing right now
@@ -62,8 +71,10 @@ function App() {
     }
   }
 
+  // "Log out": back to the log in page and empty the cart
   function handleGoHome() {
     setRole("");
+    setCart([]);
     setCurrentPage("welcome");
   }
 
@@ -72,27 +83,59 @@ function App() {
   }
 
   // ---------- Customer ----------
-  function handleSelectCake(product) {
+  // mode: "order" (Order button) or "cart" (Add to cart button)
+  function handleSelectCake(product, mode) {
     setSelectedProduct(product);
+    setDetailsMode(mode);
     setCurrentPage("details");
   }
 
-  function handlePlaceOrder(orderData) {
-    const newOrder = {
+  // Turns order data into real orders (gives each one an id and "Pending" status)
+  function saveOrders(orderDataList) {
+    const newOrders = orderDataList.map((orderData, index) => ({
       ...orderData,
-      id: "ORD-" + (1001 + orders.length),
+      id: "ORD-" + (1001 + orders.length + index),
       status: "Pending",
-    };
-    setOrders((prev) => [...prev, newOrder]);
-    setLastOrder(newOrder);
+    }));
+    setOrders((prev) => [...prev, ...newOrders]);
+    setLastOrders(newOrders);
     setCurrentPage("confirmation");
   }
 
-  function handleFavourite(productId) {
-    setFavourites((prev) => ({
-      ...prev,
-      [productId]: (prev[productId] || 0) + 1,
-    }));
+  // "Place pre-order" on the cake page: one order straight away
+  function handlePlaceOrder(orderData) {
+    saveOrders([orderData]);
+  }
+
+  // ---------- Cart ----------
+  function handleAddToCart(orderData) {
+    const newItem = { ...orderData, cartId: Date.now() };
+    setCart((prev) => [...prev, newItem]);
+    setCurrentPage("cart");
+  }
+
+  function handleRemoveFromCart(cartId) {
+    setCart((prev) => prev.filter((item) => item.cartId !== cartId));
+  }
+
+  // "Place all orders" in the cart: every cake becomes its own order
+  function handlePlaceAll() {
+    const orderDataList = cart.map((item) => {
+      const { cartId, ...orderData } = item; // cartId is only needed inside the cart
+      return orderData;
+    });
+    saveOrders(orderDataList);
+    setCart([]);
+  }
+
+  // ---------- Collection dates (baker) ----------
+  // Click an open date to close it, or a closed date to open it
+  function handleToggleDate(date) {
+    if (availableDates.includes(date)) {
+      setAvailableDates((prev) => prev.filter((d) => d !== date));
+    } else {
+      setAvailableDates((prev) => [...prev, date]);
+    }
   }
 
   // ---------- Inventory ----------
@@ -139,7 +182,14 @@ function App() {
         {currentPage !== "welcome" && (
           <header className="site-header">
             <span className="logo">BakeDay</span>
-            <button className="home-button" onClick={handleGoHome}>Home</button>
+            <div className="header-buttons">
+              {role === "customer" && (
+                <button className="cart-button" onClick={() => setCurrentPage("cart")}>
+                  🛒 Cart ({cart.length})
+                </button>
+              )}
+              <button className="home-button" onClick={handleGoHome}>Log out</button>
+            </div>
           </header>
         )}
 
@@ -165,8 +215,6 @@ function App() {
           <CakeMenu
             products={products}
             orders={orders}
-            favourites={favourites}
-            onFavourite={handleFavourite}
             onSelectCake={handleSelectCake}
           />
         )}
@@ -174,15 +222,28 @@ function App() {
         {currentPage === "details" && (
           <CakeDetails
             product={selectedProduct}
+            mode={detailsMode}
+            availableDates={availableDates}
             onPlaceOrder={handlePlaceOrder}
+            onAddToCart={handleAddToCart}
             onBack={handleBackToMenu}
+          />
+        )}
+
+        {currentPage === "cart" && (
+          <Cart
+            cart={cart}
+            products={products}
+            onRemove={handleRemoveFromCart}
+            onPlaceAll={handlePlaceAll}
+            onBackToMenu={handleBackToMenu}
           />
         )}
 
         {currentPage === "confirmation" && (
           <OrderConfirmation
-            order={lastOrder}
-            product={selectedProduct}
+            orders={lastOrders}
+            products={products}
             onBackToMenu={handleBackToMenu}
           />
         )}
@@ -221,6 +282,10 @@ function App() {
         {/* Page 10 */}
         {currentPage === "addCake" && (
           <ProductForm ingredients={ingredients} onAddProduct={handleAddProduct} />
+        )}
+
+        {currentPage === "dates" && (
+          <AvailabilityPage availableDates={availableDates} onToggleDate={handleToggleDate} />
         )}
 
         {/* Page 11 */}

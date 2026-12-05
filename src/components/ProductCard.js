@@ -1,14 +1,11 @@
 import React from "react";
 
-const ProductCard = ({ product, onOrder, isPopular, favouriteCount, onFavourite }) => {
+const ProductCard = ({ product, onOrder, onAddToCart, isPopular }) => {
   return (
     <li className="product-card">
       <div className="card-image">
         <img src={product.image} alt={product.name} />
         {isPopular && <span className="badge">🔥 Popular</span>}
-        <button className="fav-button" onClick={onFavourite}>
-          ❤️ {favouriteCount}
-        </button>
       </div>
 
       <div className="card-body">
@@ -19,9 +16,14 @@ const ProductCard = ({ product, onOrder, isPopular, favouriteCount, onFavourite 
             ? product.addOns.length + " add-on(s) available"
             : "No add-ons"}
         </p>
-        <button className="choose-button" onClick={() => onOrder(product)}>
-          Order
-        </button>
+        <div className="card-buttons">
+          <button className="choose-button" onClick={() => onOrder(product)}>
+            Order
+          </button>
+          <button className="choose-button" onClick={() => onAddToCart(product)}>
+            🛒 Add to cart
+          </button>
+        </div>
       </div>
     </li>
   );

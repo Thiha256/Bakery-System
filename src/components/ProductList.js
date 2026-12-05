@@ -5,7 +5,6 @@
 import { useState } from "react";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
-import EmptyState from "./EmptyState";
 import SearchFilterBar from "./SearchFilterBar";
 
 function ProductList({ products, ingredients, orders, onDeleteProduct }) {
@@ -46,13 +45,14 @@ function ProductList({ products, ingredients, orders, onDeleteProduct }) {
       </div>
 
       {products.length === 0 ? (
-        <EmptyState message="No cakes yet. Add one with the Product Form." />
+        <div>
+          <p>No cakes yet. Add one with the Product Form.</p>
+        </div>
       ) : shownProducts.length === 0 ? (
-        <EmptyState
-          message="No cakes match your search."
-          actionLabel="Clear search"
-          onAction={handleClear}
-        />
+        <div>
+          <p>No cakes match your search.</p>
+          <button onClick={handleClear}>Clear search</button>
+        </div>
       ) : (
         <div className="baker-grid">
           {shownProducts.map((product) => (

@@ -7,8 +7,6 @@
 import { useState } from "react";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
-import FormInput from "./FormInput";
-import AlertMessage from "./AlertMessage";
 
 function ProductForm({ ingredients, onAddProduct }) {
   const [name, setName] = useState("");
@@ -168,49 +166,42 @@ function ProductForm({ ingredients, onAddProduct }) {
       <form onSubmit={handleSubmit}>
         <Card title="Cake details">
           <div className="form-row">
-            <FormInput
-              label="Cake name"
-              type="text"
-              placeholder="e.g. Chocolate Fudge"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-            <FormInput
-              label="Base price ($)"
-              type="number"
-              placeholder="0.00"
-              value={basePrice}
-              onChange={(e) => setBasePrice(e.target.value)}
-            />
-            <FormInput
-              label="Min advance days"
-              type="number"
-              min="0"
-              max="30"
-              placeholder="e.g. 2"
-              value={minAdvanceDays}
-              onChange={(e) => setMinAdvanceDays(e.target.value)}
-            />
+            <div className="form-field grow">
+              <label>
+                <span>Cake name</span>
+                <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Chocolate Fudge" />
+              </label>
+            </div>
+            <div className="form-field grow">
+              <label>
+                <span>Base price ($)</span>
+                <input type="number" value={basePrice} onChange={(e) => setBasePrice(e.target.value)} placeholder="0.00" />
+              </label>
+            </div>
+            <div className="form-field grow">
+              <label>
+                <span>Min advance days</span>
+                <input type="number" value={minAdvanceDays} onChange={(e) => setMinAdvanceDays(e.target.value)} min="0" max="30" placeholder="e.g. 2" />
+              </label>
+            </div>
           </div>
           <p className="muted hint">
             Days after today that customers can't pick. e.g. 2 = tomorrow and the day after are
             blocked, so the earliest collection is 3 days from today.
           </p>
           <div className="form-row">
-            <FormInput
-              label="Description (optional)"
-              type="text"
-              placeholder="A short line customers will see"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-            <FormInput
-              label="Image URL (optional)"
-              type="text"
-              placeholder="https://..."
-              value={image}
-              onChange={(e) => setImage(e.target.value)}
-            />
+            <div className="form-field grow">
+              <label>
+                <span>Description (optional)</span>
+                <input type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="A short line customers will see" />
+              </label>
+            </div>
+            <div className="form-field grow">
+              <label>
+                <span>Image URL (optional)</span>
+                <input type="text" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." />
+              </label>
+            </div>
           </div>
         </Card>
 
@@ -268,8 +259,8 @@ function ProductForm({ ingredients, onAddProduct }) {
           </button>
         </Card>
 
-        {error !== "" && <AlertMessage type="error" message={error} />}
-        {message !== "" && <AlertMessage type="success" message={message} />}
+        {error !== "" && <p className="alert error">✕ {error}</p>}
+        {message !== "" && <p className="alert success">✓ {message}</p>}
         <button className="save-button">Save cake</button>
       </form>
     </div>

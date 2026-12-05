@@ -20,10 +20,12 @@ export default function OrderSummary({ product, chosenAddOns, quantity, collecti
           <span>${addOn.price * quantity}</span>
         </p>
       ))}
-      <p className="summary-row">
-        <span>Collection date</span>
-        {collectionDate === "" ? <em>Not chosen yet</em> : <span>{collectionDate}</span>}
-      </p>
+      {collectionDate !== undefined && (
+        <p className="summary-row">
+          <span>Collection date</span>
+          {collectionDate === "" ? <em>Not chosen yet</em> : <span>{collectionDate}</span>}
+        </p>
+      )}
 
       <p className="summary-row summary-total">
         <span>Total</span>

@@ -6,8 +6,6 @@
 import { useState } from "react";
 import Card from "./Card";
 import PageHeader from "./PageHeader";
-import AlertMessage from "./AlertMessage";
-import EmptyState from "./EmptyState";
 
 // Stops the "-", "+" and "e" keys in number boxes, so the baker can't type a negative number.
 // (min="0" also stops the arrow buttons going below 0.)
@@ -74,13 +72,12 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
       <PageHeader title="Inventory" subtitle="Check stock, add ingredients and update amounts." />
 
       {lowStockItems.length > 0 && (
-        <AlertMessage
-          type="error"
-          message={
+        <p className="alert error">
+          ✕ {
             lowStockItems.length + " ingredient(s) running low: " +
             lowStockItems.map((ing) => ing.name).join(", ")
           }
-        />
+        </p>
       )}
 
       <Card title="Add a new ingredient">
@@ -126,12 +123,14 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
           </label>
           <button>Add</button>
         </form>
-        {error !== "" && <AlertMessage type="error" message={error} />}
+        {error !== "" && <p className="alert error">✕ {error}</p>}
       </Card>
 
       <Card title={"Stock list (" + ingredients.length + ")"}>
         {ingredients.length === 0 ? (
-          <EmptyState message="No ingredients yet. Add one above." />
+          <div>
+            <p>No ingredients yet. Add one above.</p>
+          </div>
         ) : (
           <div className="table-wrap">
             <table className="data-table">
