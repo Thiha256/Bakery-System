@@ -5,6 +5,14 @@
 // so the recipes keep it and the Bake Planner shows it as needed.
 import { useState } from "react";
 
+// Stops the "-", "+" and "e" keys in number boxes, so the baker can't type a negative number.
+// (min="0" also stops the arrow buttons going below 0.)
+function blockNegativeKeys(e) {
+  if (e.key === "-" || e.key === "+" || e.key === "e" || e.key === "E") {
+    e.preventDefault();
+  }
+}
+
 function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDeleteIngredient }) {
   // Controlled inputs for the "add ingredient" form
   const [name, setName] = useState("");
@@ -84,12 +92,16 @@ function Inventory({ ingredients, products, onAddIngredient, onUpdateStock, onDe
         <input
           type="number"
           placeholder="Stock"
+          min="0"
+          onKeyDown={blockNegativeKeys}
           value={stock}
           onChange={(e) => setStock(e.target.value)}
         />
         <input
           type="number"
           placeholder="Low-stock level"
+          min="0"
+          onKeyDown={blockNegativeKeys}
           value={lowStockLevel}
           onChange={(e) => setLowStockLevel(e.target.value)}
         />
@@ -203,6 +215,8 @@ function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient
         <input
           type="number"
           placeholder={ingredient.unit}
+          min="0"
+          onKeyDown={blockNegativeKeys}
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
         />

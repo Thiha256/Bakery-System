@@ -59,6 +59,12 @@ function ProductForm({ ingredients, onAddProduct }) {
   }
 
   // ---------- Validation ----------
+
+  // Removes every space and makes all letters small, e.g. " Dark Chocolate " -> "darkchocolate"
+  function simplifyName(text) {
+    return text.replaceAll(" ", "").toLowerCase();
+  }
+
   function validate() {
     if (name.trim() === "") return "Please enter the cake name.";
     if (basePrice === "" || Number(basePrice) <= 0) return "Price must be more than $0.";
@@ -77,6 +83,17 @@ function ProductForm({ ingredients, onAddProduct }) {
       (row) => row.name.trim() === "" || row.price === "" || Number(row.price) < 0
     );
     if (badAddOns.length > 0) return "Every add-on needs a name and a price ($0 or more).";
+
+    // An add-on can't have the same name as an ingredient (e.g. "Eggs" is an ingredient, not an add-on)
+    // Both names are simplified first (no spaces, all small letters),
+    // so "Dark Chocolate", "darkchocolate" and " DARK  chocolate " all count as the same.
+    const ingredientNames = ingredients.map((ing) => simplifyName(ing.name));
+    const addOnsThatAreIngredients = addOns.filter((row) =>
+      ingredientNames.includes(simplifyName(row.name))
+    );
+    if (addOnsThatAreIngredients.length > 0) {
+      return addOnsThatAreIngredients[0].name.trim() + " is an ingredient, so it can't be an add-on.";
+    }
 
     return "";
   }
