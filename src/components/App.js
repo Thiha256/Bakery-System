@@ -1,25 +1,86 @@
 // BakeDay - App
 // The data lives here (lifted state) because several components share it:
 //   ingredients -> Inventory, ProductList, ProductForm, BakePlanner
-//   products    -> Inventory (to block deleting used ingredients), ProductList, ProductForm, BakePlanner
-//   orders      -> ProductList (to block deleting cakes with orders), BakePlanner
+//   products    -> CakeMenu, Inventory, ProductList, ProductForm, BakePlanner
+//   orders      -> CakeMenu, ProductList, BakePlanner (customers add new orders)
 // Child components change the data by calling the functions passed as props.
-// Navigation: a "page" state decides which page is shown (no React Router needed).
+// Navigation: a "currentPage" state decides which page is shown (no React Router needed).
 import { useState } from "react";
 import { initialProducts, initialOrders, initialIngredients } from "../data";
 
+// Customer side
+import Welcome from "./Welcome";
+import CakeMenu from "./CakeMenu";
+import CakeDetails from "./CakeDetails";
+import OrderConfirmation from "./OrderConfirmation";
+
+// Baker side
 import Inventory from "./Inventory";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
 
+const OPEN_HOUR = 10; // shop opens 10am
+const CLOSE_HOUR = 20; // shop closes 8pm
+
 function App() {
   const [ingredients, setIngredients] = useState(initialIngredients);
   const [products, setProducts] = useState(initialProducts);
-  const [orders] = useState(initialOrders);
+  const [orders, setOrders] = useState(initialOrders);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [lastOrder, setLastOrder] = useState(null);
+  const [favourites, setFavourites] = useState({});
+  const [role, setRole] = useState("");
 
   // Which page is showing right now
-  const [page, setPage] = useState("inventory");
+  const [currentPage, setCurrentPage] = useState("welcome");
+
+  const currentHour = new Date().getHours();
+  const isOpen = currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR;
+
+  // ---------- Navigation ----------
+  function handleChooseRole(newRole) {
+    setRole(newRole);
+    if (newRole === "customer") {
+      setCurrentPage("menu");
+    } else {
+      setCurrentPage("dashboard");
+    }
+  }
+
+  function handleGoHome() {
+    setRole("");
+    setCurrentPage("welcome");
+  }
+
+  function handleBackToMenu() {
+    setCurrentPage("menu");
+  }
+
+  // ---------- Customer ----------
+  function handleSelectCake(product) {
+    setSelectedProduct(product);
+    setCurrentPage("details");
+  }
+
+  function handlePlaceOrder(orderData) {
+    const newOrder = {
+      ...orderData,
+      id: "ORD-" + (1001 + orders.length),
+      status: "Pending",
+    };
+    setOrders((prev) => [...prev, newOrder]);
+    setLastOrder(newOrder);
+    setCurrentPage("confirmation");
+  }
+
+  function handleFavourite(productId) {
+    setFavourites((prev) => ({
+      ...prev,
+      [productId]: (prev[productId] || 0) + 1,
+    }));
+  }
 
   // ---------- Inventory ----------
   function handleAddIngredient(newIngredient) {
@@ -29,14 +90,12 @@ function App() {
   // Sets an ingredient's stock to a new number.
   // The row works out that number (add, use or set), so App needs only one function.
   function handleUpdateStock(ingredientId, newStock) {
-    // Make a new array: copy every ingredient, but give the matching one its new stock
     const updatedIngredients = ingredients.map((ing) => {
       if (ing.id === ingredientId) {
         return { ...ing, stock: newStock };
       }
       return ing;
     });
-
     setIngredients(updatedIngredients);
   }
 
@@ -56,52 +115,104 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <h1>BakeDay</h1>
-
-      {/* Navigation: each button changes the "page" state */}
-      <nav>
-        {/* Pages 1-7 buttons (customer side, dashboard and orders) go here */}
-        <button onClick={() => setPage("inventory")}>Inventory</button>
-        <button onClick={() => setPage("products")}>Products</button>
-        <button onClick={() => setPage("addCake")}>Add a cake</button>
-        <button onClick={() => setPage("planner")}>Bake Planner</button>
-      </nav>
-      <hr />
-
-      {/* Only the page that matches "page" is shown */}
-      {/* Pages 1-7 (customer side, dashboard and orders) go here */}
-
-      {/* Page 8 */}
-      {page === "inventory" && (
-        <Inventory
-          ingredients={ingredients}
-          products={products}
-          onAddIngredient={handleAddIngredient}
-          onUpdateStock={handleUpdateStock}
-          onDeleteIngredient={handleDeleteIngredient}
-        />
+    <div>
+      {currentPage !== "welcome" && (
+        <div className="top-bar">
+          {isOpen ? "Open now" : "Closed now"} · Open daily 10am–8pm · Pre-orders welcome
+        </div>
       )}
 
-      {/* Page 9 */}
-      {page === "products" && (
-        <ProductList
-          products={products}
-          ingredients={ingredients}
-          orders={orders}
-          onDeleteProduct={handleDeleteProduct}
-        />
-      )}
+      <div className="app">
+        {currentPage !== "welcome" && (
+          <header className="site-header">
+            <span className="logo">BakeDay</span>
+            <button className="home-button" onClick={handleGoHome}>Home</button>
+          </header>
+        )}
 
-      {/* Page 10 */}
-      {page === "addCake" && (
-        <ProductForm ingredients={ingredients} onAddProduct={handleAddProduct} />
-      )}
+        {/* Baker navigation: each button changes the "currentPage" state */}
+        {role === "baker" && (
+          <>
+            <nav>
+              <button onClick={() => setCurrentPage("dashboard")}>Dashboard</button>
+              <button onClick={() => setCurrentPage("inventory")}>Inventory</button>
+              <button onClick={() => setCurrentPage("products")}>Products</button>
+              <button onClick={() => setCurrentPage("addCake")}>Add a cake</button>
+              <button onClick={() => setCurrentPage("planner")}>Bake Planner</button>
+            </nav>
+            <hr />
+          </>
+        )}
 
-      {/* Page 11 */}
-      {page === "planner" && (
-        <BakePlanner orders={orders} products={products} ingredients={ingredients} />
-      )}
+        {/* ----- Customer pages ----- */}
+        {currentPage === "welcome" && <Welcome onChooseRole={handleChooseRole} />}
+
+        {currentPage === "menu" && (
+          <CakeMenu
+            products={products}
+            orders={orders}
+            favourites={favourites}
+            onFavourite={handleFavourite}
+            onSelectCake={handleSelectCake}
+          />
+        )}
+
+        {currentPage === "details" && (
+          <CakeDetails
+            product={selectedProduct}
+            onPlaceOrder={handlePlaceOrder}
+            onBack={handleBackToMenu}
+          />
+        )}
+
+        {currentPage === "confirmation" && (
+          <OrderConfirmation
+            order={lastOrder}
+            product={selectedProduct}
+            onBackToMenu={handleBackToMenu}
+          />
+        )}
+
+        {/* ----- Baker pages ----- */}
+        {currentPage === "dashboard" && (
+          <div>
+            <h1>Baker Dashboard</h1>
+            <p>Coming soon (Student B). Orders so far: {orders.length}</p>
+            <p>Logged in as: {role}</p>
+          </div>
+        )}
+
+        {/* Page 8 */}
+        {currentPage === "inventory" && (
+          <Inventory
+            ingredients={ingredients}
+            products={products}
+            onAddIngredient={handleAddIngredient}
+            onUpdateStock={handleUpdateStock}
+            onDeleteIngredient={handleDeleteIngredient}
+          />
+        )}
+
+        {/* Page 9 */}
+        {currentPage === "products" && (
+          <ProductList
+            products={products}
+            ingredients={ingredients}
+            orders={orders}
+            onDeleteProduct={handleDeleteProduct}
+          />
+        )}
+
+        {/* Page 10 */}
+        {currentPage === "addCake" && (
+          <ProductForm ingredients={ingredients} onAddProduct={handleAddProduct} />
+        )}
+
+        {/* Page 11 */}
+        {currentPage === "planner" && (
+          <BakePlanner orders={orders} products={products} ingredients={ingredients} />
+        )}
+      </div>
     </div>
   );
 }
