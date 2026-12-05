@@ -4,6 +4,10 @@
 // 3. We compare that with the stock to show what is short.
 // 4. We show how many MORE of each cake the leftover stock can make.
 import { useState } from "react";
+import Card from "./Card";
+import PageHeader from "./PageHeader";
+import AlertMessage from "./AlertMessage";
+import EmptyState from "./EmptyState";
 
 function BakePlanner({ orders, products, ingredients }) {
   // ---------- 1. Which orders to plan for ----------
@@ -119,81 +123,141 @@ function BakePlanner({ orders, products, ingredients }) {
   // ---------- What is shown ----------
 
   return (
-    <div className="bake-planner">
-      <h2>Bake Planner</h2>
+    <div className="baker-page">
+      <PageHeader
+        title="Bake Planner"
+        subtitle={"Showing: " + (selected === "all" ? "all orders" : selected)}
+      />
 
       {/* Choose which orders to plan for */}
-      <div>
-        <button onClick={() => setSelected("all")}>All orders</button>
+      <div className="filter-pills planner-pills">
+        <button
+          className={selected === "all" ? "pill active" : "pill"}
+          onClick={() => setSelected("all")}
+        >
+          All orders
+        </button>
         {dates.map((date) => (
-          <button key={date} onClick={() => setSelected(date)}>
+          <button
+            key={date}
+            className={selected === date ? "pill active" : "pill"}
+            onClick={() => setSelected(date)}
+          >
             {date}
           </button>
         ))}
       </div>
-      <p>Showing: {selected === "all" ? "all orders" : selected}</p>
 
-      {chosenOrders.length === 0 && <p>No orders to bake.</p>}
+      {chosenOrders.length === 0 && (
+        <Card title="Orders">
+          <EmptyState message="No orders to bake." />
+        </Card>
+      )}
 
       {chosenOrders.length > 0 && (
         <>
-          <h3>Orders ({chosenOrders.length})</h3>
-          <ul>
-            {chosenOrders.map((order) => (
-              <li key={order.id}>
-                {order.collectionDate} - {order.id}: {order.quantity} x {getCakeName(order)}
-                {getAddOnText(order)} ({order.customerName})
-              </li>
-            ))}
-          </ul>
-
           {shortages.length > 0 && (
-            <p style={{ color: "red" }}>
-              Not enough stock: {shortages.map((row) => row.name).join(", ")}. Please restock in
-              Inventory.
-            </p>
+            <AlertMessage
+              type="error"
+              message={
+                "Not enough stock: " + shortages.map((row) => row.name).join(", ") +
+                ". Please restock in Inventory."
+              }
+            />
           )}
           {shortages.length === 0 && (
-            <p style={{ color: "green" }}>You have enough stock for these orders.</p>
+            <AlertMessage type="success" message="You have enough stock for these orders." />
           )}
 
-          <h3>Ingredients needed</h3>
-          <table>
+          <Card title={"Orders (" + chosenOrders.length + ")"}>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Collection</th>
+                    <th>Order</th>
+                    <th>Cake</th>
+                    <th>Qty</th>
+                    <th>Customer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {chosenOrders.map((order) => (
+                    <tr key={order.id}>
+                      <td>{order.collectionDate}</td>
+                      <td>{order.id}</td>
+                      <td>
+                        <span className="strong">{getCakeName(order)}</span>
+                        <span className="muted">{getAddOnText(order)}</span>
+                      </td>
+                      <td>{order.quantity}</td>
+                      <td>{order.customerName}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          <Card title="Ingredients needed">
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Ingredient</th>
+                    <th>Needed</th>
+                    <th>In stock</th>
+                    <th>Short</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {needs.map((row) => (
+                    <tr key={row.id} className={row.short > 0 ? "row-low" : ""}>
+                      <td className="strong">{row.name}</td>
+                      <td>
+                        {row.needed} {row.unit}
+                      </td>
+                      <td>
+                        {row.stock} {row.unit}
+                      </td>
+                      <td>
+                        {row.short > 0 ? (
+                          <span className="status-badge low">{row.short + " " + row.unit}</span>
+                        ) : (
+                          <span className="status-badge ok">Enough</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </>
+      )}
+
+      <Card title="Extra cakes you can still accept">
+        <div className="table-wrap">
+          <table className="data-table">
             <thead>
               <tr>
-                <th>Ingredient</th>
-                <th>Needed</th>
-                <th>In stock</th>
-                <th>Short</th>
+                <th>Cake</th>
+                <th>More you can make</th>
+                <th>Limited by</th>
               </tr>
             </thead>
             <tbody>
-              {needs.map((row) => (
-                <tr key={row.id} style={row.short > 0 ? { color: "red" } : {}}>
-                  <td>{row.name}</td>
-                  <td>
-                    {row.needed} {row.unit}
-                  </td>
-                  <td>
-                    {row.stock} {row.unit}
-                  </td>
-                  <td>{row.short > 0 ? row.short + " " + row.unit : "-"}</td>
+              {products.map((product) => (
+                <tr key={product.id}>
+                  <td className="strong">{product.name}</td>
+                  <td>{extraCakes(product).cakes}</td>
+                  <td>{extraCakes(product).limitedBy}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </>
-      )}
-
-      <h3>Extra cakes you can still accept</h3>
-      <ul>
-        {products.map((product) => (
-          <li key={product.id}>
-            {product.name}: {extraCakes(product).cakes} more (limited by{" "}
-            {extraCakes(product).limitedBy})
-          </li>
-        ))}
-      </ul>
+        </div>
+      </Card>
     </div>
   );
 }

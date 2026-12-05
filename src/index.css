@@ -497,3 +497,300 @@ img {
     position: static;
   }
 }
+/* =========================================================
+   Baker pages (Dashboard, Inventory, Products, Add a cake, Bake Planner)
+   Everything is inside .baker-page or .baker-nav,
+   so it does not change the customer pages.
+   ========================================================= */
+
+/* ----- Baker navigation tabs ----- */
+.baker-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E7E2D6;
+}
+
+.baker-nav button {
+  margin: 0;
+  background-color: white;
+  color: var(--blueberry);
+  border: 1px solid var(--blueberry);
+}
+
+.baker-nav button.active {
+  background-color: var(--blueberry);
+  color: white;
+}
+
+/* ----- Page + cards ----- */
+.baker-page h1 {
+  margin-top: 0;
+}
+
+.baker-page > div:first-child > p {
+  margin-top: 0;
+  color: #6B6E80;
+}
+
+.baker-page .card {
+  background-color: white;
+  border: 1px solid #E7E2D6;
+}
+
+.baker-page .card > h3 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.baker-page h4 {
+  margin: 16px 0 8px;
+  color: var(--blueberry);
+}
+
+.baker-page .muted {
+  color: #6B6E80;
+}
+
+.baker-page .strong {
+  font-weight: bold;
+}
+
+/* ----- Inputs (number boxes were not styled before) ----- */
+.baker-page input[type="text"],
+.baker-page input[type="number"],
+.baker-page select {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: white;
+  color: var(--text);
+}
+
+.baker-page input:focus,
+.baker-page select:focus {
+  outline: 2px solid var(--blueberry);
+  outline-offset: 1px;
+}
+
+/* Inventory "add ingredient" form: fields side by side */
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inline-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  flex: 1;
+  min-width: 140px;
+}
+
+.inline-form .field span {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.inline-form button {
+  margin: 0;
+  padding: 9px 22px;
+}
+
+/* Product form: one recipe / add-on row */
+.row-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.row-inputs select,
+.row-inputs input[type="text"] {
+  flex: 2;
+  min-width: 180px;
+}
+
+.row-inputs input[type="number"] {
+  flex: 1;
+  min-width: 90px;
+}
+
+.row-inputs .unit {
+  min-width: 30px;
+  color: #6B6E80;
+}
+
+/* ----- Buttons ----- */
+.baker-page button.outline {
+  background-color: white;
+  color: var(--blueberry);
+  border: 1px solid var(--blueberry);
+}
+
+.baker-page button.danger {
+  background-color: white;
+  color: #B3261E;
+  border: 1px solid #B3261E;
+}
+
+.baker-page button.danger:hover {
+  background-color: #B3261E;
+  color: white;
+  opacity: 1;
+}
+
+.baker-page .small-button {
+  padding: 5px 10px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.baker-page .full-width {
+  width: 100%;
+  margin: 16px 0 0;
+}
+
+.baker-page .save-button {
+  padding: 12px 32px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* ----- Tables ----- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background-color: var(--butter);
+  color: var(--blueberry);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.data-table th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.data-table th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #EFEBE1;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: #FBFAF6;
+}
+
+.data-table tr.row-low td {
+  background-color: #FFF6F5;
+}
+
+.data-table .right {
+  text-align: right;
+}
+
+/* smaller table inside product cards */
+.data-table.compact td {
+  padding: 6px 4px;
+  font-size: 14px;
+}
+
+/* + Add / - Use / Set inside the inventory table */
+.stock-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stock-actions input[type="number"] {
+  width: 80px;
+  padding: 5px 8px;
+}
+
+/* OK / Low stock labels */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-badge.ok {
+  background-color: #E6F4EA;
+  color: #1E6B34;
+}
+
+.status-badge.low {
+  background-color: #FDECEC;
+  color: #B3261E;
+}
+
+/* ----- Products page: cards in a grid ----- */
+.baker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.baker-grid .card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.baker-grid .card .full-width {
+  margin-top: auto;
+}
+
+.baker-cake-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background-color: #E9ECF8;
+  color: var(--blueberry);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* ----- Bake Planner date pills ----- */
+.planner-pills {
+  margin-bottom: 16px;
+}
