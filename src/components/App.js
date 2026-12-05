@@ -21,7 +21,6 @@ import Inventory from "./Inventory";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
-import AvailabilityPage from "./AvailabilityPage";
 
 // Shared layout pieces (all in component.js)
 import { Nav, Card, PageHeader } from "./component";
@@ -40,8 +39,8 @@ function App() {
   const [lastOrders, setLastOrders] = useState([]);
   // Cakes the customer added but has not ordered yet
   const [cart, setCart] = useState([]);
-  // Dates the baker is open for collection ("YYYY-MM-DD")
-  const [availableDates, setAvailableDates] = useState(makeStartingAvailableDates);
+  // Dates open for collection ("YYYY-MM-DD"): every day for the next month
+  const [availableDates] = useState(makeStartingAvailableDates);
   const [role, setRole] = useState("");
 
   // Which page is showing right now
@@ -115,16 +114,6 @@ function App() {
     });
     saveOrders(orderDataList);
     setCart([]);
-  }
-
-  // ---------- Collection dates (baker) ----------
-  // Click an open date to close it, or a closed date to open it
-  function handleToggleDate(date) {
-    if (availableDates.includes(date)) {
-      setAvailableDates((prev) => prev.filter((d) => d !== date));
-    } else {
-      setAvailableDates((prev) => [...prev, date]);
-    }
   }
 
   // ---------- Inventory ----------
@@ -260,10 +249,6 @@ function App() {
         {/* Page 10 */}
         {currentPage === "addCake" && (
           <ProductForm ingredients={ingredients} onAddProduct={handleAddProduct} />
-        )}
-
-        {currentPage === "dates" && (
-          <AvailabilityPage availableDates={availableDates} onToggleDate={handleToggleDate} />
         )}
 
         {/* Page 11 */}

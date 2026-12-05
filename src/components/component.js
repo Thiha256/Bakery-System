@@ -34,7 +34,7 @@ export function PageHeader({ title, subtitle }) {
 
 // ---------------------------------------------------------------------------
 // Nav: baker navigation bar
-// Used on every baker page (Dashboard, Inventory, Products, Add a cake, Bake Planner, Collection dates).
+// Used on every baker page (Dashboard, Inventory, Products, Add a cake, Bake Planner).
 // It only shows buttons; App decides which page is shown.
 //   currentPage = the page showing now (its button is highlighted)
 //   onNavigate  = function from App that changes the page
@@ -47,7 +47,6 @@ const bakerPages = [
   { id: "products", label: "Products" },
   { id: "addCake", label: "Add a cake" },
   { id: "planner", label: "Bake Planner" },
-  { id: "dates", label: "Collection dates" },
 ];
 
 export function Nav({ currentPage, onNavigate }) {
@@ -206,10 +205,9 @@ export function OrderSummary({ product, chosenAddOns, quantity, collectionDate, 
 
 // ---------------------------------------------------------------------------
 // CollectionCalendar
-// A calendar for THIS month only (no next / previous month), used in two places:
-//   - Cake details (customer): only dates the baker opened AND far enough ahead can be clicked.
-//                              Every other date is grey and cannot be clicked.
-//   - Collection dates (baker): click a date to open / close it.
+// A calendar for THIS month only (no next / previous month), used on Cake details (customer):
+// only open dates that are far enough ahead can be clicked.
+// Every other date is grey and cannot be clicked.
 // The parent decides the rules by passing three functions:
 //   isClickable(date) -> can this date be clicked?
 //   isAvailable(date) -> show it as open (white) or closed (grey)?

@@ -41,8 +41,7 @@ export function getEndOfMonth() {
   return formatDate(new Date(today.getFullYear(), today.getMonth() + 1, 0));
 }
 
-// The dates the baker is open when the app starts: every day (open daily).
-// The baker can close a date (e.g. a holiday) on the "Collection dates" page.
+// The dates open for collection: every day (open daily).
 export function makeStartingAvailableDates() {
   const dates = [];
   for (let i = 1; i <= STARTING_OPEN_DAYS; i++) {
