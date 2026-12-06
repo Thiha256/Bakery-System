@@ -5,6 +5,7 @@
 // 4. We show how many MORE of each cake the leftover stock can make.
 import { useState } from "react";
 import { Card, PageHeader } from "./component";
+import { formatPickupDate } from "../dateUtils";
 
 function BakePlanner({ orders, products, ingredients }) {
   // ---------- 1. Which orders to plan for ----------
@@ -123,17 +124,17 @@ function BakePlanner({ orders, products, ingredients }) {
     <div className="baker-page">
       <PageHeader
         title="Bake Planner"
-        subtitle={"Showing: " + (selected === "all" ? "all orders" : selected)}
+        subtitle={"Showing: " + (selected === "all" ? "all orders" : formatPickupDate(selected))}
       />
 
       {/* Choose which orders to plan for */}
       <label className="planner-select">
-        <span>Collection date</span>
+        <span>Pickup date</span>
         <select value={selected} onChange={(e) => setSelected(e.target.value)}>
           <option value="all">All orders</option>
           {dates.map((date) => (
             <option key={date} value={date}>
-              {date}
+              {formatPickupDate(date)}
             </option>
           ))}
         </select>
@@ -168,23 +169,23 @@ function BakePlanner({ orders, products, ingredients }) {
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>Collection</th>
                     <th>Order</th>
                     <th>Cake</th>
                     <th>Qty</th>
+                    <th>Pickup date</th>
                     <th>Customer</th>
                   </tr>
                 </thead>
                 <tbody>
                   {chosenOrders.map((order) => (
                     <tr key={order.id}>
-                      <td>{order.collectionDate}</td>
                       <td>#{order.id.startsWith("ORD-") ? order.id.slice(4) : order.id}</td>
                       <td>
                         <span className="strong">{getCakeName(order)}</span>
                         <span className="muted">{getAddOnText(order)}</span>
                       </td>
                       <td>{order.quantity}</td>
+                      <td><time dateTime={order.collectionDate}>{formatPickupDate(order.collectionDate)}</time></td>
                       <td>{order.customerName}</td>
                     </tr>
                   ))}

@@ -1,4 +1,5 @@
 import { initialProducts, ORDER_STATUS_LABELS } from "../data";
+import { formatPickupDate } from "../dateUtils";
 import './OrdersList.css';
 import { useState } from 'react';
 
@@ -47,12 +48,12 @@ function OrdersList({ orders, setOrders, selectedStatus, onChangeStatus, selecte
           <thead>
             <tr>
               <th scope="col">Order</th>
-              <th scope="col">Customer Name</th>
-              <th scope="col">Item Name</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Collection Date</th>
+              <th scope="col">Product</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Pickup date</th>
               <th scope="col">Status</th>
               <th scope="col">Order Placed</th>
+              <th scope="col">Customer Name</th>
               <th scope="col">Details</th>
             </tr>
           </thead>
@@ -72,12 +73,12 @@ function OrderRow({ order, onSelectOrder }) {
   return(
     <tr>
       <td>#{orderNumber}</td>
-      <td>{order.customerName}</td>
       <td>{initialProducts.find((product) => product.id === order.productId)?.name}</td> 
       <td>{order.quantity}</td> 
-      <td><time dateTime={order.collectionDate}>{order.collectionDate}</time></td>
+      <td><time dateTime={order.collectionDate}>{formatPickupDate(order.collectionDate)}</time></td>
       <td>{ORDER_STATUS_LABELS[order.status] ?? order.status}</td>
       <td><time dateTime={order.createdAt}>{order.createdAt.slice(0, 10)}</time></td>
+      <td>{order.customerName}</td>
       <td>
         <button
           type="button"
@@ -128,8 +129,8 @@ function SortBy({ orders, setOrders }) {
         <option value="orderId-ascending">Order Id, Ascending</option>
         <option value="quantity-ascending">Quantity, Low to High</option>
         <option value="quantity-descending">Quantity, High to Low</option>
-        <option value="collection-ascending">Collection Date, Earliest first</option>
-        <option value="collection-descending">Collection Date, Latest first</option>
+        <option value="collection-ascending">Pickup date, Earliest first</option>
+        <option value="collection-descending">Pickup date, Latest first</option>
     </select>
     </label>
   )

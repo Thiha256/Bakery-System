@@ -37,6 +37,9 @@ export default function OrderConfirmation({ orders, products, onBackToMenu }) {
                 </p>
                 <p>Quantity: {order.quantity}</p>
                 {order.notes !== "" && <p>Notes: {order.notes}</p>}
+                  {order.discount > 0 && (
+                    <p>Loyalty discount applied: ${order.discount.toFixed(2)}</p>
+                 )}
                 <p><strong>Subtotal: ${order.total}</strong></p>
               </div>
               {product.image && (

@@ -3,6 +3,7 @@
 // mode = "order" -> "Place pre-order" button (order is placed now)
 // mode = "cart"  -> "Add to cart" button (order is placed later from the Cart)
 import React, { useState } from "react";
+import { getRewardDiscount } from "../data";
 import { PageHeader, AddOnSelector, OrderSummary, CollectionCalendar } from "./component";
 import { formatDate, getMinAdvanceDays, getEarliestDate, getEndOfMonth } from "../dateUtils";
 
@@ -10,9 +11,10 @@ const MAX_QTY = 10; // most cakes one order can have
 
 const validPhoneNumber = /^\d{0,8}$/;
 
-export default function CakeDetails({ product, mode, availableDates, onPlaceOrder, onAddToCart, onBack }) {
+export default function CakeDetails({ product, mode, availableDates, pickupStart, pickupEnd, availableReward, onPlaceOrder, onAddToCart, onBack }) {
     const [quantity, setQuantity] = useState(1);
     const [collectionDate, setCollectionDate] = useState("");
+    const [collectionTime, setCollectionTime] = useState("");
     const [customerName, setCustomerName] = useState("");
     const [phone, setPhone] = useState("");
     const [notes, setNotes] = useState("");
@@ -36,6 +38,7 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
     const chosenAddOns = product.addOns.filter((addOn) => selectedIds.includes(addOn.id));
     const addOnTotal = chosenAddOns.reduce((acc, addOn) => acc + addOn.price, 0);
     const total = (product.basePrice + addOnTotal) * quantity;
+    const discount = mode === "order" ? getRewardDiscount(availableReward, total) : 0;
 
     function handleToggleAddOn(id) {
         if (selectedIds.includes(id)) {
@@ -73,6 +76,10 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
             setError("That date is not available. Please choose another date");
             return;
         }
+        if (!collectionTime || collectionTime < pickupStart || collectionTime > pickupEnd) {
+            setError("Please choose a pickup time during opening hours");
+            return;
+        }
         if (customerName.trim() === "") {
             setError("Please enter your name");
             return;
@@ -91,6 +98,7 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
             quantity: quantity,
             addOnIds: selectedIds,
             collectionDate: collectionDate,
+            collectionTime: collectionTime,
             total: total,
             notes: notes.trim(),
             createdAt: formatDate(new Date()),
@@ -155,8 +163,24 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
                             </div>
                         </div>
 
+                        <label className="form-field">
+                            <span>Pickup time</span>
+                            <input
+                                type="time"
+                                min={pickupStart}
+                                max={pickupEnd}
+                                required
+                                value={collectionTime}
+                                onChange={(event) => setCollectionTime(event.target.value)}
+                            />
+                        </label>
+
                         <p className="info-note">
-                            📅 This cake needs {minAdvanceDays} day{minAdvanceDays === 1 ? "" : "s"} notice.
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+                                <path d="M7 3v4m10-4v4M3 10h18" />
+                            </svg>
+                            This cake needs {minAdvanceDays} day{minAdvanceDays === 1 ? "" : "s"} notice.
                             You can choose from {earliestDate} to {lastDate}.
                         </p>
                     </section>
@@ -198,6 +222,7 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
                         quantity={quantity}
                         collectionDate={collectionDate}
                         total={total}
+                        discount={discount}
                     />
 
                     {error !== "" && <p className="alert error">✕ {error}</p>}

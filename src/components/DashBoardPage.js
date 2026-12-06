@@ -1,7 +1,15 @@
 import { ORDER_STATUS_LABELS } from "../data";
-import { addDays, formatDate } from "../dateUtils";
+import { addDays, formatDate, formatPickupDate } from "../dateUtils";
 
 const overviewStatuses = ["Pending", "Baking", "Ready"];
+
+function formatOverviewDate(date) {
+  const day = date.getDate();
+  const suffixes = ["th", "st", "nd", "rd"];
+  const suffix = day >= 11 && day <= 13 ? "th" : suffixes[day % 10] || "th";
+  const month = date.toLocaleDateString("en-SG", { month: "long" });
+  return `${day}${suffix} ${month}`;
+}
 
 function Dashboard({ orders, products, onViewOrders }) {
   const today = new Date();
@@ -18,7 +26,7 @@ function Dashboard({ orders, products, onViewOrders }) {
 
   return(
     <div>
-      <h1>Order Overview</h1>
+      <h1>Order overview for <time dateTime={todayDate}>{formatOverviewDate(today)}</time></h1>
       <OrderOverview orders={orders} onSelectStatus={onViewOrders}>
         <OrderCard title="Pickups due today" count={pickups.length} onClick={() => onViewOrders("all", todayDate)} />
       </OrderOverview>
@@ -44,12 +52,6 @@ function OrderOverview({ orders, onSelectStatus, children }) {
   );
 }
 
-function formatPickupDate(date) {
-  return new Date(`${date}T00:00:00`).toLocaleDateString("en-SG", {
-    day: "numeric", month: "short",
-  });
-}
-
 function UpcomingOrders({ orders, products, today }) {
   const firstDate = formatDate(addDays(today, 1));
   const lastDate = formatDate(addDays(today, 7));
@@ -70,7 +72,7 @@ function UpcomingOrders({ orders, products, today }) {
                 <th scope="col">Order</th>
                 <th scope="col">Product</th>
                 <th scope="col">Qty</th>
-                <th scope="col">Pickup Date</th>
+                <th scope="col">Pickup date</th>
                 <th scope="col">Status</th>
                 <th scope="col">Customer</th>
               </tr>
