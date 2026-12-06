@@ -208,6 +208,7 @@ function IngredientRow({ ingredient, products, onUpdateStock, onDeleteIngredient
 
   // + Add: stock goes up (e.g. bought more)
   function handleAdd() {
+    
     if (!isValid()) return;
     onUpdateStock(ingredient.id, ingredient.stock + Number(amount));
     setAmount("");
