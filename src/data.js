@@ -10,7 +10,7 @@ import { addDays, formatDate } from "./dateUtils";
 
 export const ORDER_STATUSES = ["Pending", "Baking", "Ready", "Collected", "Cancelled"];
 export const ORDER_STATUS_LABELS = {
-  Pending: "Order recieved - baking not started",
+  Pending: "Order received - baking not started",
   Baking: "Baking in progress",
   Ready: "Baking complete - awaiting pickup",
   Collected: "Picked up by customer",
