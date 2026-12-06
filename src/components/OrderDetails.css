@@ -1,0 +1,8 @@
+dl {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+}
+
+dd {
+    margin: 0;
+}
