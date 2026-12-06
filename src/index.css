@@ -586,9 +586,58 @@ img {
 .baker-page .card > h3 { margin: 0 0 10px; }
 .baker-page .alert { margin: 0 0 14px; }
 
+.order-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.order-overview-card .order-overview-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.order-overview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.baker-page .order-overview-button {
+  margin: 0;
+  padding: 5px 12px;
+  color: var(--blueberry);
+  border: 1px solid var(--blueberry);
+  font-size: 13px;
+}
+
+.baker-page .order-overview-button::before {
+  content: none;
+}
+
+.baker-page .order-overview-button:hover {
+  background-color: var(--blueberry);
+  color: white;
+  opacity: 1;
+}
+
+.baker-page .order-overview-count {
+  margin: 0;
+  color: var(--blueberry);
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
 /* ----- Inputs ----- */
 .baker-page input[type="text"],
 .baker-page input[type="number"],
+.baker-page input[type="date"],
 .baker-page select {
   margin: 0;
   padding: 7px 10px;

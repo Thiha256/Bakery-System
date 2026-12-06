@@ -34,7 +34,7 @@ export function PageHeader({ title, subtitle }) {
 
 // ---------------------------------------------------------------------------
 // Nav: baker navigation bar
-// Used on every baker page (Dashboard, Inventory, Products, Add a cake, Bake Planner).
+// Used on every baker page.
 // It only shows buttons; App decides which page is shown.
 //   currentPage = the page showing now (its button is highlighted)
 //   onNavigate  = function from App that changes the page
@@ -43,6 +43,7 @@ export function PageHeader({ title, subtitle }) {
 // The baker pages, in the order the buttons appear
 const bakerPages = [
   { id: "dashboard", label: "Dashboard" },
+  { id: "orders", label: "Orders" },
   { id: "inventory", label: "Inventory" },
   { id: "products", label: "Products" },
   { id: "addCake", label: "Add a cake" },

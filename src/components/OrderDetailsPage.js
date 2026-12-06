@@ -1,4 +1,4 @@
-import { initialProducts } from "../data";
+import { initialProducts, ORDER_STATUS_LABELS } from "../data";
 import './OrderDetails.css'
 
 function OrderDetails({ order, onBack }) {
@@ -36,7 +36,7 @@ function OrderDetails({ order, onBack }) {
         <dt>Total</dt>
         <dd>${order.total.toFixed(2)}</dd>
         <dt>Status</dt>
-        <dd>{order.status}</dd>
+        <dd>{ORDER_STATUS_LABELS[order.status] ?? order.status}</dd>
         <dt>Notes</dt>
         <dd>{order.notes || "None"}</dd>
         <dt>Order Placed</dt>

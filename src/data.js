@@ -6,7 +6,16 @@
 //   orders       ->  /api/orders
 // =============================================================
 
+import { addDays, formatDate } from "./dateUtils";
+
 export const ORDER_STATUSES = ["Pending", "Baking", "Ready", "Collected", "Cancelled"];
+export const ORDER_STATUS_LABELS = {
+  Pending: "Order placed - baking not started",
+  Baking: "Baking in progress",
+  Ready: "Baking complete - awaiting pickup",
+  Collected: "Picked up by customer",
+  Cancelled: "Order cancelled",
+};
 
 export const UNITS = ["g", "ml", "pcs"];
 
@@ -118,6 +127,9 @@ export const initialProducts = [
 
 // ---------- Orders (placed by customers) ----------
 // total = (basePrice + chosen add-on prices) x quantity
+// Relative dates keep the dashboard examples usable whenever the app loads.
+const sampleToday = new Date();
+
 export const initialOrders = [
   {
     id: "ORD-1001",
@@ -126,9 +138,10 @@ export const initialOrders = [
     productId: "p-1",
     quantity: 2,
     addOnIds: ["a-1"],
-    collectionDate: "2026-12-05",
+    collectionDate: formatDate(sampleToday),
+    collectionTime: "16:30",
     total: 100,
-    status: "Pending",
+    status: "Ready",
     notes: "Happy Birthday Ah Ma on the plaque",
     createdAt: "2026-11-27T10:15:00",
   },
@@ -139,9 +152,10 @@ export const initialOrders = [
     productId: "p-2",
     quantity: 1,
     addOnIds: [],
-    collectionDate: new Date().toLocaleDateString('en-CA'),
+    collectionDate: formatDate(sampleToday),
+    collectionTime: "17:00",
     total: 32,
-    status: "Pending",
+    status: "Baking",
     notes: "",
     createdAt: "2026-11-27T14:40:00",
   },
@@ -152,7 +166,8 @@ export const initialOrders = [
     productId: "p-3",
     quantity: 1,
     addOnIds: ["a-5"],
-    collectionDate: "2026-12-04",
+    collectionDate: formatDate(addDays(sampleToday, 1)),
+    collectionTime: "14:00",
     total: 54,
     status: "Baking",
     notes: "Less sweet if possible",
@@ -165,7 +180,8 @@ export const initialOrders = [
     productId: "p-4",
     quantity: 1,
     addOnIds: [],
-    collectionDate: "2026-12-03",
+    collectionDate: formatDate(addDays(sampleToday, 7)),
+    collectionTime: "15:30",
     total: 52,
     status: "Ready",
     notes: "",
@@ -178,7 +194,8 @@ export const initialOrders = [
     productId: "p-1",
     quantity: 1,
     addOnIds: ["a-2", "a-3"],
-    collectionDate: "2026-12-01",
+    collectionDate: formatDate(addDays(sampleToday, -1)),
+    collectionTime: "12:00",
     total: 50,
     status: "Collected",
     notes: "Congrats Aisyah!",
@@ -191,7 +208,8 @@ export const initialOrders = [
     productId: "p-2",
     quantity: 2,
     addOnIds: ["a-4"],
-    collectionDate: "2026-12-06",
+    collectionDate: formatDate(addDays(sampleToday, 8)),
+    collectionTime: "18:00",
     total: 72,
     status: "Pending",
     notes: "",
