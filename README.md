@@ -259,20 +259,26 @@ In CA2 the server will also re-check each order's total and earliest collection 
 **Thiha Aung (25036723)**
 
 - **Contribution summary:** built the baker side's stock and product features: Inventory (`Inventory.js`), Products (`ProductList.js`), Add a cake (`ProductForm.js`) and Bake Planner (`BakePlanner.js`); the baker navigation bar (`Nav`); the min advance days (notice period) for each cake; their state and handler functions in `App.js`; and the mock data in `data.js` (ingredients, cakes with recipes and add-ons, and orders).
-- **Code explanation video (about 3 min):** TODO: link
+- **Code explanation video (about 3 min):** [IngredientRow component and blocking negative stock input](https://youtu.be/imKb-OBOZ0g)
 - **Improvements after feedback or testing:**
   - After lecturer feedback, changed the styling and form validation (`9bc1118`).
-  - Inventory number boxes now block negative values while typing (`min="0"` and an `onKeyDown` check). The feedback was that negative stock made no sense, and checking only on submit still let users type a minus sign.
-  - Product Form rejects an add-on whose name matches an ingredient, ignoring spaces and capitals, so "Dark Chocolate" can't be sold as an add-on.
-- **Commit references (branch `Thiha`, merged into `main` through pull requests #2–#7):**
+  - Inventory number boxes now block negative values while typing (`min="0"` and an `onKeyDown` check). The feedback was that negative stock made no sense, and checking only on submit still let users type a minus sign (`2bcba12`).
+  - Product Form rejects an add-on whose name matches an ingredient, ignoring spaces and capitals, so "Dark Chocolate" can't be sold as an add-on (`2bcba12`).
+- **Commit references (branch `Thiha`, merged into `main` through pull requests #2–#7 and later):**
 
   | Commit | What it did |
   | --- | --- |
+  | `6646c20` | Initial commit: BakeDay starter template with `data.js` (mock data) and README |
+  | `e31da50` | Split components into separate files |
+  | `fa1853c` | Page rendering using state |
+  | `2bcba12` | Blocked negative values in Inventory and stopped add-on names matching ingredients (feedback) |
   | `9bc1118` | Changed CSS and form validation according to lecturer feedback |
   | `8d6bfef` | Added min advance days per cake and a search bar on the Products page |
   | `7a4f61e` | Added the baker Nav, simplified product search and restyled baker pages |
   | `cf1fdd7`, `005a96c` | Baker pages: ingredient search, planner date dropdown, cleanup |
   | `4e39428` | Reduced CSS |
+  | `db3f88b` | Fixed the Dashboard import name after merging the order pages |
+  | `34dc985`, `bc49ef3` | Wrote and updated the README |
   | `d19e70d`, `f583994`, `55c9f44`, `9d315ca`, `997fe6a`, `d08088f` | Pull requests #2–#7 merged into `main` |
 
 **Ei Htet Htet Tun (25036527)**
