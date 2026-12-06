@@ -1,0 +1,26 @@
+table {
+    border-collapse: collapse;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+td, th {
+    border: 1px solid lightslategrey;
+    text-align: left;
+    padding: 8px;
+}
+
+th {
+    background-color: lightgrey;
+}
+
+.filter-option {
+    display: flex;
+    gap: 5px;
+}
+
+.filter-list {
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+    padding: 0;
+}

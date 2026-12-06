@@ -1,3 +1,4 @@
+
 // BakeDay - App
 // The data lives here (lifted state) because several components share it:
 //   ingredients -> Inventory, ProductList, ProductForm, BakePlanner
@@ -21,6 +22,9 @@ import Inventory from "./Inventory";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
+import Dashboard from "./DashboardPage";
+import OrdersList from "./OrdersListPage";
+import OrderDetails from "./OrderDetailsPage";
 
 // Shared layout pieces (all in component.js)
 import { Nav, Card, PageHeader } from "./component";
@@ -32,6 +36,8 @@ function App() {
   const [ingredients, setIngredients] = useState(initialIngredients);
   const [products, setProducts] = useState(initialProducts);
   const [orders, setOrders] = useState(initialOrders);
+  const [selectedOrderId, setSelectedOrderId] = useState(null);
+  const selectedOrder = orders.find((order) => order.id === selectedOrderId);
 
   const [selectedProduct, setSelectedProduct] = useState(null);
   // "order" = Place pre-order now, "cart" = Add to cart
@@ -218,10 +224,20 @@ function App() {
         {/* ----- Baker pages ----- */}
         {currentPage === "dashboard" && (
           <div className="baker-page">
-            <PageHeader title="Baker Dashboard" subtitle={"Logged in as: " + role} />
-            <Card title="Coming soon (Student B)">
-              <p>Orders so far: {orders.length}</p>
-            </Card>
+            <Dashboard orders={orders} />
+
+            {selectedOrder ? (
+              <OrderDetails
+                order={selectedOrder}
+                onBack={() => setSelectedOrderId(null)}
+              />
+            ) : (
+              <OrdersList
+                orders={orders}
+                setOrders={setOrders}
+                onSelectOrder={(orderId) => setSelectedOrderId(orderId)}
+              />
+            )}
           </div>
         )}
 
@@ -257,7 +273,7 @@ function App() {
         )}
       </div>
     </div>
-  );
+);
 }
 
 export default App;
