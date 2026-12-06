@@ -17,7 +17,7 @@ function Welcome({ demoUser, onChooseRole }) {
         <p className="login-tagline">Fresh home-baked cakes, made to order.</p>
 
         <p className={isOpen ? "shop-status open" : "shop-status closed"}>
-          {isOpen ? "We're open now" : "We're closed now"} · Open daily 10am – 8pm
+          {isOpen ? "We're open now" : "We're closed now"} · Open daily 10am - 8pm
         </p>
 
         <button className="login-customer-button" onClick={() => onChooseRole("customer")}>
