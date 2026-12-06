@@ -117,6 +117,31 @@ A new customer order goes into the shared `orders` state, so it appears straight
 
 ## 4. Component tree
 
+App is the parent of every page, and each page contains child components (same layout as the Component Tree slide in Lesson 2).
+
+![BakeDay component tree](docs/component-tree.png)
+
+**Why Nav is not under each baker page:** App draws `Nav` itself, once, above whichever baker page is showing. Nav and the page are both children of App (siblings), and none of the page files use Nav. `PageHeader` is different: each page uses it itself, so it appears under every page.
+
+```
+App
+├── Nav            ← child of App, shown only when role is "baker"
+├── Inventory      ← also a child of App
+│   └── PageHeader ← used inside the page
+├── BakePlanner    ← also a child of App
+│   └── PageHeader
+└── ...
+```
+
+```jsx
+// App.js: App shows Nav, then the current page
+{role === "baker" && <Nav currentPage={currentPage} onNavigate={setCurrentPage} />}
+{currentPage === "inventory" && <Inventory ... />}
+{currentPage === "planner" && <BakePlanner ... />}
+```
+
+The same tree as text, with the state kept in App:
+
 ```
 App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
            detailsMode, cart, lastOrders, availableDates)
