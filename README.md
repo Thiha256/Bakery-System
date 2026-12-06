@@ -68,7 +68,7 @@ The app opens at http://localhost:3000.
 | Cake menu | Customer | Cake cards with search, filters (All / Under $50 / More than 1 add-on), "🔥 Popular" badge (2+ orders), Order and Add to cart buttons, no-result message with Clear search |
 | Cake details (order form) | Customer | Add-on checkboxes for that cake only, quantity stepper (1–10), **collection calendar** (only dates far enough ahead for that cake and within this month can be clicked), name, SG phone (8 digits, starts with 6/8/9), notes, live order summary, error messages |
 | Cart | Customer | List of cakes with add-ons, date and contact details, remove items, cart total, Place all orders; empty-cart message |
-| Order confirmation | Customer | Order number(s), add-ons, quantity, status and totals |
+| Order confirmation | Customer | Order number(s), add-ons, quantity, notes and totals |
 | Inventory | Baker | Ingredient table with search, low-stock banner and row highlight, add ingredient (validated, no duplicate names, no negative numbers), + Add / − Use / Set stock, delete blocked if a cake uses the ingredient |
 | Products | Baker | Cake cards with recipe, add-ons and notice period; search; delete blocked if the cake has orders |
 | Add a cake (Product Form) | Baker | Name, price, description, image, **min advance days**; any number of recipe rows and add-on rows; validation (no duplicate recipe ingredients, add-on names can't match an ingredient name) |
@@ -117,6 +117,31 @@ A new customer order goes into the shared `orders` state, so it appears straight
 
 ## 4. Component tree
 
+App is the parent of every page, and each page contains child components (same layout as the Component Tree slide in Lesson 2).
+
+![BakeDay component tree](docs/component-tree.png)
+
+**Why Nav is not under each baker page:** App draws `Nav` itself, once, above whichever baker page is showing. Nav and the page are both children of App (siblings), and none of the page files use Nav. `PageHeader` is different: each page uses it itself, so it appears under every page.
+
+```
+App
+├── Nav            ← child of App, shown only when role is "baker"
+├── Inventory      ← also a child of App
+│   └── PageHeader ← used inside the page
+├── BakePlanner    ← also a child of App
+│   └── PageHeader
+└── ...
+```
+
+```jsx
+// App.js: App shows Nav, then the current page
+{role === "baker" && <Nav currentPage={currentPage} onNavigate={setCurrentPage} />}
+{currentPage === "inventory" && <Inventory ... />}
+{currentPage === "planner" && <BakePlanner ... />}
+```
+
+The same tree as text, with the state kept in App:
+
 ```
 App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
            detailsMode, cart, lastOrders, availableDates)
@@ -126,7 +151,7 @@ App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
 ├── CakeMenu ................. PageHeader, SearchFilterBar, ProductCard*
 ├── CakeDetails .............. PageHeader, AddOnSelector, CollectionCalendar, OrderSummary
 ├── Cart ..................... PageHeader
-├── OrderConfirmation ........ PageHeader, Card*
+├── OrderConfirmation ........ PageHeader
 │
 ├── Dashboard (placeholder)    PageHeader, Card
 ├── Inventory ................ PageHeader, Card, IngredientRow*
@@ -152,7 +177,7 @@ App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
 | App → ProductForm | `ingredients`, `onAddProduct` |
 | App → BakePlanner | `orders`, `products`, `ingredients` |
 | App → Nav | `currentPage`, `onNavigate` |
-| CakeDetails → CollectionCalendar | `isClickable`, `isAvailable`, `isSelected`, `onPick` |
+| CakeDetails → CollectionCalendar | `isAvailable`, `isSelected`, `onPick` |
 | CakeDetails → AddOnSelector | `addOns`, `selectedIds`, `onToggle` |
 
 ---
@@ -234,20 +259,26 @@ In CA2 the server will also re-check each order's total and earliest collection 
 **Thiha Aung (25036723)**
 
 - **Contribution summary:** built the baker side's stock and product features: Inventory (`Inventory.js`), Products (`ProductList.js`), Add a cake (`ProductForm.js`) and Bake Planner (`BakePlanner.js`); the baker navigation bar (`Nav`); the min advance days (notice period) for each cake; their state and handler functions in `App.js`; and the mock data in `data.js` (ingredients, cakes with recipes and add-ons, and orders).
-- **Code explanation video (about 3 min):** TODO: link
+- **Code explanation video (about 3 min):** [IngredientRow component and blocking negative stock input](https://youtu.be/imKb-OBOZ0g)
 - **Improvements after feedback or testing:**
   - After lecturer feedback, changed the styling and form validation (`9bc1118`).
-  - Inventory number boxes now block negative values while typing (`min="0"` and an `onKeyDown` check). The feedback was that negative stock made no sense, and checking only on submit still let users type a minus sign.
-  - Product Form rejects an add-on whose name matches an ingredient, ignoring spaces and capitals, so "Dark Chocolate" can't be sold as an add-on.
-- **Commit references (branch `Thiha`, merged into `main` through pull requests #2–#7):**
+  - Inventory number boxes now block negative values while typing (`min="0"` and an `onKeyDown` check). The feedback was that negative stock made no sense, and checking only on submit still let users type a minus sign (`2bcba12`).
+  - Product Form rejects an add-on whose name matches an ingredient, ignoring spaces and capitals, so "Dark Chocolate" can't be sold as an add-on (`2bcba12`).
+- **Commit references (branch `Thiha`, merged into `main` through pull requests #2–#7 and later):**
 
   | Commit | What it did |
   | --- | --- |
+  | `6646c20` | Initial commit: BakeDay starter template with `data.js` (mock data) and README |
+  | `e31da50` | Split components into separate files |
+  | `fa1853c` | Page rendering using state |
+  | `2bcba12` | Blocked negative values in Inventory and stopped add-on names matching ingredients (feedback) |
   | `9bc1118` | Changed CSS and form validation according to lecturer feedback |
   | `8d6bfef` | Added min advance days per cake and a search bar on the Products page |
   | `7a4f61e` | Added the baker Nav, simplified product search and restyled baker pages |
   | `cf1fdd7`, `005a96c` | Baker pages: ingredient search, planner date dropdown, cleanup |
   | `4e39428` | Reduced CSS |
+  | `db3f88b` | Fixed the Dashboard import name after merging the order pages |
+  | `34dc985`, `bc49ef3` | Wrote and updated the README |
   | `d19e70d`, `f583994`, `55c9f44`, `9d315ca`, `997fe6a`, `d08088f` | Pull requests #2–#7 merged into `main` |
 
 **Ei Htet Htet Tun (25036527)**
@@ -255,6 +286,7 @@ In CA2 the server will also re-check each order's total and earliest collection 
 - **Contribution summary:** built the whole customer side: Welcome (`Welcome.js`), Cake Menu with search and filters (`CakeMenu.js`), Cake Details with the order form and collection calendar (`CakeDetails.js`), Cart (`Cart.js`) and Order Confirmation (`OrderConfirmation.js`); the Baker Dashboard placeholder; the shared components in `component.js` (`Card`, `PageHeader`, `SearchFilterBar`, `ProductCard`, `AddOnSelector`, `OrderSummary`, `CollectionCalendar`); the date helpers in `dateUtils.js`; and the cart, order and collection-date state and handlers in `App.js`.
 - **Code explanation video (about 3 min):** TODO: link
 - **Improvements after feedback or testing:**
+  - **Replaced the collection date dropdown with a calendar (`53711de`).** The first version used a `<select>` list of dates. Testing showed three problems: the dates had no weekdays (customers couldn't tell which day was a Saturday), dates too soon for a cake's notice period just disappeared from the list with no explanation, and a long list of date strings was hard to use on a phone. The new `CollectionCalendar` component shows the whole month by weekday, greys out and disables dates the cake can't be ready for, and has a legend (Available / Your choice / Not available) and a note on how many days' notice the cake needs. `handleSubmit` still re-checks the date before the order is placed.
   - Removed the baker's "Collection dates" page (`e935040`). The shop is open daily, so a page for opening and closing dates added a step the baker did not need. Customers can now pick any day in the next 31 days, limited by each cake's notice period.
   - Merged many small component files (`Card.js`, `PageHeader.js`, `Nav.js`, `ProductCard.js`, `SearchFilterBar.js`, `AddOnSelector.js`, `OrderSummary.js`, `CollectionCalendar.js`) into one `component.js` (`1a412ca`), so the shared UI is in one place and is easier to find and explain.
 - **Commit references (branch `EIHTET`, merged into `main` through pull requests #1 and #8):**
