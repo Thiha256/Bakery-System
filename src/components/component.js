@@ -208,9 +208,8 @@ export function OrderSummary({ product, chosenAddOns, quantity, collectionDate, 
 // A calendar for THIS month only (no next / previous month), used on Cake details (customer):
 // only open dates that are far enough ahead can be clicked.
 // Every other date is grey and cannot be clicked.
-// The parent decides the rules by passing three functions:
-//   isClickable(date) -> can this date be clicked?
-//   isAvailable(date) -> show it as open (white) or closed (grey)?
+// The parent decides the rules by passing two functions:
+//   isAvailable(date) -> can this date be picked? (white and clickable, or grey and disabled)
 //   isSelected(date)  -> highlight it?
 // ---------------------------------------------------------------------------
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -219,7 +218,7 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-export function CollectionCalendar({ isClickable, isAvailable, isSelected, onPick }) {
+export function CollectionCalendar({ isAvailable, isSelected, onPick }) {
   const today = new Date();
   const year = today.getFullYear();
   const month = today.getMonth();
@@ -247,7 +246,7 @@ export function CollectionCalendar({ isClickable, isAvailable, isSelected, onPic
         type="button"
         key={date}
         className={className}
-        disabled={!isClickable(date)}
+        disabled={!isAvailable(date)}
         onClick={() => onPick(date)}
       >
         {day}
