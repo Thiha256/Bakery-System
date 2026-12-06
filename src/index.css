@@ -1,0 +1,937 @@
+/* ===== Colours ===== */
+:root {
+  --background: #FAF9F5;
+  --blueberry: #46549A;
+  --butter: #FFF4D6;
+  --text: #282B40;
+}
+
+/* ===== Whole page ===== */
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== Headings ===== */
+h1 {
+  color: var(--blueberry);
+  margin-bottom: 4px;
+}
+
+h3 {
+  color: var(--blueberry);
+}
+
+/* ===== Buttons ===== */
+button {
+  background-color: var(--blueberry);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 4px 4px 4px 0;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* ===== Inputs and dropdowns ===== */
+input[type="text"],
+select {
+  border: 1px solid var(--blueberry);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin: 4px 8px;
+  font-size: 15px;
+  background-color: white;
+  color: var(--text);
+}
+
+label {
+  display: inline-block;
+  margin: 6px 0;
+}
+
+/* ===== Images ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* ===== Card (Welcome page + Confirmation page) ===== */
+.card {
+  background-color: var(--butter);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+/* ===== Cake Menu: cakes in a grid ===== */
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background-color: white;
+  border: 1px solid #E7E2D6;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image {
+  position: relative;
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-body h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.price {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.addon-info {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  color: #6B6E80;
+}
+
+.choose-button {
+  margin: auto 0 0;
+  width: 100%;
+  background-color: white;
+  color: var(--blueberry);
+  border: 2px solid var(--blueberry);
+  font-weight: bold;
+}
+
+.choose-button:hover {
+  background-color: var(--blueberry);
+  color: white;
+  opacity: 1;
+}
+
+/* ===== Alert messages ===== */
+.alert {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.alert.success {
+  background-color: var(--butter);
+  color: var(--blueberry);
+}
+
+.alert.error {
+  background-color: #FDECEC;
+  color: #B3261E;
+}
+
+.shop-status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+.shop-status.open {
+  background-color: #E6F4EA;
+  color: #1E6B34;
+}
+.shop-status.closed {
+  background-color: #FDECEC;
+  color: #B3261E;
+}
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--blueberry);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+/* ===== Top bar + header ===== */
+.top-bar {
+  background-color: var(--butter);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #E7E2D6;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--blueberry);
+}
+
+.home-button {
+  background-color: white;
+  color: var(--blueberry);
+  border: 1px solid var(--blueberry);
+}
+
+/* ===== Cake Menu top: title + search + filter pills ===== */
+.menu-top {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 380px);
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.search-filter {
+  display: contents;
+}
+
+.search-filter .search-box {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+}
+
+.filter-pills {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--blueberry);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--blueberry);
+  cursor: pointer;
+}
+
+.pill.active {
+  background-color: var(--blueberry);
+  color: white;
+}
+
+.pill input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 600px) {
+  .menu-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Cake Details (Order your cake) ===== */
+.back-link {
+  background: none;
+  color: var(--blueberry);
+  padding: 0;
+  font-size: 16px;
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section {
+  background-color: white;
+  border: 1px solid #E7E2D6;
+  border-radius: 12px;
+  padding: 16px 20px 20px;
+}
+
+.form-section h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+/* add-on rows */
+.addon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border: 1px solid #DAD6CC;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.addon-row.selected {
+  background-color: #E9ECF8;
+  border-color: var(--blueberry);
+}
+
+.addon-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blueberry);
+}
+
+.addon-name {
+  flex-grow: 1;
+}
+
+.addon-price {
+  font-weight: bold;
+}
+
+/* label + input pairs */
+.form-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.form-field,
+.form-field label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.form-field.grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-field span {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: white;
+  color: var(--text);
+}
+
+.form-field textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+/* quantity − 1 + */
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #CFCBC0;
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.stepper button {
+  margin: 0;
+  border-radius: 0;
+  background-color: #F1EFEA;
+  color: var(--text);
+  font-size: 18px;
+  width: 44px;
+}
+
+.stepper .stepper-value {
+  width: 56px;
+  text-align: center;
+  font-weight: normal;
+}
+
+.info-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: var(--butter);
+}
+
+/* right side: order summary */
+.summary-box {
+  background-color: var(--butter);
+  border: 1px solid #F0E2B8;
+  border-radius: 12px;
+  padding: 16px 20px 20px;
+  position: sticky;
+  top: 16px;
+}
+
+.summary-box h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.summary-cake {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.summary-cake img {
+  width: 110px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.summary-row em {
+  color: #6B6E80;
+}
+
+.summary-total {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #E0D3AE;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.place-order-button {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-box {
+    position: static;
+  }
+}
+/* =========================================================
+   Baker pages - everything is inside .baker-bg, .baker-nav or .baker-page,
+   so the customer pages are not affected.
+   ========================================================= */
+:root {
+  --peach: linear-gradient(90deg, #F7B99C, #FBDDB0);
+  --muted: #6B6E80;
+  --danger: #B3261E;
+}
+
+/* ----- Background: doodle pattern + cream content card ----- */
+.baker-bg {
+  min-height: 100vh;
+  padding: 24px 0 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E %3Cdefs%3E %3Cpath id='s' d='M0-9L2.35-3.24L8.56-2.78L3.8 1.24L5.29 7.28L0 4L-5.29 7.28L-3.8 1.24L-8.56-2.78L-2.35-3.24Z'/%3E %3Cpath id='h' d='M0 4C-7-1-7-7-3.5-7C-1.5-7 0-5.5 0-4C0-5.5 1.5-7 3.5-7C7-7 7-1 0 4Z'/%3E %3Cg id='w'%3E%3Cline x1='0' y1='0' x2='0' y2='22'/%3E%3Cpath d='M0 0C-8-9-7-25 0-30C7-25 8-9 0 0Z'/%3E%3Cpath d='M0 0C-3-9-3-23 0-30C3-23 3-9 0 0'/%3E%3C/g%3E %3C/defs%3E %3Cg fill='none' stroke='%2346549A' stroke-opacity='0.16' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E %3Cuse href='%23s' x='30' y='34'/%3E%3Cuse href='%23s' x='210' y='120'/%3E%3Cuse href='%23s' x='80' y='200'/%3E%3Cuse href='%23s' x='250' y='250'/%3E %3Cuse href='%23h' x='130' y='140'/%3E%3Cuse href='%23h' x='240' y='34'/%3E%3Cuse href='%23h' x='24' y='130'/%3E %3Cuse href='%23w' transform='translate(196 210) rotate(-40)'/%3E%3Cuse href='%23w' transform='translate(70 100) rotate(35)'/%3E %3C/g%3E %3Cg fill='%2346549A' fill-opacity='0.16' font-family='Comic Sans MS, cursive' font-size='16'%3E %3Ctext x='120' y='60' transform='rotate(-10 120 60)'%3Esweet%3C/text%3E %3Ctext x='10' y='262' transform='rotate(-8 10 262)'%3Ecream%3C/text%3E %3C/g%3E %3C/svg%3E");
+  background-size: 280px;
+}
+
+.baker-bg .app {
+  background-color: #FFFDF8;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(70, 84, 154, 0.12);
+  padding: 20px 28px 28px;
+}
+
+/* ----- Slanted buttons: the colour is on ::before (slanted), so the text stays straight ----- */
+.baker-nav button,
+.baker-page button {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 8px 20px;
+  background: transparent;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.baker-nav button::before,
+.baker-page button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-14deg);
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  background: var(--peach);
+}
+
+.baker-page button.outline { color: var(--blueberry); }
+.baker-page button.outline::before { background: white; border-color: var(--blueberry); }
+
+.baker-page button.danger { color: var(--danger); }
+.baker-page button.danger::before { background: #FDECEC; border-color: #F3C2BE; }
+.baker-page button.danger:hover { color: white; }
+.baker-page button.danger:hover::before { background: var(--danger); }
+
+/* bin icon: square, not slanted */
+.baker-page button.icon-button { padding: 6px 8px; line-height: 0; }
+.baker-page button.icon-button::before { transform: none; }
+
+.baker-page .small-button { padding: 5px 14px; font-size: 13px; }
+.baker-page .full-width { width: 100%; margin-top: auto; }
+.baker-page .save-button { padding: 10px 32px; }
+
+/* ----- Nav.js: blue bar, peach tab for the current page ----- */
+.baker-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--blueberry);
+  border-radius: 14px;
+}
+
+.baker-nav button { color: white; font-weight: normal; }
+.baker-nav button::before { background: transparent; }
+.baker-nav button.active { color: var(--text); font-weight: bold; }
+.baker-nav button.active::before { background: var(--peach); }
+
+/* ----- Page, cards, text ----- */
+.baker-page { margin-top: 20px; }
+.baker-page h1 { margin: 0; }
+.baker-page p { margin: 6px 0; }
+.baker-page .muted,
+.baker-page > div:first-child > p,
+.baker-top p { color: var(--muted); }
+.baker-page .strong { font-weight: bold; }
+.baker-page .hint { margin: 0; font-size: 13px; }
+
+.baker-page .card {
+  background-color: white;
+  border: 1px solid #F0E6D6;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 0 0 14px;
+}
+
+.baker-page .card > h3 { margin: 0 0 10px; }
+.baker-page .alert { margin: 0 0 14px; }
+
+/* ----- Inputs ----- */
+.baker-page input[type="text"],
+.baker-page input[type="number"],
+.baker-page select {
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #D9D4C8;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* Inventory add form + Add a cake rows: fields side by side */
+.inline-form,
+.row-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.row-inputs { align-items: center; }
+
+.inline-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  flex: 1;
+  min-width: 130px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.row-inputs select,
+.row-inputs input[type="text"] { flex: 2; min-width: 180px; }
+.row-inputs input[type="number"] { flex: 1; min-width: 90px; }
+.row-inputs .unit { color: var(--muted); }
+
+/* ----- Tables ----- */
+.table-wrap { overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 9px 10px;
+  background-color: var(--butter);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #F1ECE2;
+}
+
+.data-table tr.row-low td { background-color: #FFF4F3; }
+.data-table .right { text-align: right; }
+.data-table.compact td { padding: 4px 2px; font-size: 13px; }
+
+/* + Add / - Use / Set in the stock table */
+.stock-actions { display: flex; align-items: center; gap: 10px; }
+.baker-page .stock-actions input { width: 72px; }
+
+/* OK / Low stock labels and add-on tags */
+.status-badge,
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-badge { font-weight: bold; }
+.status-badge.ok { background-color: #E6F4EA; color: #1E6B34; }
+.status-badge.low { background-color: #FDECEC; color: var(--danger); }
+.tag { background-color: #E9ECF6; color: var(--blueberry); }
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+/* ----- Search boxes (Products + Inventory) ----- */
+.baker-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.baker-page input.baker-search {
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+  padding: 9px 16px;
+  border-radius: 20px;
+}
+
+.baker-page input.stock-search { display: block; margin-bottom: 10px; }
+
+/* ----- Products page: cake cards in a grid ----- */
+.baker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.baker-grid .card { margin: 0; display: flex; flex-direction: column; }
+
+.baker-cake-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* ----- Bake Planner date dropdown ----- */
+.planner-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-weight: bold;
+}
+
+.baker-page .planner-select select { min-width: 200px; }
+
+@media (max-width: 600px) {
+  .baker-bg .app { margin: 8px; padding: 16px; }
+}
+
+/* =========================================================
+   Log in page (demo)
+   ========================================================= */
+.login-page {
+  /* fill the whole screen behind the card */
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  background-image: url("./images/baking-pattern.webp");
+  background-repeat: repeat;
+  background-size: 640px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: white;
+  border: 1px solid #E7E2D6;
+  border-radius: 16px;
+  padding: 36px 32px 24px;
+  box-shadow: 0 8px 24px rgba(40, 43, 64, 0.08);
+  text-align: center;
+}
+
+.login-logo {
+  display: block;
+  font-size: 40px;
+}
+
+.login-tagline {
+  margin: 4px 0 8px;
+}
+
+.login-customer-button {
+  width: 100%;
+  margin: 20px 0 24px;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.login-baker {
+  border-top: 1px solid #E7E2D6;
+  padding-top: 14px;
+  font-size: 14px;
+  color: #6B6E80;
+}
+
+.login-baker-link {
+  background: none;
+  color: var(--blueberry);
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+/* ===== Header buttons (Cart + Log out) ===== */
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* =========================================================
+   Calendar (Cake details)
+   ========================================================= */
+.calendar {
+  max-width: 380px;
+}
+
+.calendar-head {
+  text-align: center;
+  margin: 6px 0 8px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #6B6E80;
+}
+
+.calendar-day {
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.calendar-day.available {
+  background-color: white;
+  color: var(--text);
+  border: 1px solid var(--blueberry);
+}
+
+.calendar-day.unavailable {
+  background-color: #E4E4E8;
+  color: #A0A2AE;
+  border: 1px solid #E4E4E8;
+}
+
+.calendar-day.selected {
+  background-color: var(--blueberry);
+  color: white;
+  border: 1px solid var(--blueberry);
+}
+
+.calendar-day:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.legend-box.available {
+  background-color: white;
+  border: 1px solid var(--blueberry);
+}
+
+.legend-box.unavailable {
+  background-color: #E4E4E8;
+}
+
+.legend-box.selected {
+  background-color: var(--blueberry);
+}
+
+/* =========================================================
+   Cart
+   ========================================================= */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E7E2D6;
+}
+
+.cart-item img {
+  width: 90px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.muted-text {
+  font-size: 14px;
+  color: #6B6E80;
+}
+
+.remove-button {
+  background-color: white;
+  color: #B3261E;
+  border: 1px solid #B3261E;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+/* ===== Cake card: Order + Add to cart buttons ===== */
+.card-buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.card-buttons .choose-button {
+  margin: 0;
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
