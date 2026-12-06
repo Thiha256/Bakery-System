@@ -27,7 +27,7 @@ import OrdersList from "./OrdersListPage";
 import OrderDetails from "./OrderDetailsPage";
 
 // Shared layout pieces (all in component.js)
-import { Nav, Card, PageHeader } from "./component";
+import { Nav } from "./component";
 
 const OPEN_HOUR = 10; // shop opens 10am
 const CLOSE_HOUR = 20; // shop closes 8pm
@@ -36,6 +36,8 @@ function App() {
   const [ingredients, setIngredients] = useState(initialIngredients);
   const [products, setProducts] = useState(initialProducts);
   const [orders, setOrders] = useState(initialOrders);
+  const [selectedStatus, setSelectedStatus] = useState("all");
+  const [selectedPickupDate, setSelectedPickupDate] = useState("");
   const [selectedOrderId, setSelectedOrderId] = useState(null);
   const selectedOrder = orders.find((order) => order.id === selectedOrderId);
 
@@ -56,6 +58,13 @@ function App() {
   const isOpen = currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR;
 
   // ---------- Navigation ----------
+  function openOrders(status, pickupDate = "") {
+    setSelectedStatus(status);
+    setSelectedPickupDate(pickupDate);
+    setSelectedOrderId(null);
+    setCurrentPage("orders");
+  }
+
   function handleChooseRole(newRole) {
     setRole(newRole);
     if (newRole === "customer") {
@@ -179,7 +188,17 @@ function App() {
         )}
 
         {/* Baker navigation (Nav.js): shown on every baker page */}
-        {role === "baker" && <Nav currentPage={currentPage} onNavigate={setCurrentPage} />}
+        {role === "baker" && (
+          <Nav
+            currentPage={currentPage}
+            onNavigate={(page) => {
+              setSelectedStatus("all");
+              setSelectedPickupDate("");
+              setSelectedOrderId(null);
+              setCurrentPage(page);
+            }}
+          />
+        )}
 
         {/* ----- Customer pages ----- */}
         {currentPage === "welcome" && <Welcome onChooseRole={handleChooseRole} />}
@@ -224,8 +243,12 @@ function App() {
         {/* ----- Baker pages ----- */}
         {currentPage === "dashboard" && (
           <div className="baker-page">
-            <Dashboard orders={orders} />
+            <Dashboard orders={orders} products={products} onViewOrders={openOrders} />
+          </div>
+        )}
 
+        {currentPage === "orders" && (
+          <div className="baker-page">
             {selectedOrder ? (
               <OrderDetails
                 order={selectedOrder}
@@ -235,6 +258,10 @@ function App() {
               <OrdersList
                 orders={orders}
                 setOrders={setOrders}
+                selectedStatus={selectedStatus}
+                onChangeStatus={setSelectedStatus}
+                selectedPickupDate={selectedPickupDate}
+                onChangePickupDate={setSelectedPickupDate}
                 onSelectOrder={(orderId) => setSelectedOrderId(orderId)}
               />
             )}

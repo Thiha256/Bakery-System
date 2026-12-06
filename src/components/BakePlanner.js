@@ -179,7 +179,7 @@ function BakePlanner({ orders, products, ingredients }) {
                   {chosenOrders.map((order) => (
                     <tr key={order.id}>
                       <td>{order.collectionDate}</td>
-                      <td>{order.id}</td>
+                      <td>#{order.id.startsWith("ORD-") ? order.id.slice(4) : order.id}</td>
                       <td>
                         <span className="strong">{getCakeName(order)}</span>
                         <span className="muted">{getAddOnText(order)}</span>
