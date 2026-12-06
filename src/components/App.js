@@ -24,7 +24,7 @@ import Inventory from "./Inventory";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import BakePlanner from "./BakePlanner";
-import Dashboard from "./DashboardPage";
+import Dashboard from "./DashBoardPage";
 import OrdersList from "./OrdersListPage";
 import OrderDetails from "./OrderDetailsPage";
 
