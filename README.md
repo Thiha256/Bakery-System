@@ -6,7 +6,8 @@ C304 Cloud App Development · CA1 Frontend Solution Proposal and Prototype
 |                   |                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------- |
 | Team              | Thiha Aung (25036723) · Ei Htet Htet Tun (25036527) · Steffi (25034408)          |
-| GitHub repository | https://github.com/Thiha256/Bakery-System (lecturer added as collaborator)         |
+| GitHub repository | https://github.com/Thiha256/Bakery-System (lecturer added as collaborator)         |
+| Live app          | https://bakery-system-rho.vercel.app (deployed on Vercel)                         |
 | Domain            | Small business workflow support + service booking (cake pre-orders for collection) |
 
 ---
@@ -21,7 +22,9 @@ npm install
 npm start
 ```
 
-The app opens at http://localhost:3000.
+The app opens at http://localhost:3000.
+
+**Live URL:** the same app is running at https://bakery-system-rho.vercel.app, so it can be tried without installing anything.
 
 - Other scripts: `npm run build` (production build), `npm test`.
 - `node_modules` and `build` are not included in the submission. Run `npm install` first.
@@ -341,16 +344,7 @@ In CA2 the server will also re-check each order's total, discount and earliest c
 
 Screenshot of **Insights → Contributors** on `main` (6 Dec 2026), excluding merge commits: Thiha256 15 commits, EiHtet250 8 commits, 25034408-Steffi 7 commits.
 
-The table shows the distribution of non-merge commits on `main` at `7ea8dd6` (6 Dec 2026, 23:33). Thiha Aung's commits under two Git author email addresses are combined.
-
-| Contributor                    | Commits | Share |
-| ------------------------------ | ------: | ----: |
-| Thiha Aung                     |      15 | 50.0% |
-| Ei Htet Htet Tun (`EiHtet250`) |       8 | 26.7% |
-| Steffi                         |       7 | 23.3% |
-| Total                          |      30 |  100% |
-
-Individual percentages are rounded to one decimal place. [GitHub Insights → Contributors](https://github.com/Thiha256/Bakery-System/graphs/contributors)
+[GitHub Insights → Contributors](https://github.com/Thiha256/Bakery-System/graphs/contributors)
 
 ---
 
@@ -402,9 +396,18 @@ Bakery-System/
 
 ---
 
-## 11. Screenshots (optional)
+## 11. Screenshots
 
-_(none yet)_
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/welcome.png" width="220" alt="Welcome page"><br><sub>Welcome</sub></td>
+    <td align="center"><img src="docs/screenshots/cake-menu.png" width="220" alt="Cake menu"><br><sub>Cake Menu</sub></td>
+    <td align="center"><img src="docs/screenshots/baker-dashboard.png" width="220" alt="Baker dashboard"><br><sub>Baker Dashboard</sub></td>
+    <td align="center"><img src="docs/screenshots/orders-list.png" width="220" alt="Orders list"><br><sub>Orders List</sub></td>
+  </tr>
+</table>
+
+Click an image to open it at full size.
 
 ---
 
@@ -416,5 +419,5 @@ Every student must be able to explain and change the code they submit.
 | Student          | AI support used                                                                                                                                                                                                                                                                                         |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Thiha Aung       | Used Claude (Anthropic) to help think through the logic of the Bake Planner (adding up ingredients needed per collection date and finding the limiting ingredient), to help write this README, and to help resolve a Git merge conflict.                                                                |
-| Ei Htet Htet Tun | Used Claude (Anthropic) to help create this README and to explain parts of the code.                                                                                                                                                                                                                    |
+| Ei Htet Htet Tun | Used Claude (Anthropic) to help write this README, explain parts of the code, and with Git steps. Claude also helped with small changes after testing: removing unused code in `CakeDetails.js` and `CollectionCalendar` (`maxQuantity`, `isClickable`), and fixing an out-of-date comment. I reviewed and tested every change and can explain it. |
 | Steffi           | Used AI to help resolve merge conflicts with main on app.js and implement css styling to match with the rest of the site. Also used to create points redemption page and mock user data. Assisted with creating new states to be passed from dashboard to main (selectedPickupDate in App.js line 42). |
