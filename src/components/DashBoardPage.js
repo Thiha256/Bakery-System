@@ -1,7 +1,7 @@
 import { ORDER_STATUS_LABELS } from "../data";
 import { addDays, formatDate, formatPickupDate } from "../dateUtils";
 
-const overviewStatuses = ["Pending", "Baking", "Ready"];
+const overviewStatuses = ["Pending", "Baking", "Ready"]; // only these statuses used for the dashboard
 
 function formatOverviewDate(date) {
   const day = date.getDate();

@@ -1,12 +1,13 @@
-# BakeDay – Home Baker Order & Capacity Planner
+# ``BakeDay – Home Baker Order & Capacity Planner
 
 C304 Cloud App Development · CA1 Frontend Solution Proposal and Prototype
 
-| | |
-| --- | --- |
-| Team | Thiha Aung (25036723) · Ei Htet Htet Tun (25036527) · Steffi (student ID: ) |
-| GitHub repository | https://github.com/Thiha256/Bakery-System (lecturer added as collaborator) |
-| Domain | Small business workflow support + service booking (cake pre-orders for collection) |
+
+|                   |                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Team              | Thiha Aung (25036723) · Ei Htet Htet Tun (25036527) · Steffi (25034408)          |
+| GitHub repository | https://github.com/Thiha256/Bakery-System (lecturer added as collaborator)         |
+| Domain            | Small business workflow support + service booking (cake pre-orders for collection) |
 
 ---
 
@@ -15,7 +16,7 @@ C304 Cloud App Development · CA1 Frontend Solution Proposal and Prototype
 Requirements: Node.js 18 or later and npm.
 
 ```bash
-cd bakeday-app
+cd Bakery-System
 npm install
 npm start
 ```
@@ -40,10 +41,11 @@ The app opens at http://localhost:3000.
 
 **Target users**
 
-| User | Who | What they want |
-| --- | --- | --- |
-| Customer | People pre-ordering one or more cakes for collection | See the cakes, choose add-ons, know the price, pick a collection date the baker can meet |
-| Baker (owner) | A home-based baker running a small business | Set up cakes and add-ons, track ingredient stock, and know what each collection date needs |
+
+| User          | Who                                                  | What they want                                                                             |
+| ------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Customer      | People pre-ordering one or more cakes for collection | See the cakes, choose add-ons, know the price, pick a collection date the baker can meet   |
+| Baker (owner) | A home-based baker running a small business          | Set up cakes and add-ons, track ingredient stock, and know what each collection date needs |
 
 **User needs**
 
@@ -62,35 +64,45 @@ The app opens at http://localhost:3000.
 
 ### Features
 
-| Area | Role | What it does |
-| --- | --- | --- |
-| Welcome / log in | Both | Continue as guest (customer) or Baker log in; shows if the shop is open now (10am–8pm) |
-| Cake menu | Customer | Cake cards with search, filters (All / Under $50 / More than 1 add-on), "🔥 Popular" badge (2+ orders), Order and Add to cart buttons, no-result message with Clear search |
-| Cake details (order form) | Customer | Add-on checkboxes for that cake only, quantity stepper (1–10), **collection calendar** (only dates far enough ahead for that cake and within this month can be clicked), name, SG phone (8 digits, starts with 6/8/9), notes, live order summary, error messages |
-| Cart | Customer | List of cakes with add-ons, date and contact details, remove items, cart total, Place all orders; empty-cart message |
-| Order confirmation | Customer | Order number(s), add-ons, quantity, notes and totals |
-| Inventory | Baker | Ingredient table with search, low-stock banner and row highlight, add ingredient (validated, no duplicate names, no negative numbers), + Add / − Use / Set stock, delete blocked if a cake uses the ingredient |
-| Products | Baker | Cake cards with recipe, add-ons and notice period; search; delete blocked if the cake has orders |
-| Add a cake (Product Form) | Baker | Name, price, description, image, **min advance days**; any number of recipe rows and add-on rows; validation (no duplicate recipe ingredients, add-on names can't match an ingredient name) |
-| Bake Planner | Baker | Pick a collection date or all orders; order list; ingredients needed vs stock with shortfalls; "extra cakes you can still accept" with the limiting ingredient |
-| Baker dashboard | Baker | Placeholder in CA1 (shows the number of orders) |
+
+| Area                      | Role     | What it does                                                                                                                                                                                                                                                                           |
+| ------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Welcome / log in          | Both     | Continue as a guest or enter the baker dashboard; shows if the shop is open now (10am–8pm)                                                                                                                                                                                            |
+| Cake menu                 | Customer | Cake cards with search, filters (All / Under $50 / More than 1 add-on), "🔥 Popular" badge (2+ orders), Order and Add to cart buttons, no-result message with Clear search                                                                                                             |
+| Cake details (order form) | Customer | Add-on checkboxes for that cake only, quantity stepper (1–10),**collection calendar** (only dates far enough ahead for that cake and within this month can be clicked), required pickup time, name, SG phone (8 digits, starts with 6/8/9), notes, live order summary, error messages |
+| Cart                      | Customer | List of cakes with add-ons, date and contact details, remove items, cart total, Place all orders; empty-cart message                                                                                                                                                                   |
+| Order confirmation        | Customer | Order numbers, add-ons, quantities, notes, totals, and any loyalty discount applied                                                                                                                                                                                                    |
+| Inventory                 | Baker    | Ingredient table with search, low-stock banner and row highlight, add ingredient (validated, no duplicate names, no negative numbers), + Add / − Use / Set stock, delete blocked if a cake uses the ingredient                                                                        |
+| Products                  | Baker    | Cake cards with recipe, add-ons and notice period; search; delete blocked if the cake has orders                                                                                                                                                                                       |
+| Add a cake (Product Form) | Baker    | Name, price, description, image,**min advance days**; any number of recipe rows and add-on rows; validation (no duplicate recipe ingredients, add-on names can't match an ingredient name)                                                                                             |
+| Bake Planner              | Baker    | Pick a collection date or all orders; order list; ingredients needed vs stock with shortfalls; "extra cakes you can still accept" with the limiting ingredient                                                                                                                         |
+| Baker dashboard           | Baker    | Shows order counts by status, pickups today, and upcoming orders for the next seven days. Open a filtered Orders List from a status summary or pickup date.                                                                                                                            |
+| Orders List               | Baker    | Open**Orders** to sort orders, filter by status or pickup date, and view an individual order.                                                                                                                                                                                          |
+| Order Details             | Baker    | View customer contact details, pickup date and time, order status, cake, add-ons, notes, and total.                                                                                                                                                                                    |
+| Customer account          | Customer | View profile details, loyalty points, and order history.                                                                                                                                                                                                                               |
+| Points redemption         | Customer | Choose**Redeem points** from the account page to save a discount for the next checkout.                                                                                                                                                                                                |
 
 ### Pages
 
 React Router is optional for CA1, so `App.js` keeps `currentPage` and `role` in state and shows one page at a time with conditional rendering. Baker pages share a navigation bar (`Nav`).
 
-| `currentPage` | Component | Role | Status |
-| --- | --- | --- | --- |
-| `welcome` | `Welcome` | Both | Built |
-| `menu` | `CakeMenu` | Customer | Built |
-| `details` | `CakeDetails` | Customer | Built |
-| `cart` | `Cart` | Customer | Built |
-| `confirmation` | `OrderConfirmation` | Customer | Built |
-| `dashboard` | inline in `App.js` | Baker | Placeholder |
-| `inventory` | `Inventory` | Baker | Built |
-| `products` | `ProductList` | Baker | Built |
-| `addCake` | `ProductForm` | Baker | Built |
-| `planner` | `BakePlanner` | Baker | Built |
+
+| `currentPage`                | Component           | Role     | Status |
+| ---------------------------- | ------------------- | -------- | ------ |
+| `welcome`                    | `Welcome`           | Both     | Built  |
+| `menu`                       | `CakeMenu`          | Customer | Built  |
+| `details`                    | `CakeDetails`       | Customer | Built  |
+| `cart`                       | `Cart`              | Customer | Built  |
+| `confirmation`               | `OrderConfirmation` | Customer | Built  |
+| `account`                    | `AccountPage`       | Customer | Built  |
+| `redeemPoints`               | `RedeemPointsPage`  | Customer | Built  |
+| `dashboard`                  | `Dashboard`         | Baker    | Built  |
+| `orders` (no order selected) | `OrdersList`        | Baker    | Built  |
+| `orders` (order selected)    | `OrderDetails`      | Baker    | Built  |
+| `inventory`                  | `Inventory`         | Baker    | Built  |
+| `products`                   | `ProductList`       | Baker    | Built  |
+| `addCake`                    | `ProductForm`       | Baker    | Built  |
+| `planner`                    | `BakePlanner`       | Baker    | Built  |
 
 ### Page / navigation flow
 
@@ -106,45 +118,24 @@ Welcome ──"Continue as guest"──► Cake Menu ──"Order"────�
    │
    └──"Baker log in"──► Dashboard
                            │
-                Nav bar on every baker page:  Dashboard · Inventory · Products · Add a cake · Bake Planner
+                Nav bar on every baker page:  Dashboard · Orders · Inventory · Products · Add a cake · Bake Planner
 
 "Log out" (header, every page except Welcome) ──► Welcome
 ```
 
-A new customer order goes into the shared `orders` state, so it appears straight away in the baker's **Bake Planner** and blocks deleting that cake in **Products**. A cake added in **Add a cake** appears on the customer **Cake Menu**.
+- **Customer account:** Choose the demo profile on Welcome, then select **View account** in the header. From the account page, select **Redeem points**. The back button returns to the account page.
+- **Baker orders:** Select **Orders** in the navigation to open the full list, or select a status summary or pickup date on the Dashboard to open a filtered list. Select **View details** for an order and **Back to orders** to return to the list.
+
+A new customer order goes into the shared `orders` state, so it appears in the baker's **Orders List** and **Bake Planner** and blocks deleting that cake in **Products**. A cake added in **Add a cake** appears on the customer **Cake Menu**.
 
 ---
 
 ## 4. Component tree
 
-App is the parent of every page, and each page contains child components (same layout as the Component Tree slide in Lesson 2).
-
-![BakeDay component tree](docs/component-tree.png)
-
-**Why Nav is not under each baker page:** App draws `Nav` itself, once, above whichever baker page is showing. Nav and the page are both children of App (siblings), and none of the page files use Nav. `PageHeader` is different: each page uses it itself, so it appears under every page.
+`App` holds shared data and navigation state. It renders `Nav` on baker screens and shows one page at a time. When `currentPage` is `orders`, `App` renders `OrdersList` until the baker selects an order, then shows `OrderDetails`.
 
 ```
 App
-├── Nav            ← child of App, shown only when role is "baker"
-├── Inventory      ← also a child of App
-│   └── PageHeader ← used inside the page
-├── BakePlanner    ← also a child of App
-│   └── PageHeader
-└── ...
-```
-
-```jsx
-// App.js: App shows Nav, then the current page
-{role === "baker" && <Nav currentPage={currentPage} onNavigate={setCurrentPage} />}
-{currentPage === "inventory" && <Inventory ... />}
-{currentPage === "planner" && <BakePlanner ... />}
-```
-
-The same tree as text, with the state kept in App:
-
-```
-App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
-           detailsMode, cart, lastOrders, availableDates)
 ├── Nav                        (baker pages only)
 │
 ├── Welcome
@@ -152,9 +143,19 @@ App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
 ├── CakeDetails .............. PageHeader, AddOnSelector, CollectionCalendar, OrderSummary
 ├── Cart ..................... PageHeader
 ├── OrderConfirmation ........ PageHeader
+├── AccountPage .............. Card (profile and loyalty points)
+├── RedeemPointsPage
 │
-├── Dashboard (placeholder)    PageHeader, Card
-├── Inventory ................ PageHeader, Card, IngredientRow*
+├── Dashboard ................ currentPage: dashboard
+│   ├── OrderOverview
+│   │   └── OrderCard*
+│   ├── UpcomingOrders
+│   └── TodaysPickups
+├── OrdersList ............... currentPage: orders, no selected order
+│   ├── SortBy
+│   └── OrderRow*
+├── OrderDetails ............. currentPage: orders, selected order
+├── Inventory ................ PageHeader, Card (stock list contains IngredientRow*)
 ├── ProductList .............. PageHeader, ProductItem* (uses Card)
 ├── ProductForm .............. PageHeader, Card
 └── BakePlanner .............. PageHeader, Card
@@ -168,29 +169,31 @@ App  (state: ingredients, products, orders, currentPage, role, selectedProduct,
 
 **Props examples**
 
-| From → To | Props |
-| --- | --- |
-| App → CakeMenu | `products`, `orders`, `onSelectCake` |
-| App → CakeDetails | `product`, `mode`, `availableDates`, `onPlaceOrder`, `onAddToCart`, `onBack` |
-| App → Cart | `cart`, `products`, `onRemove`, `onPlaceAll`, `onBackToMenu` |
-| App → Inventory | `ingredients`, `products`, `onAddIngredient`, `onUpdateStock`, `onDeleteIngredient` |
-| App → ProductForm | `ingredients`, `onAddProduct` |
-| App → BakePlanner | `orders`, `products`, `ingredients` |
-| App → Nav | `currentPage`, `onNavigate` |
-| CakeDetails → CollectionCalendar | `isAvailable`, `isSelected`, `onPick` |
-| CakeDetails → AddOnSelector | `addOns`, `selectedIds`, `onToggle` |
+
+| From → To                        | Props                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------------- |
+| App → CakeMenu                   | `products`, `orders`, `onSelectCake`                                                |
+| App → CakeDetails                | `product`, `mode`, `availableDates`, `onPlaceOrder`, `onAddToCart`, `onBack`        |
+| App → Cart                       | `cart`, `products`, `onRemove`, `onPlaceAll`, `onBackToMenu`                        |
+| App → Inventory                  | `ingredients`, `products`, `onAddIngredient`, `onUpdateStock`, `onDeleteIngredient` |
+| App → ProductForm                | `ingredients`, `onAddProduct`                                                       |
+| App → BakePlanner                | `orders`, `products`, `ingredients`                                                 |
+| App → Nav                        | `currentPage`, `onNavigate`                                                         |
+| CakeDetails → CollectionCalendar | `isAvailable`, `isSelected`, `onPick`                                               |
+| CakeDetails → AddOnSelector      | `addOns`, `selectedIds`, `onToggle`                                                 |
 
 ---
 
 ## 5. Mock data and planned backend entities
 
-Mock data is in **`src/data.js`**: 13 ingredients, 4 cakes (each with its own recipe, add-ons and notice period) and 6 orders covering every status. Each array becomes one backend collection in CA2.
+Mock data is in **`src/data.js`**: 13 ingredients, 4 cakes (each with its own recipe, add-ons and notice period) and 6 orders covering every status. The mock data also includes two customer profiles and three loyalty rewards. Mei Ling is the sample profile used to demonstrate the account and points redemption screens. Products, orders, and ingredients are planned as backend collections in CA2.
 
-| Entity | Fields | Notes |
-| --- | --- | --- |
-| **Product** | `id`, `name`, `description`, `basePrice`, `image`, `active`, `minAdvanceDays`, `recipe: [{ ingredientId, qtyPerCake }]`, `addOns: [{ id, name, price }]` | Add-ons belong to one cake, so customers only see that cake's add-ons |
-| **Order** | `id`, `customerName`, `phone`, `productId`, `quantity`, `addOnIds[]`, `collectionDate`, `total`, `status`, `notes`, `createdAt` | `status`: Pending, Baking, Ready, Collected or Cancelled. A cart checkout creates one Order per cake |
-| **Ingredient** | `id`, `name`, `unit` (g, ml or pcs), `stock`, `lowStockLevel` | Low stock when `stock <= lowStockLevel` |
+
+| Entity         | Fields                                                                                                                                                   | Notes                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Product**    | `id`, `name`, `description`, `basePrice`, `image`, `active`, `minAdvanceDays`, `recipe: [{ ingredientId, qtyPerCake }]`, `addOns: [{ id, name, price }]` | Add-ons belong to one cake, so customers only see that cake's add-ons                                |
+| **Order**      | `id`, `customerName`, `phone`, `productId`, `quantity`, `addOnIds[]`, `collectionDate`, `total`, `status`, `notes`, `createdAt`                          | `status`: Pending, Baking, Ready, Collected or Cancelled. A cart checkout creates one Order per cake |
+| **Ingredient** | `id`, `name`, `unit` (g, ml or pcs), `stock`, `lowStockLevel`                                                                                            | Low stock when`stock <= lowStockLevel`                                                               |
 
 **Relationships:** `Order.productId` → `Product.id`; `Order.addOnIds` → `Product.addOns[].id`; `Product.recipe[].ingredientId` → `Ingredient.id`.
 
@@ -209,23 +212,24 @@ Example from the mock data: collection on **2026-12-05** has 2 × Chocolate Fudg
 
 ## 6. Planned API endpoints (CA2)
 
-| Method | Path | Purpose | Expected data |
-| --- | --- | --- | --- |
-| GET | `/api/products` | Cake menu (active cakes) | → array of Product |
-| GET | `/api/products/:id` | One cake with its recipe and add-ons | → Product |
-| POST | `/api/products` | Baker adds a cake | `{ name, description, basePrice, image, minAdvanceDays, recipe, addOns }` → Product |
-| PUT | `/api/products/:id` | Edit a cake | Product fields → Product |
-| DELETE | `/api/products/:id` | Delete a cake (refused if it has orders) | – |
-| GET | `/api/orders` | Baker lists orders (`?status=&collectionDate=`) | → array of Order |
-| GET | `/api/orders/:id` | One order | → Order |
-| POST | `/api/orders` | Customer places one order or a whole cart | `[{ productId, quantity, addOnIds, collectionDate, customerName, phone, notes }]` → array of Order with `id`, `total`, `status` |
-| PATCH | `/api/orders/:id/status` | Baker moves an order on | `{ status }` → Order |
-| GET | `/api/ingredients` | Inventory list | → array of Ingredient |
-| POST | `/api/ingredients` | Add an ingredient | `{ name, unit, stock, lowStockLevel }` → Ingredient |
-| PUT | `/api/ingredients/:id` | Update stock or low-stock level | `{ stock, lowStockLevel }` → Ingredient |
-| DELETE | `/api/ingredients/:id` | Delete an ingredient (refused if a cake uses it) | – |
-| GET | `/api/planner?date=YYYY-MM-DD` | Ingredient needs for a collection date | → `{ orders, needs: [{ ingredient, needed, stock, short }], extraCakes: [{ product, cakes, limitedBy }] }` |
-| POST | `/api/auth/login` | Baker login | `{ email, password }` → token |
+
+| Method | Path                           | Purpose                                          | Expected data                                                                                                                    |
+| ------ | ------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/products`                | Cake menu (active cakes)                         | → array of Product                                                                                                              |
+| GET    | `/api/products/:id`            | One cake with its recipe and add-ons             | → Product                                                                                                                       |
+| POST   | `/api/products`                | Baker adds a cake                                | `{ name, description, basePrice, image, minAdvanceDays, recipe, addOns }` → Product                                             |
+| PUT    | `/api/products/:id`            | Edit a cake                                      | Product fields → Product                                                                                                        |
+| DELETE | `/api/products/:id`            | Delete a cake (refused if it has orders)         | –                                                                                                                               |
+| GET    | `/api/orders`                  | Baker lists orders (`?status=&collectionDate=`)  | → array of Order                                                                                                                |
+| GET    | `/api/orders/:id`              | One order                                        | → Order                                                                                                                         |
+| POST   | `/api/orders`                  | Customer places one order or a whole cart        | `[{ productId, quantity, addOnIds, collectionDate, customerName, phone, notes }]` → array of Order with `id`, `total`, `status` |
+| PATCH  | `/api/orders/:id/status`       | Baker moves an order on                          | `{ status }` → Order                                                                                                            |
+| GET    | `/api/ingredients`             | Inventory list                                   | → array of Ingredient                                                                                                           |
+| POST   | `/api/ingredients`             | Add an ingredient                                | `{ name, unit, stock, lowStockLevel }` → Ingredient                                                                             |
+| PUT    | `/api/ingredients/:id`         | Update stock or low-stock level                  | `{ stock, lowStockLevel }` → Ingredient                                                                                         |
+| DELETE | `/api/ingredients/:id`         | Delete an ingredient (refused if a cake uses it) | –                                                                                                                               |
+| GET    | `/api/planner?date=YYYY-MM-DD` | Ingredient needs for a collection date           | →`{ orders, needs: [{ ingredient, needed, stock, short }], extraCakes: [{ product, cakes, limitedBy }] }`                       |
+| POST   | `/api/auth/login`              | Baker login                                      | `{ email, password }` → token                                                                                                   |
 
 In CA2 the server will also re-check each order's total and earliest collection date, because values from the browser can't be trusted.
 
@@ -233,26 +237,28 @@ In CA2 the server will also re-check each order's total and earliest collection 
 
 ## 7. How the CA1 requirements are met
 
-| Requirement | Where |
-| --- | --- |
-| Multiple meaningful pages | 10 pages (section 3) |
-| Components with clear responsibilities | One file per page; shared UI in `component.js`; date logic in `dateUtils.js` |
-| Props | Data and handler functions passed from `App` and between components (section 4) |
-| State | Data arrays, cart and current page in `App`; form inputs, selected add-ons, quantity, chosen date, recipe/add-on rows, search text, filters and planner date inside pages |
-| Form with validation and feedback | Order form (`CakeDetails`), Add a cake (`ProductForm`), Add ingredient and stock update (`Inventory`) |
-| List from an array of objects | Cake menu, cart, confirmation, products, ingredients, recipe rows, add-ons, planner orders and needs |
-| Conditional rendering | Open/closed status, Popular badge, add-ons only if a cake has any, calendar day states, empty cart, low-stock warnings, shortfall alerts, error/success messages, no-result states, baker nav and cart button by role |
+
+| Requirement                            | Where                                                                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Multiple meaningful pages              | 14 screens (section 3), including Order Details within the`orders` page state                                                                                                                                         |
+| Components with clear responsibilities | One file per page; shared UI in`component.js`; date logic in `dateUtils.js`                                                                                                                                           |
+| Props                                  | Data and handler functions passed from`App` and between components (section 4)                                                                                                                                        |
+| State                                  | Data arrays, cart and current page in`App`; form inputs, selected add-ons, quantity, chosen date, recipe/add-on rows, search text, filters and planner date inside pages                                              |
+| Form with validation and feedback      | Order form (`CakeDetails`), Add a cake (`ProductForm`), Add ingredient and stock update (`Inventory`)                                                                                                                 |
+| List from an array of objects          | Cake menu, cart, confirmation, products, ingredients, recipe rows, add-ons, planner orders and needs                                                                                                                  |
+| Conditional rendering                  | Open/closed status, Popular badge, add-ons only if a cake has any, calendar day states, empty cart, low-stock warnings, shortfall alerts, error/success messages, no-result states, baker nav and cart button by role |
 
 ---
 
 ## 8. Teamwork distribution and individual contribution
 
-| Student | Pages / feature owned | Files |
-| --- | --- | --- |
-| Thiha Aung | Inventory, Products, Add a cake, Bake Planner; baker navigation bar; min advance days per cake; mock data | `Inventory.js`, `ProductList.js`, `ProductForm.js`, `BakePlanner.js`, `Nav` in `component.js`, `data.js` |
-| Ei Htet Htet Tun | Welcome, Cake Menu, Cake Details (order form + collection calendar), Cart, Order Confirmation, Baker Dashboard placeholder; shared components (except `Nav`) and date helpers | `Welcome.js`, `CakeMenu.js`, `CakeDetails.js`, `Cart.js`, `OrderConfirmation.js`, `component.js`, `dateUtils.js` |
-| Steffi | | |
-| Shared by all 3 members | App wiring (state, handlers, page switching) and styling | `App.js`, `index.css` |
+
+| Student                 | Pages / feature owned                                                                                                                                                        | Files                                                                                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thiha Aung              | Inventory, Products, Add a cake, Bake Planner; baker navigation bar; min advance days per cake; mock data                                                                    | `Inventory.js`, `ProductList.js`, `ProductForm.js`, `BakePlanner.js`, `Nav` in `component.js`, `data.js`                                       |
+| Ei Htet Htet Tun        | Welcome, Cake Menu, Cake Details (order form + collection calendar), Cart, Order Confirmation, Baker Dashboard placeholder; shared components (except`Nav`) and date helpers | `Welcome.js`, `CakeMenu.js`, `CakeDetails.js`, `Cart.js`, `OrderConfirmation.js`, `component.js`, `dateUtils.js`                               |
+| Steffi                  | Baker Dashboard, Orders List, Order Details, Customer Account, points redemption, and required pickup times                                                                  | `DashBoardPage.js`, `OrdersListPage.js`, `OrderDetailsPage.js`, `AccountPage.js`, `RedeemPointsPage.js`, `CakeDetails.js`, `App.js`, `data.js` |
+| Shared by all 3 members | App wiring (state, handlers, page switching) and styling                                                                                                                     | `App.js`, `index.css`                                                                                                                          |
 
 ### Contribution evidence
 
@@ -261,75 +267,112 @@ In CA2 the server will also re-check each order's total and earliest collection 
 - **Contribution summary:** built the baker side's stock and product features: Inventory (`Inventory.js`), Products (`ProductList.js`), Add a cake (`ProductForm.js`) and Bake Planner (`BakePlanner.js`); the baker navigation bar (`Nav`); the min advance days (notice period) for each cake; their state and handler functions in `App.js`; and the mock data in `data.js` (ingredients, cakes with recipes and add-ons, and orders).
 - **Code explanation video (about 3 min):** [IngredientRow component and blocking negative stock input](https://youtu.be/imKb-OBOZ0g)
 - **Improvements after feedback or testing:**
+
   - After lecturer feedback, changed the styling and form validation (`9bc1118`).
   - Inventory number boxes now block negative values while typing (`min="0"` and an `onKeyDown` check). The feedback was that negative stock made no sense, and checking only on submit still let users type a minus sign (`2bcba12`).
   - Product Form rejects an add-on whose name matches an ingredient, ignoring spaces and capitals, so "Dark Chocolate" can't be sold as an add-on (`2bcba12`).
 - **Commit references (branch `Thiha`, merged into `main` through pull requests #2–#7 and later):**
 
-  | Commit | What it did |
-  | --- | --- |
-  | `6646c20` | Initial commit: BakeDay starter template with `data.js` (mock data) and README |
-  | `e31da50` | Split components into separate files |
-  | `fa1853c` | Page rendering using state |
-  | `2bcba12` | Blocked negative values in Inventory and stopped add-on names matching ingredients (feedback) |
-  | `9bc1118` | Changed CSS and form validation according to lecturer feedback |
-  | `8d6bfef` | Added min advance days per cake and a search bar on the Products page |
-  | `7a4f61e` | Added the baker Nav, simplified product search and restyled baker pages |
-  | `cf1fdd7`, `005a96c` | Baker pages: ingredient search, planner date dropdown, cleanup |
-  | `4e39428` | Reduced CSS |
-  | `db3f88b` | Fixed the Dashboard import name after merging the order pages |
-  | `34dc985`, `bc49ef3` | Wrote and updated the README |
-  | `d19e70d`, `f583994`, `55c9f44`, `9d315ca`, `997fe6a`, `d08088f` | Pull requests #2–#7 merged into `main` |
+
+  | Commit                                                           | What it did                                                                                   |
+  | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+  | `6646c20`                                                        | Initial commit: BakeDay starter template with`data.js` (mock data) and README                 |
+  | `e31da50`                                                        | Split components into separate files                                                          |
+  | `fa1853c`                                                        | Page rendering using state                                                                    |
+  | `2bcba12`                                                        | Blocked negative values in Inventory and stopped add-on names matching ingredients (feedback) |
+  | `9bc1118`                                                        | Changed CSS and form validation according to lecturer feedback                                |
+  | `8d6bfef`                                                        | Added min advance days per cake and a search bar on the Products page                         |
+  | `7a4f61e`                                                        | Added the baker Nav, simplified product search and restyled baker pages                       |
+  | `cf1fdd7`, `005a96c`                                             | Baker pages: ingredient search, planner date dropdown, cleanup                                |
+  | `4e39428`                                                        | Reduced CSS                                                                                   |
+  | `db3f88b`                                                        | Fixed the Dashboard import name after merging the order pages                                 |
+  | `34dc985`, `bc49ef3`                                             | Wrote and updated the README                                                                  |
+  | `d19e70d`, `f583994`, `55c9f44`, `9d315ca`, `997fe6a`, `d08088f` | Pull requests #2–#7 merged into`main`                                                        |
 
 **Ei Htet Htet Tun (25036527)**
 
 - **Contribution summary:** built the whole customer side: Welcome (`Welcome.js`), Cake Menu with search and filters (`CakeMenu.js`), Cake Details with the order form and collection calendar (`CakeDetails.js`), Cart (`Cart.js`) and Order Confirmation (`OrderConfirmation.js`); the Baker Dashboard placeholder; the shared components in `component.js` (`Card`, `PageHeader`, `SearchFilterBar`, `ProductCard`, `AddOnSelector`, `OrderSummary`, `CollectionCalendar`); the date helpers in `dateUtils.js`; and the cart, order and collection-date state and handlers in `App.js`.
 - **Code explanation video (about 3 min):** TODO: link
 - **Improvements after feedback or testing:**
+
   - **Replaced the collection date dropdown with a calendar (`53711de`).** The first version used a `<select>` list of dates. Testing showed three problems: the dates had no weekdays (customers couldn't tell which day was a Saturday), dates too soon for a cake's notice period just disappeared from the list with no explanation, and a long list of date strings was hard to use on a phone. The new `CollectionCalendar` component shows the whole month by weekday, greys out and disables dates the cake can't be ready for, and has a legend (Available / Your choice / Not available) and a note on how many days' notice the cake needs. `handleSubmit` still re-checks the date before the order is placed.
   - Removed the baker's "Collection dates" page (`e935040`). The shop is open daily, so a page for opening and closing dates added a step the baker did not need. Customers can now pick any day in the next 31 days, limited by each cake's notice period.
   - Merged many small component files (`Card.js`, `PageHeader.js`, `Nav.js`, `ProductCard.js`, `SearchFilterBar.js`, `AddOnSelector.js`, `OrderSummary.js`, `CollectionCalendar.js`) into one `component.js` (`1a412ca`), so the shared UI is in one place and is easier to find and explain.
 - **Commit references (branch `EIHTET`, merged into `main` through pull requests #1 and #8):**
 
-  | Commit | What it did |
-  | --- | --- |
-  | `a513dfd` | Added the first bakery components |
-  | `1bf9c84` | Improved the UI and features with new components and styling |
-  | `53711de` | Added the cart, the collection calendar and the guest Welcome page |
-  | `1a412ca` | Moved shared components into one `component.js` file |
-  | `e935040` | Removed the Collection dates page from the baker side |
-  | `1248603`, `d369905` | Pull requests #1 and #8 merged into `main` |
 
-**Steffi (student ID: )**
+  | Commit               | What it did                                                        |
+  | -------------------- | ------------------------------------------------------------------ |
+  | `a513dfd`            | Added the first bakery components                                  |
+  | `1bf9c84`            | Improved the UI and features with new components and styling       |
+  | `53711de`            | Added the cart, the collection calendar and the guest Welcome page |
+  | `1a412ca`            | Moved shared components into one`component.js` file                |
+  | `e935040`            | Removed the Collection dates page from the baker side              |
+  | `1248603`, `d369905` | Pull requests #1 and #8 merged into`main`                          |
 
-- **Contribution summary:** _(which page, component or feature you created)_
-- **Code explanation video (about 3 min):** _(add the link to your video explaining one component or feature you built)_
-- **Improvement after feedback or testing:** _(one change you made after feedback or testing, and why it was needed)_
-- **Commit references:** _(run `git log --oneline --author="<your GitHub name>"` and list your main commits)_
+**Steffi (25034408)**
+
+- **Contribution summary:** Built the baker order workflow in `DashBoardPage.js`, `OrdersListPage.js`, and `OrderDetailsPage.js`. Added dashboard summaries, upcoming pickups, order sorting, and status and pickup-date filters. Styled the order screens in `OrdersList.css` and `OrderDetails.css` and wired the navigation and shared order state in `App.js`. Built the customer profile and rewards screens in `AccountPage.js` and `RedeemPointsPage.js`.
+- **Contributions to shared features:** Added the demo profile entry in `Welcome.js`, mock customer profiles and reward options in `data.js`,
+- **Code explanation video (about 3 min):** [Baker Dashboard summary cards and Orders List filtering](https://youtu.be/evGm0JlX2Gw)
+- **Improvement:** Added a pickup-date filter to the Orders List so bakers can select a specific day and see the orders due for pickup on that date (`770c7cb`).
+- **Improvement:** Made dashboard and order status labels more descriptive. For example, changed **Due Today** to **Pickups due today** so bakers know what the count refers to, and used **Baking complete - awaiting pickup** to clarify when an order is ready for collection (`770c7cb`).
+- **Commit references:**
+  - `c78d9dd` added the initial order list with sorting and filtering.
+  - `e601f3f` added Order Details and the **View details** action.
+  - `770c7cb` split Dashboard and Orders, added the upcoming pickups table, and linked dashboard summaries to filtered results.
+  - `e888825` added mock customer profiles, account and reward screens, and required pickup times.
 
 ### GitHub Insights
 
-TODO: screenshot of Insights → Contributors on `main`.
+The table shows the distribution of non-merge commits from the local `origin/main` snapshot at `ea0163a`. Thiha Aung's commits under two Git author email addresses are combined.
+
+
+| Contributor                    | Commits | Share |
+| ------------------------------ | ------: | ----: |
+| Thiha Aung                     |      15 | 53.6% |
+| Ei Htet Htet Tun (`EiHtet250`) |       8 | 28.6% |
+| Steffi                         |       5 | 17.9% |
+| Total                          |      28 |  100% |
+
+Individual percentages are rounded to one decimal place. [GitHub Insights → Contributors](https://github.com/Thiha256/Bakery-System/graphs/contributors)
 
 ---
 
 ## 9. Folder structure
 
 ```
-bakeday-app/
+Bakery-System/
+├── docs/
+│   └── component-tree.png       original component diagram
 ├── public/index.html
 ├── src/
 │   ├── index.js                 entry, renders <App />
-│   ├── index.css                all styles
-│   ├── data.js                  mock data: ingredients, products, orders
+│   ├── index.css                global styles
+│   ├── data.js                  mock ingredients, products, orders, customers, and rewards
 │   ├── dateUtils.js             date helpers (earliest date, end of month, ...)
 │   ├── images/                  background pattern
 │   └── components/
 │       ├── App.js               shared state + page switching
 │       ├── component.js         shared components (Card, PageHeader, Nav, ProductCard, CollectionCalendar, ...)
-│       ├── Welcome.js  CakeMenu.js  CakeDetails.js  Cart.js  OrderConfirmation.js     (customer)
-│       └── Inventory.js  ProductList.js  ProductForm.js  BakePlanner.js              (baker)
+│       ├── Welcome.js
+│       ├── CakeMenu.js
+│       ├── CakeDetails.js
+│       ├── Cart.js
+│       ├── OrderConfirmation.js
+│       ├── AccountPage.js
+│       ├── RedeemPointsPage.js
+│       ├── DashBoardPage.js
+│       ├── OrdersListPage.js
+│       ├── OrdersList.css
+│       ├── OrderDetailsPage.js
+│       ├── OrderDetails.css
+│       ├── Inventory.js
+│       ├── ProductList.js
+│       ├── ProductForm.js
+│       └── BakePlanner.js
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
@@ -337,7 +380,8 @@ bakeday-app/
 
 ## 10. Known limitations and next steps
 
-- The Baker Dashboard is a placeholder; order list, order details and status updates are planned.
+- The dashboard starts with mock orders. A pre-order placed in the same browser session appears in the baker’s dashboard and order list. Receiving live orders from other customers or devices requires the CA2 backend.
+- Bakers can view and filter orders by status. Updating an order’s status is planned for CA2.
 - The collection calendar shows the current month only, so near the end of a month few dates can be picked.
 - Data resets on refresh until the CA2 backend is added; baker log in has no password yet (CA2 adds authentication).
 
@@ -353,8 +397,9 @@ _(none yet)_
 
 Every student must be able to explain and change the code they submit.
 
-| Student | AI support used |
-| --- | --- |
-| Thiha Aung | Used Claude (Anthropic) to help think through the logic of the Bake Planner (adding up ingredients needed per collection date and finding the limiting ingredient), to help write this README, and to help resolve a Git merge conflict. |
-| Ei Htet Htet Tun | Used Claude (Anthropic) to help create this README and to explain parts of the code. |
-| Steffi | _(describe any AI support you used, or write "None")_ |
+
+| Student          | AI support used                                                                                                                                                                                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thiha Aung       | Used Claude (Anthropic) to help think through the logic of the Bake Planner (adding up ingredients needed per collection date and finding the limiting ingredient), to help write this README, and to help resolve a Git merge conflict.                                                                |
+| Ei Htet Htet Tun | Used Claude (Anthropic) to help create this README and to explain parts of the code.                                                                                                                                                                                                                    |
+| Steffi           | Used AI to help resolve merge conflicts with main on app.js and implement css styling to match with the rest of the site. Also used to create points redemption page and mock user data. Assisted with creating new states to be passed from dashboard to main (selectedPickupDate in App.js line 42). |
