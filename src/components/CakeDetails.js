@@ -6,7 +6,7 @@ import React, { useState } from "react";
 import { PageHeader, AddOnSelector, OrderSummary, CollectionCalendar } from "./component";
 import { formatDate, getMinAdvanceDays, getEarliestDate, getEndOfMonth } from "../dateUtils";
 
-const DEFAULT_MAX_QTY = 10;
+const MAX_QTY = 10; // most cakes one order can have
 
 const validPhoneNumber = /^\d{0,8}$/;
 
@@ -22,7 +22,8 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
     // A date can be picked only if:
     //   1. it is far enough ahead for this cake (minAdvanceDays),
     //   2. it is in this month, and
-    //   3. the baker opened it.
+    //   3. it is in availableDates (the shop is open daily, so this is
+    //      every day for the next 31 days - see makeStartingAvailableDates).
     const minAdvanceDays = getMinAdvanceDays(product);
     const earliestDate = getEarliestDate([product]);
     const lastDate = getEndOfMonth();
@@ -31,7 +32,6 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
         return date >= earliestDate && date <= lastDate && availableDates.includes(date);
     }
 
-    const maxQty = product.maxQuantity ? product.maxQuantity : DEFAULT_MAX_QTY;
 
     const chosenAddOns = product.addOns.filter((addOn) => selectedIds.includes(addOn.id));
     const addOnTotal = chosenAddOns.reduce((acc, addOn) => acc + addOn.price, 0);
@@ -45,13 +45,13 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
         }
     }
 
-    // quantity − and + buttons (stay between 1 and maxQty)
+    // quantity − and + buttons (stay between 1 and MAX_QTY)
     function handleDecrease() {
         if (quantity > 1) setQuantity(quantity - 1);
     }
 
     function handleIncrease() {
-        if (quantity < maxQty) setQuantity(quantity + 1);
+        if (quantity < MAX_QTY) setQuantity(quantity + 1);
     }
 
     function handlePhone(e) {
@@ -144,7 +144,6 @@ export default function CakeDetails({ product, mode, availableDates, onPlaceOrde
                         <div className="form-field">
                             <span>Collection date</span>
                             <CollectionCalendar
-                                isClickable={canPick}
                                 isAvailable={canPick}
                                 isSelected={(date) => date === collectionDate}
                                 onPick={setCollectionDate}
