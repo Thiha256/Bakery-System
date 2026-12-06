@@ -1,6 +1,6 @@
 // =============================================================
 // BakeDay - mock data for CA1
-// These three arrays become the three backend collections in CA2:
+// Planned backend collections for CA2:
 //   ingredients  ->  /api/ingredients
 //   products     ->  /api/products   (each cake has its own recipe + add-ons)
 //   orders       ->  /api/orders
@@ -10,7 +10,7 @@ import { addDays, formatDate } from "./dateUtils";
 
 export const ORDER_STATUSES = ["Pending", "Baking", "Ready", "Collected", "Cancelled"];
 export const ORDER_STATUS_LABELS = {
-  Pending: "Order placed - baking not started",
+  Pending: "Order recieved - baking not started",
   Baking: "Baking in progress",
   Ready: "Baking complete - awaiting pickup",
   Collected: "Picked up by customer",
@@ -18,6 +18,22 @@ export const ORDER_STATUS_LABELS = {
 };
 
 export const UNITS = ["g", "ml", "pcs"];
+
+// ---------- Sample customers for profiles and points ----------
+export const initialUsers = [
+  { id: "user-1", name: "Mei Ling", email: "meiling@example.com", phone: "91234567", points: 120, discountRewardId: null },
+  { id: "user-2", name: "Ahmad Faiz", email: "ahmadfaiz@example.com", phone: "98765432", points: 40, discountRewardId: null },
+];
+
+export const pointRewards = [
+  { id: "discount-2", points: 75, discount: 2 },
+  { id: "discount-3", points: 100, discount: 3 },
+  { id: "discount-5", points: 150, discount: 5 },
+];
+
+export function getRewardDiscount(reward, subtotal) {
+  return reward ? Math.min(reward.discount, subtotal) : 0;
+}
 
 // ---------- Ingredients (Inventory) ----------
 // stock          = how much the baker has now
@@ -133,6 +149,7 @@ const sampleToday = new Date();
 export const initialOrders = [
   {
     id: "ORD-1001",
+    userId: "user-1",
     customerName: "Mei Ling",
     phone: "91234567",
     productId: "p-1",
@@ -147,6 +164,7 @@ export const initialOrders = [
   },
   {
     id: "ORD-1002",
+    userId: "user-2",
     customerName: "Ahmad Faiz",
     phone: "98765432",
     productId: "p-2",

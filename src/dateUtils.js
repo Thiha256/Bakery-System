@@ -19,6 +19,13 @@ export function addDays(date, days) {
   return newDate;
 }
 
+export function formatPickupDate(date) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString("en-SG", {
+    day: "numeric",
+    month: "short",
+  });
+}
+
 export function getMinAdvanceDays(product) {
   return product.minAdvanceDays !== undefined ? product.minAdvanceDays : DEFAULT_MIN_ADVANCE_DAYS;
 }

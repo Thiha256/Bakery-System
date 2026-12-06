@@ -7,7 +7,7 @@
 // Child components change the data by calling the functions passed as props.
 // Navigation: a "currentPage" state decides which page is shown (no React Router needed).
 import { useState } from "react";
-import { initialProducts, initialOrders, initialIngredients } from "../data";
+import { initialProducts, initialOrders, initialIngredients, initialUsers, pointRewards, getRewardDiscount } from "../data";
 import { makeStartingAvailableDates } from "../dateUtils";
 
 // Customer side
@@ -16,6 +16,8 @@ import CakeMenu from "./CakeMenu";
 import CakeDetails from "./CakeDetails";
 import OrderConfirmation from "./OrderConfirmation";
 import Cart from "./Cart";
+import AccountPage from "./AccountPage";
+import RedeemPointsPage from "./RedeemPointsPage";
 
 // Baker side
 import Inventory from "./Inventory";
@@ -50,6 +52,10 @@ function App() {
   // Dates open for collection ("YYYY-MM-DD"): every day for the next month
   const [availableDates] = useState(makeStartingAvailableDates);
   const [role, setRole] = useState("");
+  const [users, setUsers] = useState(initialUsers);
+  const [currentUserId, setCurrentUserId] = useState(null);
+  const currentUser = users.find((user) => user.id === currentUserId);
+  const availableReward = pointRewards.find((reward) => reward.id === currentUser?.discountRewardId);
 
   // Which page is showing right now
   const [currentPage, setCurrentPage] = useState("welcome");
@@ -65,8 +71,9 @@ function App() {
     setCurrentPage("orders");
   }
 
-  function handleChooseRole(newRole) {
+  function handleChooseRole(newRole, user = null) {
     setRole(newRole);
+    setCurrentUserId(user ? user.id : null);
     if (newRole === "customer") {
       setCurrentPage("menu");
     } else {
@@ -77,12 +84,27 @@ function App() {
   // "Log out": back to the log in page and empty the cart
   function handleGoHome() {
     setRole("");
+    setCurrentUserId(null);
     setCart([]);
     setCurrentPage("welcome");
   }
 
   function handleBackToMenu() {
     setCurrentPage("menu");
+  }
+
+  function handleRedeemReward(reward) {
+    setUsers((previousUsers) => previousUsers.map((user) => {
+      if (user.id !== currentUserId || user.points < reward.points || user.discountRewardId) {
+        return user;
+      }
+
+      return {
+        ...user,
+        points: user.points - reward.points,
+        discountRewardId: reward.id,
+      };
+    }));
   }
 
   // ---------- Customer ----------
@@ -95,11 +117,26 @@ function App() {
 
   // Turns order data into real orders (gives each one an id and "Pending" status)
   function saveOrders(orderDataList) {
-    const newOrders = orderDataList.map((orderData, index) => ({
-      ...orderData,
-      id: "ORD-" + (1001 + orders.length + index),
-      status: "Pending",
-    }));
+    const subtotal = orderDataList.reduce((sum, order) => sum + order.total, 0);
+    const rewardDiscount = getRewardDiscount(availableReward, subtotal);
+    let remainingDiscount = rewardDiscount;
+    const newOrders = orderDataList.map((orderData, index) => {
+      const discount = Math.min(orderData.total, remainingDiscount);
+      remainingDiscount -= discount;
+      return {
+        ...orderData,
+        total: Number((orderData.total - discount).toFixed(2)),
+        discount,
+        userId: currentUser?.id,
+        id: "ORD-" + (1001 + orders.length + index),
+        status: "Pending",
+      };
+    });
+    if (rewardDiscount > 0) {
+      setUsers((previousUsers) => previousUsers.map((user) => (
+        user.id === currentUserId ? { ...user, discountRewardId: null } : user
+      )));
+    }
     setOrders((prev) => [...prev, ...newOrders]);
     setLastOrders(newOrders);
     setCurrentPage("confirmation");
@@ -178,8 +215,22 @@ function App() {
             <span className="logo">BakeDay</span>
             <div className="header-buttons">
               {role === "customer" && (
-                <button className="cart-button" onClick={() => setCurrentPage("cart")}>
-                  🛒 Cart ({cart.length})
+                <button type="button" className="cart-button header-icon-button" onClick={() => setCurrentPage("cart")}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M2 3h3l3 13h11l3-9H6" />
+                    <circle cx="9" cy="21" r="1" />
+                    <circle cx="18" cy="21" r="1" />
+                  </svg>
+                  Cart ({cart.length})
+                </button>
+              )}
+              {role === "customer" && currentUser && (
+                <button type="button" className="home-button header-icon-button" onClick={() => setCurrentPage("account")}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" />
+                  </svg>
+                  View account
                 </button>
               )}
               <button className="home-button" onClick={handleGoHome}>Log out</button>
@@ -201,7 +252,29 @@ function App() {
         )}
 
         {/* ----- Customer pages ----- */}
-        {currentPage === "welcome" && <Welcome onChooseRole={handleChooseRole} />}
+        {currentPage === "welcome" && (
+          <Welcome demoUser={users[0]} onChooseRole={handleChooseRole} />
+        )}
+
+        {currentPage === "account" && currentUser && (
+          <AccountPage
+            user={currentUser}
+            orders={orders}
+            products={products}
+            onBack={handleBackToMenu}
+            onRedeemPoints={() => setCurrentPage("redeemPoints")}
+          />
+        )}
+
+        {currentPage === "redeemPoints" && currentUser && (
+          <RedeemPointsPage
+            user={currentUser}
+            rewards={pointRewards}
+            availableReward={availableReward}
+            onRedeem={handleRedeemReward}
+            onBack={() => setCurrentPage("account")}
+          />
+        )}
 
         {currentPage === "menu" && (
           <CakeMenu
@@ -216,6 +289,9 @@ function App() {
             product={selectedProduct}
             mode={detailsMode}
             availableDates={availableDates}
+            pickupStart={`${OPEN_HOUR}:00`}
+            pickupEnd={`${CLOSE_HOUR}:00`}
+            availableReward={availableReward}
             onPlaceOrder={handlePlaceOrder}
             onAddToCart={handleAddToCart}
             onBack={handleBackToMenu}
@@ -225,6 +301,7 @@ function App() {
         {currentPage === "cart" && (
           <Cart
             cart={cart}
+            availableReward={availableReward}
             products={products}
             onRemove={handleRemoveFromCart}
             onPlaceAll={handlePlaceAll}
@@ -252,6 +329,7 @@ function App() {
             {selectedOrder ? (
               <OrderDetails
                 order={selectedOrder}
+                products={products}
                 onBack={() => setSelectedOrderId(null)}
               />
             ) : (

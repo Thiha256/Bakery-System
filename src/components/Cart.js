@@ -3,9 +3,10 @@
 // contact details (chosen on the cake page). Here the customer checks the list,
 // removes anything they don't want, and places all the orders at once.
 import React from "react";
+import { getRewardDiscount } from "../data";
 import { PageHeader } from "./component";
 
-export default function Cart({ cart, products, onRemove, onPlaceAll, onBackToMenu }) {
+export default function Cart({ cart, availableReward, products, onRemove, onPlaceAll, onBackToMenu }) {
   if (cart.length === 0) {
     return (
       <div>
@@ -23,6 +24,7 @@ export default function Cart({ cart, products, onRemove, onPlaceAll, onBackToMen
   }
 
   const cartTotal = cart.reduce((acc, item) => acc + item.total, 0);
+  const discount = getRewardDiscount(availableReward, cartTotal);
 
   return (
     <div>
@@ -75,9 +77,15 @@ export default function Cart({ cart, products, onRemove, onPlaceAll, onBackToMen
               <span>${item.total}</span>
             </p>
           ))}
+          {discount > 0 && (
+            <p className="summary-row">
+              <span>Loyalty discount</span>
+              <span>-${discount.toFixed(2)}</span>
+            </p>
+          )}
           <p className="summary-row summary-total">
             <span>Total</span>
-            <span>${cartTotal}</span>
+            <span>${(cartTotal - discount).toFixed(2)}</span>
           </p>
 
           <button type="button" className="place-order-button" onClick={onPlaceAll}>

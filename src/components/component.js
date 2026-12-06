@@ -169,7 +169,7 @@ export function AddOnSelector({ addOns, selectedIds, onToggle }) {
 // ---------------------------------------------------------------------------
 // OrderSummary: price breakdown for the cake being ordered
 // ---------------------------------------------------------------------------
-export function OrderSummary({ product, chosenAddOns, quantity, collectionDate, total }) {
+export function OrderSummary({ product, chosenAddOns, quantity, collectionDate, total, discount = 0 }) {
   return (
     <div>
       <h3>Order summary</h3>
@@ -196,9 +196,15 @@ export function OrderSummary({ product, chosenAddOns, quantity, collectionDate, 
         </p>
       )}
 
+      {discount > 0 && (
+        <p className="summary-row">
+          <span>Loyalty discount</span>
+          <span>-${discount.toFixed(2)}</span>
+        </p>
+      )}
       <p className="summary-row summary-total">
         <span>Total</span>
-        <span>${total}</span>
+        <span>${(total - discount).toFixed(2)}</span>
       </p>
     </div>
   );

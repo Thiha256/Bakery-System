@@ -150,6 +150,13 @@ img {
   opacity: 1;
 }
 
+.rewards-list .choose-button:disabled {
+  background-color: white;
+  color: var(--blueberry);
+  opacity: 0.55;
+  cursor: default;
+}
+
 /* ===== Alert messages ===== */
 .alert {
   padding: 10px 14px;
@@ -202,6 +209,8 @@ img {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: space-between;
   align-items: center;
   padding-bottom: 16px;
@@ -411,6 +420,11 @@ img {
   width: 56px;
   text-align: center;
   font-weight: normal;
+}
+
+.info-note svg {
+  margin-right: 6px;
+  vertical-align: -3px;
 }
 
 .info-note {
@@ -809,10 +823,16 @@ img {
 
 .login-customer-button {
   width: 100%;
-  margin: 20px 0 24px;
+  margin: 20px 0 8px;
   padding: 14px;
   font-size: 18px;
   font-weight: bold;
+}
+
+.login-demo-button {
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 12px;
 }
 
 .login-baker {
@@ -831,10 +851,17 @@ img {
   text-decoration: underline;
 }
 
-/* ===== Header buttons (Cart + Log out) ===== */
+/* ===== Header buttons ===== */
 .header-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.header-icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* =========================================================

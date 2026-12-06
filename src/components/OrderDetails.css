@@ -1,8 +1,66 @@
-dl {
-    display: grid;
-    grid-template-columns: 180px 1fr;
+.order-details-header {
+    margin-bottom: 16px;
 }
 
-dd {
+.order-details-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 8px;
+}
+
+.order-details-heading .tag {
+    font-weight: bold;
+    white-space: normal;
+}
+
+.order-details-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    gap: 16px;
+}
+
+.order-details .card h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--blueberry);
+}
+
+.order-details dl {
+    display: grid;
+    grid-template-columns: minmax(85px, auto) minmax(0, 1fr);
+    gap: 8px 14px;
     margin: 0;
+}
+
+.order-details dt {
+    color: var(--muted);
+}
+
+.order-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.order-details dd ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.order-details-notes {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: var(--butter);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .order-details-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
 }
